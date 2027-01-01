@@ -122,6 +122,54 @@ func (AccountAttributeName) Values() []AccountAttributeName {
 	}
 }
 
+type AccountVpcEncryptionControlMode string
+
+// Enum values for AccountVpcEncryptionControlMode
+const (
+	AccountVpcEncryptionControlModeUnmanaged      AccountVpcEncryptionControlMode = "unmanaged"
+	AccountVpcEncryptionControlModeAttemptMonitor AccountVpcEncryptionControlMode = "attempt-monitor"
+	AccountVpcEncryptionControlModeAttemptEnforce AccountVpcEncryptionControlMode = "attempt-enforce"
+)
+
+// Values returns all known values for AccountVpcEncryptionControlMode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccountVpcEncryptionControlMode) Values() []AccountVpcEncryptionControlMode {
+	return []AccountVpcEncryptionControlMode{
+		"unmanaged",
+		"attempt-monitor",
+		"attempt-enforce",
+	}
+}
+
+type AccountVpcEncryptionControlState string
+
+// Enum values for AccountVpcEncryptionControlState
+const (
+	AccountVpcEncryptionControlStateDefaultState                   AccountVpcEncryptionControlState = "default-state"
+	AccountVpcEncryptionControlStateTransitionsInProgress          AccountVpcEncryptionControlState = "transitions-in-progress"
+	AccountVpcEncryptionControlStateTransitionsPartiallySuccessful AccountVpcEncryptionControlState = "transitions-partially-successful"
+	AccountVpcEncryptionControlStateTransitionsSuccessful          AccountVpcEncryptionControlState = "transitions-successful"
+	AccountVpcEncryptionControlStateTransitionsFailed              AccountVpcEncryptionControlState = "transitions-failed"
+)
+
+// Values returns all known values for AccountVpcEncryptionControlState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccountVpcEncryptionControlState) Values() []AccountVpcEncryptionControlState {
+	return []AccountVpcEncryptionControlState{
+		"default-state",
+		"transitions-in-progress",
+		"transitions-partially-successful",
+		"transitions-successful",
+		"transitions-failed",
+	}
+}
+
 type ActivityStatus string
 
 // Enum values for ActivityStatus
@@ -142,6 +190,26 @@ func (ActivityStatus) Values() []ActivityStatus {
 		"pending_fulfillment",
 		"pending_termination",
 		"fulfilled",
+	}
+}
+
+type AdditionalKeyExchangeRequirement string
+
+// Enum values for AdditionalKeyExchangeRequirement
+const (
+	AdditionalKeyExchangeRequirementRequired AdditionalKeyExchangeRequirement = "required"
+	AdditionalKeyExchangeRequirementOptional AdditionalKeyExchangeRequirement = "optional"
+)
+
+// Values returns all known values for AdditionalKeyExchangeRequirement. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AdditionalKeyExchangeRequirement) Values() []AdditionalKeyExchangeRequirement {
+	return []AdditionalKeyExchangeRequirement{
+		"required",
+		"optional",
 	}
 }
 
@@ -221,6 +289,25 @@ func (Affinity) Values() []Affinity {
 	}
 }
 
+type AggregationStatusEnum string
+
+// Enum values for AggregationStatusEnum
+const (
+	AggregationStatusEnumIncluded AggregationStatusEnum = "included"
+	AggregationStatusEnumExcluded AggregationStatusEnum = "excluded"
+)
+
+// Values returns all known values for AggregationStatusEnum. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AggregationStatusEnum) Values() []AggregationStatusEnum {
+	return []AggregationStatusEnum{
+		"included",
+		"excluded",
+	}
+}
+
 type AllocationState string
 
 // Enum values for AllocationState
@@ -231,6 +318,7 @@ const (
 	AllocationStateReleased                 AllocationState = "released"
 	AllocationStateReleasedPermanentFailure AllocationState = "released-permanent-failure"
 	AllocationStatePending                  AllocationState = "pending"
+	AllocationStateConfiguring              AllocationState = "configuring"
 )
 
 // Values returns all known values for AllocationState. Note that this can be
@@ -245,6 +333,7 @@ func (AllocationState) Values() []AllocationState {
 		"released",
 		"released-permanent-failure",
 		"pending",
+		"configuring",
 	}
 }
 
@@ -277,8 +366,9 @@ type AllocationType string
 
 // Enum values for AllocationType
 const (
-	AllocationTypeUsed   AllocationType = "used"
-	AllocationTypeFuture AllocationType = "future"
+	AllocationTypeUsed       AllocationType = "used"
+	AllocationTypeFuture     AllocationType = "future"
+	AllocationTypeCancelling AllocationType = "cancelling"
 )
 
 // Values returns all known values for AllocationType. Note that this can be
@@ -289,6 +379,7 @@ func (AllocationType) Values() []AllocationType {
 	return []AllocationType{
 		"used",
 		"future",
+		"cancelling",
 	}
 }
 
@@ -349,6 +440,25 @@ func (AllowsMultipleInstanceTypes) Values() []AllowsMultipleInstanceTypes {
 	}
 }
 
+type AmdSevSnp string
+
+// Enum values for AmdSevSnp
+const (
+	AmdSevSnpEnabled  AmdSevSnp = "enabled"
+	AmdSevSnpDisabled AmdSevSnp = "disabled"
+)
+
+// Values returns all known values for AmdSevSnp. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmdSevSnp) Values() []AmdSevSnp {
+	return []AmdSevSnp{
+		"enabled",
+		"disabled",
+	}
+}
+
 type AmdSevSnpSpecification string
 
 // Enum values for AmdSevSnpSpecification
@@ -405,6 +515,75 @@ func (ApplianceModeSupportValue) Values() []ApplianceModeSupportValue {
 	return []ApplianceModeSupportValue{
 		"enable",
 		"disable",
+	}
+}
+
+type ApplicationStatusCheckEnum string
+
+// Enum values for ApplicationStatusCheckEnum
+const (
+	ApplicationStatusCheckEnumPassed           ApplicationStatusCheckEnum = "passed"
+	ApplicationStatusCheckEnumFailed           ApplicationStatusCheckEnum = "failed"
+	ApplicationStatusCheckEnumInitializing     ApplicationStatusCheckEnum = "initializing"
+	ApplicationStatusCheckEnumInsufficientData ApplicationStatusCheckEnum = "insufficient-data"
+	ApplicationStatusCheckEnumNotApplicable    ApplicationStatusCheckEnum = "not-applicable"
+)
+
+// Values returns all known values for ApplicationStatusCheckEnum. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApplicationStatusCheckEnum) Values() []ApplicationStatusCheckEnum {
+	return []ApplicationStatusCheckEnum{
+		"passed",
+		"failed",
+		"initializing",
+		"insufficient-data",
+		"not-applicable",
+	}
+}
+
+type ApplicationStatusEnum string
+
+// Enum values for ApplicationStatusEnum
+const (
+	ApplicationStatusEnumOk               ApplicationStatusEnum = "ok"
+	ApplicationStatusEnumImpaired         ApplicationStatusEnum = "impaired"
+	ApplicationStatusEnumInitializing     ApplicationStatusEnum = "initializing"
+	ApplicationStatusEnumInsufficientData ApplicationStatusEnum = "insufficient-data"
+	ApplicationStatusEnumNotApplicable    ApplicationStatusEnum = "not-applicable"
+	ApplicationStatusEnumSuppressed       ApplicationStatusEnum = "suppressed"
+)
+
+// Values returns all known values for ApplicationStatusEnum. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApplicationStatusEnum) Values() []ApplicationStatusEnum {
+	return []ApplicationStatusEnum{
+		"ok",
+		"impaired",
+		"initializing",
+		"insufficient-data",
+		"not-applicable",
+		"suppressed",
+	}
+}
+
+type ApplyCancellationCharges string
+
+// Enum values for ApplyCancellationCharges
+const (
+	ApplyCancellationChargesCommitmentWindDown ApplyCancellationCharges = "commitment-wind-down"
+)
+
+// Values returns all known values for ApplyCancellationCharges. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ApplyCancellationCharges) Values() []ApplyCancellationCharges {
+	return []ApplyCancellationCharges{
+		"commitment-wind-down",
 	}
 }
 
@@ -551,6 +730,25 @@ func (AssociationStatusCode) Values() []AssociationStatusCode {
 		"association-failed",
 		"disassociating",
 		"disassociated",
+	}
+}
+
+type AssociationTypeEnum string
+
+// Enum values for AssociationTypeEnum
+const (
+	AssociationTypeEnumTag        AssociationTypeEnum = "tag"
+	AssociationTypeEnumInstanceId AssociationTypeEnum = "instance-id"
+)
+
+// Values returns all known values for AssociationTypeEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AssociationTypeEnum) Values() []AssociationTypeEnum {
+	return []AssociationTypeEnum{
+		"tag",
+		"instance-id",
 	}
 }
 
@@ -758,6 +956,43 @@ func (AvailabilityZoneState) Values() []AvailabilityZoneState {
 	}
 }
 
+type AwsOrganizationsFeature string
+
+// Enum values for AwsOrganizationsFeature
+const (
+	AwsOrganizationsFeatureImageOrganizationPathStamping AwsOrganizationsFeature = "image-organization-path-stamping"
+)
+
+// Values returns all known values for AwsOrganizationsFeature. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AwsOrganizationsFeature) Values() []AwsOrganizationsFeature {
+	return []AwsOrganizationsFeature{
+		"image-organization-path-stamping",
+	}
+}
+
+type AwsOrganizationsFeatureStateValue string
+
+// Enum values for AwsOrganizationsFeatureStateValue
+const (
+	AwsOrganizationsFeatureStateValueEnabled  AwsOrganizationsFeatureStateValue = "enabled"
+	AwsOrganizationsFeatureStateValueDisabled AwsOrganizationsFeatureStateValue = "disabled"
+)
+
+// Values returns all known values for AwsOrganizationsFeatureStateValue. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AwsOrganizationsFeatureStateValue) Values() []AwsOrganizationsFeatureStateValue {
+	return []AwsOrganizationsFeatureStateValue{
+		"enabled",
+		"disabled",
+	}
+}
+
 type BandwidthWeightingType string
 
 // Enum values for BandwidthWeightingType
@@ -866,6 +1101,23 @@ func (BlockPublicAccessMode) Values() []BlockPublicAccessMode {
 		"off",
 		"block-bidirectional",
 		"block-ingress",
+	}
+}
+
+type BootModeOverrideValues string
+
+// Enum values for BootModeOverrideValues
+const (
+	BootModeOverrideValuesUefi BootModeOverrideValues = "uefi"
+)
+
+// Values returns all known values for BootModeOverrideValues. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BootModeOverrideValues) Values() []BootModeOverrideValues {
+	return []BootModeOverrideValues{
+		"uefi",
 	}
 }
 
@@ -1161,6 +1413,30 @@ func (CapacityManagerDataExportStatus) Values() []CapacityManagerDataExportStatu
 	}
 }
 
+type CapacityManagerMonitoredTagKeyStatus string
+
+// Enum values for CapacityManagerMonitoredTagKeyStatus
+const (
+	CapacityManagerMonitoredTagKeyStatusActivating   CapacityManagerMonitoredTagKeyStatus = "activating"
+	CapacityManagerMonitoredTagKeyStatusActivated    CapacityManagerMonitoredTagKeyStatus = "activated"
+	CapacityManagerMonitoredTagKeyStatusDeactivating CapacityManagerMonitoredTagKeyStatus = "deactivating"
+	CapacityManagerMonitoredTagKeyStatusSuspended    CapacityManagerMonitoredTagKeyStatus = "suspended"
+)
+
+// Values returns all known values for CapacityManagerMonitoredTagKeyStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityManagerMonitoredTagKeyStatus) Values() []CapacityManagerMonitoredTagKeyStatus {
+	return []CapacityManagerMonitoredTagKeyStatus{
+		"activating",
+		"activated",
+		"deactivating",
+		"suspended",
+	}
+}
+
 type CapacityManagerStatus string
 
 // Enum values for CapacityManagerStatus
@@ -1177,6 +1453,28 @@ func (CapacityManagerStatus) Values() []CapacityManagerStatus {
 	return []CapacityManagerStatus{
 		"enabled",
 		"disabled",
+	}
+}
+
+type CapacityReservationAdjustmentStatus string
+
+// Enum values for CapacityReservationAdjustmentStatus
+const (
+	CapacityReservationAdjustmentStatusRequested CapacityReservationAdjustmentStatus = "requested"
+	CapacityReservationAdjustmentStatusApplied   CapacityReservationAdjustmentStatus = "applied"
+	CapacityReservationAdjustmentStatusRejected  CapacityReservationAdjustmentStatus = "rejected"
+)
+
+// Values returns all known values for CapacityReservationAdjustmentStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationAdjustmentStatus) Values() []CapacityReservationAdjustmentStatus {
+	return []CapacityReservationAdjustmentStatus{
+		"requested",
+		"applied",
+		"rejected",
 	}
 }
 
@@ -1204,6 +1502,28 @@ func (CapacityReservationBillingRequestStatus) Values() []CapacityReservationBil
 		"rejected",
 		"cancelled",
 		"revoked",
+		"expired",
+	}
+}
+
+type CapacityReservationCancellationQuoteState string
+
+// Enum values for CapacityReservationCancellationQuoteState
+const (
+	CapacityReservationCancellationQuoteStatePending CapacityReservationCancellationQuoteState = "pending"
+	CapacityReservationCancellationQuoteStateActive  CapacityReservationCancellationQuoteState = "active"
+	CapacityReservationCancellationQuoteStateExpired CapacityReservationCancellationQuoteState = "expired"
+)
+
+// Values returns all known values for CapacityReservationCancellationQuoteState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationCancellationQuoteState) Values() []CapacityReservationCancellationQuoteState {
+	return []CapacityReservationCancellationQuoteState{
+		"pending",
+		"active",
 		"expired",
 	}
 }
@@ -1314,6 +1634,46 @@ func (CapacityReservationInstancePlatform) Values() []CapacityReservationInstanc
 	}
 }
 
+type CapacityReservationLaunchStatus string
+
+// Enum values for CapacityReservationLaunchStatus
+const (
+	CapacityReservationLaunchStatusLaunchable   CapacityReservationLaunchStatus = "launchable"
+	CapacityReservationLaunchStatusUnlaunchable CapacityReservationLaunchStatus = "unlaunchable"
+)
+
+// Values returns all known values for CapacityReservationLaunchStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationLaunchStatus) Values() []CapacityReservationLaunchStatus {
+	return []CapacityReservationLaunchStatus{
+		"launchable",
+		"unlaunchable",
+	}
+}
+
+type CapacityReservationModificationQuoteState string
+
+// Enum values for CapacityReservationModificationQuoteState
+const (
+	CapacityReservationModificationQuoteStateActive  CapacityReservationModificationQuoteState = "active"
+	CapacityReservationModificationQuoteStateExpired CapacityReservationModificationQuoteState = "expired"
+)
+
+// Values returns all known values for CapacityReservationModificationQuoteState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationModificationQuoteState) Values() []CapacityReservationModificationQuoteState {
+	return []CapacityReservationModificationQuoteState{
+		"active",
+		"expired",
+	}
+}
+
 type CapacityReservationPreference string
 
 // Enum values for CapacityReservationPreference
@@ -1351,6 +1711,7 @@ const (
 	CapacityReservationStateAssessing      CapacityReservationState = "assessing"
 	CapacityReservationStateDelayed        CapacityReservationState = "delayed"
 	CapacityReservationStateUnsupported    CapacityReservationState = "unsupported"
+	CapacityReservationStateCancelling     CapacityReservationState = "cancelling"
 	CapacityReservationStateUnavailable    CapacityReservationState = "unavailable"
 )
 
@@ -1371,6 +1732,7 @@ func (CapacityReservationState) Values() []CapacityReservationState {
 		"assessing",
 		"delayed",
 		"unsupported",
+		"cancelling",
 		"unavailable",
 	}
 }
@@ -1432,6 +1794,25 @@ func (CapacityTenancy) Values() []CapacityTenancy {
 	}
 }
 
+type CapacityUnit string
+
+// Enum values for CapacityUnit
+const (
+	CapacityUnitVcpus     CapacityUnit = "vcpus"
+	CapacityUnitInstances CapacityUnit = "instances"
+)
+
+// Values returns all known values for CapacityUnit. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityUnit) Values() []CapacityUnit {
+	return []CapacityUnit{
+		"vcpus",
+		"instances",
+	}
+}
+
 type CarrierGatewayState string
 
 // Enum values for CarrierGatewayState
@@ -1452,6 +1833,25 @@ func (CarrierGatewayState) Values() []CarrierGatewayState {
 		"available",
 		"deleting",
 		"deleted",
+	}
+}
+
+type ChronologicalOrder string
+
+// Enum values for ChronologicalOrder
+const (
+	ChronologicalOrderForward ChronologicalOrder = "forward"
+	ChronologicalOrderReverse ChronologicalOrder = "reverse"
+)
+
+// Values returns all known values for ChronologicalOrder. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChronologicalOrder) Values() []ChronologicalOrder {
+	return []ChronologicalOrder{
+		"forward",
+		"reverse",
 	}
 }
 
@@ -1493,6 +1893,52 @@ func (ClientVpnAuthenticationType) Values() []ClientVpnAuthenticationType {
 		"certificate-authentication",
 		"directory-service-authentication",
 		"federated-authentication",
+	}
+}
+
+type ClientVpnAuthorizationPolicyShadowMode string
+
+// Enum values for ClientVpnAuthorizationPolicyShadowMode
+const (
+	ClientVpnAuthorizationPolicyShadowModeEnabled  ClientVpnAuthorizationPolicyShadowMode = "enabled"
+	ClientVpnAuthorizationPolicyShadowModeDisabled ClientVpnAuthorizationPolicyShadowMode = "disabled"
+)
+
+// Values returns all known values for ClientVpnAuthorizationPolicyShadowMode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientVpnAuthorizationPolicyShadowMode) Values() []ClientVpnAuthorizationPolicyShadowMode {
+	return []ClientVpnAuthorizationPolicyShadowMode{
+		"enabled",
+		"disabled",
+	}
+}
+
+type ClientVpnAuthorizationPolicyStatus string
+
+// Enum values for ClientVpnAuthorizationPolicyStatus
+const (
+	ClientVpnAuthorizationPolicyStatusCreating ClientVpnAuthorizationPolicyStatus = "creating"
+	ClientVpnAuthorizationPolicyStatusUpdating ClientVpnAuthorizationPolicyStatus = "updating"
+	ClientVpnAuthorizationPolicyStatusActive   ClientVpnAuthorizationPolicyStatus = "active"
+	ClientVpnAuthorizationPolicyStatusFailed   ClientVpnAuthorizationPolicyStatus = "failed"
+	ClientVpnAuthorizationPolicyStatusDeleting ClientVpnAuthorizationPolicyStatus = "deleting"
+)
+
+// Values returns all known values for ClientVpnAuthorizationPolicyStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientVpnAuthorizationPolicyStatus) Values() []ClientVpnAuthorizationPolicyStatus {
+	return []ClientVpnAuthorizationPolicyStatus{
+		"creating",
+		"updating",
+		"active",
+		"failed",
+		"deleting",
 	}
 }
 
@@ -1544,6 +1990,28 @@ func (ClientVpnConnectionStatusCode) Values() []ClientVpnConnectionStatusCode {
 	}
 }
 
+type ClientVpnDeviceTrustProviderType string
+
+// Enum values for ClientVpnDeviceTrustProviderType
+const (
+	ClientVpnDeviceTrustProviderTypeCrowdstrike ClientVpnDeviceTrustProviderType = "crowdstrike"
+	ClientVpnDeviceTrustProviderTypeJamf        ClientVpnDeviceTrustProviderType = "jamf"
+	ClientVpnDeviceTrustProviderTypeJumpcloud   ClientVpnDeviceTrustProviderType = "jumpcloud"
+)
+
+// Values returns all known values for ClientVpnDeviceTrustProviderType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientVpnDeviceTrustProviderType) Values() []ClientVpnDeviceTrustProviderType {
+	return []ClientVpnDeviceTrustProviderType{
+		"crowdstrike",
+		"jamf",
+		"jumpcloud",
+	}
+}
+
 type ClientVpnEndpointAttributeStatusCode string
 
 // Enum values for ClientVpnEndpointAttributeStatusCode
@@ -1572,6 +2040,7 @@ const (
 	ClientVpnEndpointStatusCodeAvailable        ClientVpnEndpointStatusCode = "available"
 	ClientVpnEndpointStatusCodeDeleting         ClientVpnEndpointStatusCode = "deleting"
 	ClientVpnEndpointStatusCodeDeleted          ClientVpnEndpointStatusCode = "deleted"
+	ClientVpnEndpointStatusCodePending          ClientVpnEndpointStatusCode = "pending"
 )
 
 // Values returns all known values for ClientVpnEndpointStatusCode. Note that this
@@ -1584,6 +2053,7 @@ func (ClientVpnEndpointStatusCode) Values() []ClientVpnEndpointStatusCode {
 		"available",
 		"deleting",
 		"deleted",
+		"pending",
 	}
 }
 
@@ -1800,6 +2270,28 @@ func (DatafeedSubscriptionState) Values() []DatafeedSubscriptionState {
 	}
 }
 
+type DefaultHttpTokensEnforcedState string
+
+// Enum values for DefaultHttpTokensEnforcedState
+const (
+	DefaultHttpTokensEnforcedStateDisabled     DefaultHttpTokensEnforcedState = "disabled"
+	DefaultHttpTokensEnforcedStateEnabled      DefaultHttpTokensEnforcedState = "enabled"
+	DefaultHttpTokensEnforcedStateNoPreference DefaultHttpTokensEnforcedState = "no-preference"
+)
+
+// Values returns all known values for DefaultHttpTokensEnforcedState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DefaultHttpTokensEnforcedState) Values() []DefaultHttpTokensEnforcedState {
+	return []DefaultHttpTokensEnforcedState{
+		"disabled",
+		"enabled",
+		"no-preference",
+	}
+}
+
 type DefaultInstanceMetadataEndpointState string
 
 // Enum values for DefaultInstanceMetadataEndpointState
@@ -1888,9 +2380,10 @@ type DefaultTargetCapacityType string
 
 // Enum values for DefaultTargetCapacityType
 const (
-	DefaultTargetCapacityTypeSpot          DefaultTargetCapacityType = "spot"
-	DefaultTargetCapacityTypeOnDemand      DefaultTargetCapacityType = "on-demand"
-	DefaultTargetCapacityTypeCapacityBlock DefaultTargetCapacityType = "capacity-block"
+	DefaultTargetCapacityTypeSpot             DefaultTargetCapacityType = "spot"
+	DefaultTargetCapacityTypeOnDemand         DefaultTargetCapacityType = "on-demand"
+	DefaultTargetCapacityTypeCapacityBlock    DefaultTargetCapacityType = "capacity-block"
+	DefaultTargetCapacityTypeReservedCapacity DefaultTargetCapacityType = "reserved-capacity"
 )
 
 // Values returns all known values for DefaultTargetCapacityType. Note that this
@@ -1902,6 +2395,7 @@ func (DefaultTargetCapacityType) Values() []DefaultTargetCapacityType {
 		"spot",
 		"on-demand",
 		"capacity-block",
+		"reserved-capacity",
 	}
 }
 
@@ -2556,6 +3050,27 @@ func (ExportTaskState) Values() []ExportTaskState {
 	}
 }
 
+type FailoverReadiness string
+
+// Enum values for FailoverReadiness
+const (
+	FailoverReadinessReady            FailoverReadiness = "ready"
+	FailoverReadinessNotReady         FailoverReadiness = "not-ready"
+	FailoverReadinessInsufficientData FailoverReadiness = "insufficient-data"
+)
+
+// Values returns all known values for FailoverReadiness. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FailoverReadiness) Values() []FailoverReadiness {
+	return []FailoverReadiness{
+		"ready",
+		"not-ready",
+		"insufficient-data",
+	}
+}
+
 type FastLaunchResourceType string
 
 // Enum values for FastLaunchResourceType
@@ -2633,6 +3148,7 @@ const (
 	FilterByDimensionResourceRegion                   FilterByDimension = "resource-region"
 	FilterByDimensionAvailabilityZoneId               FilterByDimension = "availability-zone-id"
 	FilterByDimensionAccountId                        FilterByDimension = "account-id"
+	FilterByDimensionAccountName                      FilterByDimension = "account-name"
 	FilterByDimensionInstanceFamily                   FilterByDimension = "instance-family"
 	FilterByDimensionInstanceType                     FilterByDimension = "instance-type"
 	FilterByDimensionInstancePlatform                 FilterByDimension = "instance-platform"
@@ -2658,6 +3174,7 @@ func (FilterByDimension) Values() []FilterByDimension {
 		"resource-region",
 		"availability-zone-id",
 		"account-id",
+		"account-name",
 		"instance-family",
 		"instance-type",
 		"instance-platform",
@@ -2693,6 +3210,46 @@ func (FindingsFound) Values() []FindingsFound {
 		"true",
 		"false",
 		"unknown",
+	}
+}
+
+type FirewallMode string
+
+// Enum values for FirewallMode
+const (
+	FirewallModeMonitor FirewallMode = "monitor"
+	FirewallModeEnforce FirewallMode = "enforce"
+)
+
+// Values returns all known values for FirewallMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FirewallMode) Values() []FirewallMode {
+	return []FirewallMode{
+		"monitor",
+		"enforce",
+	}
+}
+
+type FirewallOnboardingStatus string
+
+// Enum values for FirewallOnboardingStatus
+const (
+	FirewallOnboardingStatusPending   FirewallOnboardingStatus = "pending"
+	FirewallOnboardingStatusActive    FirewallOnboardingStatus = "active"
+	FirewallOnboardingStatusDisabling FirewallOnboardingStatus = "disabling"
+)
+
+// Values returns all known values for FirewallOnboardingStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FirewallOnboardingStatus) Values() []FirewallOnboardingStatus {
+	return []FirewallOnboardingStatus{
+		"pending",
+		"active",
+		"disabling",
 	}
 }
 
@@ -2796,6 +3353,25 @@ func (FleetExcessCapacityTerminationPolicy) Values() []FleetExcessCapacityTermin
 	}
 }
 
+type FleetHttpTokensState string
+
+// Enum values for FleetHttpTokensState
+const (
+	FleetHttpTokensStateOptional FleetHttpTokensState = "optional"
+	FleetHttpTokensStateRequired FleetHttpTokensState = "required"
+)
+
+// Values returns all known values for FleetHttpTokensState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FleetHttpTokensState) Values() []FleetHttpTokensState {
+	return []FleetHttpTokensState{
+		"optional",
+		"required",
+	}
+}
+
 type FleetInstanceMatchCriteria string
 
 // Enum values for FleetInstanceMatchCriteria
@@ -2810,6 +3386,26 @@ const (
 func (FleetInstanceMatchCriteria) Values() []FleetInstanceMatchCriteria {
 	return []FleetInstanceMatchCriteria{
 		"open",
+	}
+}
+
+type FleetInstanceMetadataEndpointState string
+
+// Enum values for FleetInstanceMetadataEndpointState
+const (
+	FleetInstanceMetadataEndpointStateDisabled FleetInstanceMetadataEndpointState = "disabled"
+	FleetInstanceMetadataEndpointStateEnabled  FleetInstanceMetadataEndpointState = "enabled"
+)
+
+// Values returns all known values for FleetInstanceMetadataEndpointState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FleetInstanceMetadataEndpointState) Values() []FleetInstanceMetadataEndpointState {
+	return []FleetInstanceMetadataEndpointState{
+		"disabled",
+		"enabled",
 	}
 }
 
@@ -2849,6 +3445,27 @@ func (FleetReplacementStrategy) Values() []FleetReplacementStrategy {
 	return []FleetReplacementStrategy{
 		"launch",
 		"launch-before-terminate",
+	}
+}
+
+type FleetReservationType string
+
+// Enum values for FleetReservationType
+const (
+	FleetReservationTypeOnDemandCapacityReservation      FleetReservationType = "on-demand-capacity-reservation"
+	FleetReservationTypeCapacityBlock                    FleetReservationType = "capacity-block"
+	FleetReservationTypeInterruptibleCapacityReservation FleetReservationType = "interruptible-capacity-reservation"
+)
+
+// Values returns all known values for FleetReservationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FleetReservationType) Values() []FleetReservationType {
+	return []FleetReservationType{
+		"on-demand-capacity-reservation",
+		"capacity-block",
+		"interruptible-capacity-reservation",
 	}
 }
 
@@ -2902,6 +3519,120 @@ func (FleetType) Values() []FleetType {
 	}
 }
 
+type FlexCostAllocationAssociationMode string
+
+// Enum values for FlexCostAllocationAssociationMode
+const (
+	FlexCostAllocationAssociationModeDirect FlexCostAllocationAssociationMode = "direct"
+	FlexCostAllocationAssociationModeScope  FlexCostAllocationAssociationMode = "scope"
+)
+
+// Values returns all known values for FlexCostAllocationAssociationMode. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationAssociationMode) Values() []FlexCostAllocationAssociationMode {
+	return []FlexCostAllocationAssociationMode{
+		"direct",
+		"scope",
+	}
+}
+
+type FlexCostAllocationCostDimension string
+
+// Enum values for FlexCostAllocationCostDimension
+const (
+	FlexCostAllocationCostDimensionDataTransfer   FlexCostAllocationCostDimension = "data-transfer"
+	FlexCostAllocationCostDimensionDataProcessing FlexCostAllocationCostDimension = "data-processing"
+)
+
+// Values returns all known values for FlexCostAllocationCostDimension. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationCostDimension) Values() []FlexCostAllocationCostDimension {
+	return []FlexCostAllocationCostDimension{
+		"data-transfer",
+		"data-processing",
+	}
+}
+
+type FlexCostAllocationNetworkResourceScopeType string
+
+// Enum values for FlexCostAllocationNetworkResourceScopeType
+const (
+	FlexCostAllocationNetworkResourceScopeTypeAccount FlexCostAllocationNetworkResourceScopeType = "account"
+	FlexCostAllocationNetworkResourceScopeTypeVpc     FlexCostAllocationNetworkResourceScopeType = "vpc"
+	FlexCostAllocationNetworkResourceScopeTypeSubnet  FlexCostAllocationNetworkResourceScopeType = "subnet"
+)
+
+// Values returns all known values for FlexCostAllocationNetworkResourceScopeType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationNetworkResourceScopeType) Values() []FlexCostAllocationNetworkResourceScopeType {
+	return []FlexCostAllocationNetworkResourceScopeType{
+		"account",
+		"vpc",
+		"subnet",
+	}
+}
+
+type FlexCostAllocationNetworkResourceType string
+
+// Enum values for FlexCostAllocationNetworkResourceType
+const (
+	FlexCostAllocationNetworkResourceTypeNatgw FlexCostAllocationNetworkResourceType = "natgw"
+	FlexCostAllocationNetworkResourceTypePcx   FlexCostAllocationNetworkResourceType = "pcx"
+	FlexCostAllocationNetworkResourceTypeEc2   FlexCostAllocationNetworkResourceType = "ec2"
+)
+
+// Values returns all known values for FlexCostAllocationNetworkResourceType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationNetworkResourceType) Values() []FlexCostAllocationNetworkResourceType {
+	return []FlexCostAllocationNetworkResourceType{
+		"natgw",
+		"pcx",
+		"ec2",
+	}
+}
+
+type FlexCostAllocationReportingGranularity string
+
+// Enum values for FlexCostAllocationReportingGranularity
+const (
+	FlexCostAllocationReportingGranularityEni       FlexCostAllocationReportingGranularity = "eni"
+	FlexCostAllocationReportingGranularityEc2       FlexCostAllocationReportingGranularity = "ec2"
+	FlexCostAllocationReportingGranularitySubnet    FlexCostAllocationReportingGranularity = "subnet"
+	FlexCostAllocationReportingGranularityVpc       FlexCostAllocationReportingGranularity = "vpc"
+	FlexCostAllocationReportingGranularityAccount   FlexCostAllocationReportingGranularity = "account"
+	FlexCostAllocationReportingGranularityPeeringId FlexCostAllocationReportingGranularity = "peering-id"
+	FlexCostAllocationReportingGranularityCidr      FlexCostAllocationReportingGranularity = "cidr"
+)
+
+// Values returns all known values for FlexCostAllocationReportingGranularity.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FlexCostAllocationReportingGranularity) Values() []FlexCostAllocationReportingGranularity {
+	return []FlexCostAllocationReportingGranularity{
+		"eni",
+		"ec2",
+		"subnet",
+		"vpc",
+		"account",
+		"peering-id",
+		"cidr",
+	}
+}
+
 type FlexibleEnaQueuesSupport string
 
 // Enum values for FlexibleEnaQueuesSupport
@@ -2931,6 +3662,9 @@ const (
 	FlowLogsResourceTypeTransitGateway           FlowLogsResourceType = "TransitGateway"
 	FlowLogsResourceTypeTransitGatewayAttachment FlowLogsResourceType = "TransitGatewayAttachment"
 	FlowLogsResourceTypeRegionalNatGateway       FlowLogsResourceType = "RegionalNatGateway"
+	FlowLogsResourceTypeCoreNetwork              FlowLogsResourceType = "CoreNetwork"
+	FlowLogsResourceTypeCoreNetworkEdge          FlowLogsResourceType = "CoreNetworkEdge"
+	FlowLogsResourceTypeCoreNetworkAttachment    FlowLogsResourceType = "CoreNetworkAttachment"
 )
 
 // Values returns all known values for FlowLogsResourceType. Note that this can be
@@ -2945,6 +3679,9 @@ func (FlowLogsResourceType) Values() []FlowLogsResourceType {
 		"TransitGateway",
 		"TransitGatewayAttachment",
 		"RegionalNatGateway",
+		"CoreNetwork",
+		"CoreNetworkEdge",
+		"CoreNetworkAttachment",
 	}
 }
 
@@ -3041,6 +3778,7 @@ const (
 	GroupByResourceRegion                   GroupBy = "resource-region"
 	GroupByAvailabilityZoneId               GroupBy = "availability-zone-id"
 	GroupByAccountId                        GroupBy = "account-id"
+	GroupByAccountName                      GroupBy = "account-name"
 	GroupByInstanceFamily                   GroupBy = "instance-family"
 	GroupByInstanceType                     GroupBy = "instance-type"
 	GroupByInstancePlatform                 GroupBy = "instance-platform"
@@ -3066,6 +3804,7 @@ func (GroupBy) Values() []GroupBy {
 		"resource-region",
 		"availability-zone-id",
 		"account-id",
+		"account-name",
 		"instance-family",
 		"instance-type",
 		"instance-platform",
@@ -3181,6 +3920,25 @@ func (HostTenancy) Values() []HostTenancy {
 		"default",
 		"dedicated",
 		"host",
+	}
+}
+
+type HttpTokensEnforcedState string
+
+// Enum values for HttpTokensEnforcedState
+const (
+	HttpTokensEnforcedStateDisabled HttpTokensEnforcedState = "disabled"
+	HttpTokensEnforcedStateEnabled  HttpTokensEnforcedState = "enabled"
+)
+
+// Values returns all known values for HttpTokensEnforcedState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HttpTokensEnforcedState) Values() []HttpTokensEnforcedState {
+	return []HttpTokensEnforcedState{
+		"disabled",
+		"enabled",
 	}
 }
 
@@ -3690,8 +4448,10 @@ type InstanceLifecycle string
 
 // Enum values for InstanceLifecycle
 const (
-	InstanceLifecycleSpot     InstanceLifecycle = "spot"
-	InstanceLifecycleOnDemand InstanceLifecycle = "on-demand"
+	InstanceLifecycleSpot                             InstanceLifecycle = "spot"
+	InstanceLifecycleOnDemand                         InstanceLifecycle = "on-demand"
+	InstanceLifecycleInterruptibleCapacityReservation InstanceLifecycle = "interruptible-capacity-reservation"
+	InstanceLifecycleCapacityBlock                    InstanceLifecycle = "capacity-block"
 )
 
 // Values returns all known values for InstanceLifecycle. Note that this can be
@@ -3702,6 +4462,8 @@ func (InstanceLifecycle) Values() []InstanceLifecycle {
 	return []InstanceLifecycle{
 		"spot",
 		"on-demand",
+		"interruptible-capacity-reservation",
+		"capacity-block",
 	}
 }
 
@@ -3897,1104 +4659,1489 @@ type InstanceType string
 
 // Enum values for InstanceType
 const (
-	InstanceTypeA1Medium           InstanceType = "a1.medium"
-	InstanceTypeA1Large            InstanceType = "a1.large"
-	InstanceTypeA1Xlarge           InstanceType = "a1.xlarge"
-	InstanceTypeA12xlarge          InstanceType = "a1.2xlarge"
-	InstanceTypeA14xlarge          InstanceType = "a1.4xlarge"
-	InstanceTypeA1Metal            InstanceType = "a1.metal"
-	InstanceTypeC1Medium           InstanceType = "c1.medium"
-	InstanceTypeC1Xlarge           InstanceType = "c1.xlarge"
-	InstanceTypeC3Large            InstanceType = "c3.large"
-	InstanceTypeC3Xlarge           InstanceType = "c3.xlarge"
-	InstanceTypeC32xlarge          InstanceType = "c3.2xlarge"
-	InstanceTypeC34xlarge          InstanceType = "c3.4xlarge"
-	InstanceTypeC38xlarge          InstanceType = "c3.8xlarge"
-	InstanceTypeC4Large            InstanceType = "c4.large"
-	InstanceTypeC4Xlarge           InstanceType = "c4.xlarge"
-	InstanceTypeC42xlarge          InstanceType = "c4.2xlarge"
-	InstanceTypeC44xlarge          InstanceType = "c4.4xlarge"
-	InstanceTypeC48xlarge          InstanceType = "c4.8xlarge"
-	InstanceTypeC5Large            InstanceType = "c5.large"
-	InstanceTypeC5Xlarge           InstanceType = "c5.xlarge"
-	InstanceTypeC52xlarge          InstanceType = "c5.2xlarge"
-	InstanceTypeC54xlarge          InstanceType = "c5.4xlarge"
-	InstanceTypeC59xlarge          InstanceType = "c5.9xlarge"
-	InstanceTypeC512xlarge         InstanceType = "c5.12xlarge"
-	InstanceTypeC518xlarge         InstanceType = "c5.18xlarge"
-	InstanceTypeC524xlarge         InstanceType = "c5.24xlarge"
-	InstanceTypeC5Metal            InstanceType = "c5.metal"
-	InstanceTypeC5aLarge           InstanceType = "c5a.large"
-	InstanceTypeC5aXlarge          InstanceType = "c5a.xlarge"
-	InstanceTypeC5a2xlarge         InstanceType = "c5a.2xlarge"
-	InstanceTypeC5a4xlarge         InstanceType = "c5a.4xlarge"
-	InstanceTypeC5a8xlarge         InstanceType = "c5a.8xlarge"
-	InstanceTypeC5a12xlarge        InstanceType = "c5a.12xlarge"
-	InstanceTypeC5a16xlarge        InstanceType = "c5a.16xlarge"
-	InstanceTypeC5a24xlarge        InstanceType = "c5a.24xlarge"
-	InstanceTypeC5adLarge          InstanceType = "c5ad.large"
-	InstanceTypeC5adXlarge         InstanceType = "c5ad.xlarge"
-	InstanceTypeC5ad2xlarge        InstanceType = "c5ad.2xlarge"
-	InstanceTypeC5ad4xlarge        InstanceType = "c5ad.4xlarge"
-	InstanceTypeC5ad8xlarge        InstanceType = "c5ad.8xlarge"
-	InstanceTypeC5ad12xlarge       InstanceType = "c5ad.12xlarge"
-	InstanceTypeC5ad16xlarge       InstanceType = "c5ad.16xlarge"
-	InstanceTypeC5ad24xlarge       InstanceType = "c5ad.24xlarge"
-	InstanceTypeC5dLarge           InstanceType = "c5d.large"
-	InstanceTypeC5dXlarge          InstanceType = "c5d.xlarge"
-	InstanceTypeC5d2xlarge         InstanceType = "c5d.2xlarge"
-	InstanceTypeC5d4xlarge         InstanceType = "c5d.4xlarge"
-	InstanceTypeC5d9xlarge         InstanceType = "c5d.9xlarge"
-	InstanceTypeC5d12xlarge        InstanceType = "c5d.12xlarge"
-	InstanceTypeC5d18xlarge        InstanceType = "c5d.18xlarge"
-	InstanceTypeC5d24xlarge        InstanceType = "c5d.24xlarge"
-	InstanceTypeC5dMetal           InstanceType = "c5d.metal"
-	InstanceTypeC5nLarge           InstanceType = "c5n.large"
-	InstanceTypeC5nXlarge          InstanceType = "c5n.xlarge"
-	InstanceTypeC5n2xlarge         InstanceType = "c5n.2xlarge"
-	InstanceTypeC5n4xlarge         InstanceType = "c5n.4xlarge"
-	InstanceTypeC5n9xlarge         InstanceType = "c5n.9xlarge"
-	InstanceTypeC5n18xlarge        InstanceType = "c5n.18xlarge"
-	InstanceTypeC5nMetal           InstanceType = "c5n.metal"
-	InstanceTypeC6gMedium          InstanceType = "c6g.medium"
-	InstanceTypeC6gLarge           InstanceType = "c6g.large"
-	InstanceTypeC6gXlarge          InstanceType = "c6g.xlarge"
-	InstanceTypeC6g2xlarge         InstanceType = "c6g.2xlarge"
-	InstanceTypeC6g4xlarge         InstanceType = "c6g.4xlarge"
-	InstanceTypeC6g8xlarge         InstanceType = "c6g.8xlarge"
-	InstanceTypeC6g12xlarge        InstanceType = "c6g.12xlarge"
-	InstanceTypeC6g16xlarge        InstanceType = "c6g.16xlarge"
-	InstanceTypeC6gMetal           InstanceType = "c6g.metal"
-	InstanceTypeC6gdMedium         InstanceType = "c6gd.medium"
-	InstanceTypeC6gdLarge          InstanceType = "c6gd.large"
-	InstanceTypeC6gdXlarge         InstanceType = "c6gd.xlarge"
-	InstanceTypeC6gd2xlarge        InstanceType = "c6gd.2xlarge"
-	InstanceTypeC6gd4xlarge        InstanceType = "c6gd.4xlarge"
-	InstanceTypeC6gd8xlarge        InstanceType = "c6gd.8xlarge"
-	InstanceTypeC6gd12xlarge       InstanceType = "c6gd.12xlarge"
-	InstanceTypeC6gd16xlarge       InstanceType = "c6gd.16xlarge"
-	InstanceTypeC6gdMetal          InstanceType = "c6gd.metal"
-	InstanceTypeC6gnMedium         InstanceType = "c6gn.medium"
-	InstanceTypeC6gnLarge          InstanceType = "c6gn.large"
-	InstanceTypeC6gnXlarge         InstanceType = "c6gn.xlarge"
-	InstanceTypeC6gn2xlarge        InstanceType = "c6gn.2xlarge"
-	InstanceTypeC6gn4xlarge        InstanceType = "c6gn.4xlarge"
-	InstanceTypeC6gn8xlarge        InstanceType = "c6gn.8xlarge"
-	InstanceTypeC6gn12xlarge       InstanceType = "c6gn.12xlarge"
-	InstanceTypeC6gn16xlarge       InstanceType = "c6gn.16xlarge"
-	InstanceTypeC6iLarge           InstanceType = "c6i.large"
-	InstanceTypeC6iXlarge          InstanceType = "c6i.xlarge"
-	InstanceTypeC6i2xlarge         InstanceType = "c6i.2xlarge"
-	InstanceTypeC6i4xlarge         InstanceType = "c6i.4xlarge"
-	InstanceTypeC6i8xlarge         InstanceType = "c6i.8xlarge"
-	InstanceTypeC6i12xlarge        InstanceType = "c6i.12xlarge"
-	InstanceTypeC6i16xlarge        InstanceType = "c6i.16xlarge"
-	InstanceTypeC6i24xlarge        InstanceType = "c6i.24xlarge"
-	InstanceTypeC6i32xlarge        InstanceType = "c6i.32xlarge"
-	InstanceTypeC6iMetal           InstanceType = "c6i.metal"
-	InstanceTypeCc14xlarge         InstanceType = "cc1.4xlarge"
-	InstanceTypeCc28xlarge         InstanceType = "cc2.8xlarge"
-	InstanceTypeCg14xlarge         InstanceType = "cg1.4xlarge"
-	InstanceTypeCr18xlarge         InstanceType = "cr1.8xlarge"
-	InstanceTypeD2Xlarge           InstanceType = "d2.xlarge"
-	InstanceTypeD22xlarge          InstanceType = "d2.2xlarge"
-	InstanceTypeD24xlarge          InstanceType = "d2.4xlarge"
-	InstanceTypeD28xlarge          InstanceType = "d2.8xlarge"
-	InstanceTypeD3Xlarge           InstanceType = "d3.xlarge"
-	InstanceTypeD32xlarge          InstanceType = "d3.2xlarge"
-	InstanceTypeD34xlarge          InstanceType = "d3.4xlarge"
-	InstanceTypeD38xlarge          InstanceType = "d3.8xlarge"
-	InstanceTypeD3enXlarge         InstanceType = "d3en.xlarge"
-	InstanceTypeD3en2xlarge        InstanceType = "d3en.2xlarge"
-	InstanceTypeD3en4xlarge        InstanceType = "d3en.4xlarge"
-	InstanceTypeD3en6xlarge        InstanceType = "d3en.6xlarge"
-	InstanceTypeD3en8xlarge        InstanceType = "d3en.8xlarge"
-	InstanceTypeD3en12xlarge       InstanceType = "d3en.12xlarge"
-	InstanceTypeDl124xlarge        InstanceType = "dl1.24xlarge"
-	InstanceTypeF12xlarge          InstanceType = "f1.2xlarge"
-	InstanceTypeF14xlarge          InstanceType = "f1.4xlarge"
-	InstanceTypeF116xlarge         InstanceType = "f1.16xlarge"
-	InstanceTypeG22xlarge          InstanceType = "g2.2xlarge"
-	InstanceTypeG28xlarge          InstanceType = "g2.8xlarge"
-	InstanceTypeG34xlarge          InstanceType = "g3.4xlarge"
-	InstanceTypeG38xlarge          InstanceType = "g3.8xlarge"
-	InstanceTypeG316xlarge         InstanceType = "g3.16xlarge"
-	InstanceTypeG3sXlarge          InstanceType = "g3s.xlarge"
-	InstanceTypeG4adXlarge         InstanceType = "g4ad.xlarge"
-	InstanceTypeG4ad2xlarge        InstanceType = "g4ad.2xlarge"
-	InstanceTypeG4ad4xlarge        InstanceType = "g4ad.4xlarge"
-	InstanceTypeG4ad8xlarge        InstanceType = "g4ad.8xlarge"
-	InstanceTypeG4ad16xlarge       InstanceType = "g4ad.16xlarge"
-	InstanceTypeG4dnXlarge         InstanceType = "g4dn.xlarge"
-	InstanceTypeG4dn2xlarge        InstanceType = "g4dn.2xlarge"
-	InstanceTypeG4dn4xlarge        InstanceType = "g4dn.4xlarge"
-	InstanceTypeG4dn8xlarge        InstanceType = "g4dn.8xlarge"
-	InstanceTypeG4dn12xlarge       InstanceType = "g4dn.12xlarge"
-	InstanceTypeG4dn16xlarge       InstanceType = "g4dn.16xlarge"
-	InstanceTypeG4dnMetal          InstanceType = "g4dn.metal"
-	InstanceTypeG5Xlarge           InstanceType = "g5.xlarge"
-	InstanceTypeG52xlarge          InstanceType = "g5.2xlarge"
-	InstanceTypeG54xlarge          InstanceType = "g5.4xlarge"
-	InstanceTypeG58xlarge          InstanceType = "g5.8xlarge"
-	InstanceTypeG512xlarge         InstanceType = "g5.12xlarge"
-	InstanceTypeG516xlarge         InstanceType = "g5.16xlarge"
-	InstanceTypeG524xlarge         InstanceType = "g5.24xlarge"
-	InstanceTypeG548xlarge         InstanceType = "g5.48xlarge"
-	InstanceTypeG5gXlarge          InstanceType = "g5g.xlarge"
-	InstanceTypeG5g2xlarge         InstanceType = "g5g.2xlarge"
-	InstanceTypeG5g4xlarge         InstanceType = "g5g.4xlarge"
-	InstanceTypeG5g8xlarge         InstanceType = "g5g.8xlarge"
-	InstanceTypeG5g16xlarge        InstanceType = "g5g.16xlarge"
-	InstanceTypeG5gMetal           InstanceType = "g5g.metal"
-	InstanceTypeHi14xlarge         InstanceType = "hi1.4xlarge"
-	InstanceTypeHpc6a48xlarge      InstanceType = "hpc6a.48xlarge"
-	InstanceTypeHs18xlarge         InstanceType = "hs1.8xlarge"
-	InstanceTypeH12xlarge          InstanceType = "h1.2xlarge"
-	InstanceTypeH14xlarge          InstanceType = "h1.4xlarge"
-	InstanceTypeH18xlarge          InstanceType = "h1.8xlarge"
-	InstanceTypeH116xlarge         InstanceType = "h1.16xlarge"
-	InstanceTypeI2Xlarge           InstanceType = "i2.xlarge"
-	InstanceTypeI22xlarge          InstanceType = "i2.2xlarge"
-	InstanceTypeI24xlarge          InstanceType = "i2.4xlarge"
-	InstanceTypeI28xlarge          InstanceType = "i2.8xlarge"
-	InstanceTypeI3Large            InstanceType = "i3.large"
-	InstanceTypeI3Xlarge           InstanceType = "i3.xlarge"
-	InstanceTypeI32xlarge          InstanceType = "i3.2xlarge"
-	InstanceTypeI34xlarge          InstanceType = "i3.4xlarge"
-	InstanceTypeI38xlarge          InstanceType = "i3.8xlarge"
-	InstanceTypeI316xlarge         InstanceType = "i3.16xlarge"
-	InstanceTypeI3Metal            InstanceType = "i3.metal"
-	InstanceTypeI3enLarge          InstanceType = "i3en.large"
-	InstanceTypeI3enXlarge         InstanceType = "i3en.xlarge"
-	InstanceTypeI3en2xlarge        InstanceType = "i3en.2xlarge"
-	InstanceTypeI3en3xlarge        InstanceType = "i3en.3xlarge"
-	InstanceTypeI3en6xlarge        InstanceType = "i3en.6xlarge"
-	InstanceTypeI3en12xlarge       InstanceType = "i3en.12xlarge"
-	InstanceTypeI3en24xlarge       InstanceType = "i3en.24xlarge"
-	InstanceTypeI3enMetal          InstanceType = "i3en.metal"
-	InstanceTypeIm4gnLarge         InstanceType = "im4gn.large"
-	InstanceTypeIm4gnXlarge        InstanceType = "im4gn.xlarge"
-	InstanceTypeIm4gn2xlarge       InstanceType = "im4gn.2xlarge"
-	InstanceTypeIm4gn4xlarge       InstanceType = "im4gn.4xlarge"
-	InstanceTypeIm4gn8xlarge       InstanceType = "im4gn.8xlarge"
-	InstanceTypeIm4gn16xlarge      InstanceType = "im4gn.16xlarge"
-	InstanceTypeInf1Xlarge         InstanceType = "inf1.xlarge"
-	InstanceTypeInf12xlarge        InstanceType = "inf1.2xlarge"
-	InstanceTypeInf16xlarge        InstanceType = "inf1.6xlarge"
-	InstanceTypeInf124xlarge       InstanceType = "inf1.24xlarge"
-	InstanceTypeIs4genMedium       InstanceType = "is4gen.medium"
-	InstanceTypeIs4genLarge        InstanceType = "is4gen.large"
-	InstanceTypeIs4genXlarge       InstanceType = "is4gen.xlarge"
-	InstanceTypeIs4gen2xlarge      InstanceType = "is4gen.2xlarge"
-	InstanceTypeIs4gen4xlarge      InstanceType = "is4gen.4xlarge"
-	InstanceTypeIs4gen8xlarge      InstanceType = "is4gen.8xlarge"
-	InstanceTypeM1Small            InstanceType = "m1.small"
-	InstanceTypeM1Medium           InstanceType = "m1.medium"
-	InstanceTypeM1Large            InstanceType = "m1.large"
-	InstanceTypeM1Xlarge           InstanceType = "m1.xlarge"
-	InstanceTypeM2Xlarge           InstanceType = "m2.xlarge"
-	InstanceTypeM22xlarge          InstanceType = "m2.2xlarge"
-	InstanceTypeM24xlarge          InstanceType = "m2.4xlarge"
-	InstanceTypeM3Medium           InstanceType = "m3.medium"
-	InstanceTypeM3Large            InstanceType = "m3.large"
-	InstanceTypeM3Xlarge           InstanceType = "m3.xlarge"
-	InstanceTypeM32xlarge          InstanceType = "m3.2xlarge"
-	InstanceTypeM4Large            InstanceType = "m4.large"
-	InstanceTypeM4Xlarge           InstanceType = "m4.xlarge"
-	InstanceTypeM42xlarge          InstanceType = "m4.2xlarge"
-	InstanceTypeM44xlarge          InstanceType = "m4.4xlarge"
-	InstanceTypeM410xlarge         InstanceType = "m4.10xlarge"
-	InstanceTypeM416xlarge         InstanceType = "m4.16xlarge"
-	InstanceTypeM5Large            InstanceType = "m5.large"
-	InstanceTypeM5Xlarge           InstanceType = "m5.xlarge"
-	InstanceTypeM52xlarge          InstanceType = "m5.2xlarge"
-	InstanceTypeM54xlarge          InstanceType = "m5.4xlarge"
-	InstanceTypeM58xlarge          InstanceType = "m5.8xlarge"
-	InstanceTypeM512xlarge         InstanceType = "m5.12xlarge"
-	InstanceTypeM516xlarge         InstanceType = "m5.16xlarge"
-	InstanceTypeM524xlarge         InstanceType = "m5.24xlarge"
-	InstanceTypeM5Metal            InstanceType = "m5.metal"
-	InstanceTypeM5aLarge           InstanceType = "m5a.large"
-	InstanceTypeM5aXlarge          InstanceType = "m5a.xlarge"
-	InstanceTypeM5a2xlarge         InstanceType = "m5a.2xlarge"
-	InstanceTypeM5a4xlarge         InstanceType = "m5a.4xlarge"
-	InstanceTypeM5a8xlarge         InstanceType = "m5a.8xlarge"
-	InstanceTypeM5a12xlarge        InstanceType = "m5a.12xlarge"
-	InstanceTypeM5a16xlarge        InstanceType = "m5a.16xlarge"
-	InstanceTypeM5a24xlarge        InstanceType = "m5a.24xlarge"
-	InstanceTypeM5adLarge          InstanceType = "m5ad.large"
-	InstanceTypeM5adXlarge         InstanceType = "m5ad.xlarge"
-	InstanceTypeM5ad2xlarge        InstanceType = "m5ad.2xlarge"
-	InstanceTypeM5ad4xlarge        InstanceType = "m5ad.4xlarge"
-	InstanceTypeM5ad8xlarge        InstanceType = "m5ad.8xlarge"
-	InstanceTypeM5ad12xlarge       InstanceType = "m5ad.12xlarge"
-	InstanceTypeM5ad16xlarge       InstanceType = "m5ad.16xlarge"
-	InstanceTypeM5ad24xlarge       InstanceType = "m5ad.24xlarge"
-	InstanceTypeM5dLarge           InstanceType = "m5d.large"
-	InstanceTypeM5dXlarge          InstanceType = "m5d.xlarge"
-	InstanceTypeM5d2xlarge         InstanceType = "m5d.2xlarge"
-	InstanceTypeM5d4xlarge         InstanceType = "m5d.4xlarge"
-	InstanceTypeM5d8xlarge         InstanceType = "m5d.8xlarge"
-	InstanceTypeM5d12xlarge        InstanceType = "m5d.12xlarge"
-	InstanceTypeM5d16xlarge        InstanceType = "m5d.16xlarge"
-	InstanceTypeM5d24xlarge        InstanceType = "m5d.24xlarge"
-	InstanceTypeM5dMetal           InstanceType = "m5d.metal"
-	InstanceTypeM5dnLarge          InstanceType = "m5dn.large"
-	InstanceTypeM5dnXlarge         InstanceType = "m5dn.xlarge"
-	InstanceTypeM5dn2xlarge        InstanceType = "m5dn.2xlarge"
-	InstanceTypeM5dn4xlarge        InstanceType = "m5dn.4xlarge"
-	InstanceTypeM5dn8xlarge        InstanceType = "m5dn.8xlarge"
-	InstanceTypeM5dn12xlarge       InstanceType = "m5dn.12xlarge"
-	InstanceTypeM5dn16xlarge       InstanceType = "m5dn.16xlarge"
-	InstanceTypeM5dn24xlarge       InstanceType = "m5dn.24xlarge"
-	InstanceTypeM5dnMetal          InstanceType = "m5dn.metal"
-	InstanceTypeM5nLarge           InstanceType = "m5n.large"
-	InstanceTypeM5nXlarge          InstanceType = "m5n.xlarge"
-	InstanceTypeM5n2xlarge         InstanceType = "m5n.2xlarge"
-	InstanceTypeM5n4xlarge         InstanceType = "m5n.4xlarge"
-	InstanceTypeM5n8xlarge         InstanceType = "m5n.8xlarge"
-	InstanceTypeM5n12xlarge        InstanceType = "m5n.12xlarge"
-	InstanceTypeM5n16xlarge        InstanceType = "m5n.16xlarge"
-	InstanceTypeM5n24xlarge        InstanceType = "m5n.24xlarge"
-	InstanceTypeM5nMetal           InstanceType = "m5n.metal"
-	InstanceTypeM5znLarge          InstanceType = "m5zn.large"
-	InstanceTypeM5znXlarge         InstanceType = "m5zn.xlarge"
-	InstanceTypeM5zn2xlarge        InstanceType = "m5zn.2xlarge"
-	InstanceTypeM5zn3xlarge        InstanceType = "m5zn.3xlarge"
-	InstanceTypeM5zn6xlarge        InstanceType = "m5zn.6xlarge"
-	InstanceTypeM5zn12xlarge       InstanceType = "m5zn.12xlarge"
-	InstanceTypeM5znMetal          InstanceType = "m5zn.metal"
-	InstanceTypeM6aLarge           InstanceType = "m6a.large"
-	InstanceTypeM6aXlarge          InstanceType = "m6a.xlarge"
-	InstanceTypeM6a2xlarge         InstanceType = "m6a.2xlarge"
-	InstanceTypeM6a4xlarge         InstanceType = "m6a.4xlarge"
-	InstanceTypeM6a8xlarge         InstanceType = "m6a.8xlarge"
-	InstanceTypeM6a12xlarge        InstanceType = "m6a.12xlarge"
-	InstanceTypeM6a16xlarge        InstanceType = "m6a.16xlarge"
-	InstanceTypeM6a24xlarge        InstanceType = "m6a.24xlarge"
-	InstanceTypeM6a32xlarge        InstanceType = "m6a.32xlarge"
-	InstanceTypeM6a48xlarge        InstanceType = "m6a.48xlarge"
-	InstanceTypeM6gMetal           InstanceType = "m6g.metal"
-	InstanceTypeM6gMedium          InstanceType = "m6g.medium"
-	InstanceTypeM6gLarge           InstanceType = "m6g.large"
-	InstanceTypeM6gXlarge          InstanceType = "m6g.xlarge"
-	InstanceTypeM6g2xlarge         InstanceType = "m6g.2xlarge"
-	InstanceTypeM6g4xlarge         InstanceType = "m6g.4xlarge"
-	InstanceTypeM6g8xlarge         InstanceType = "m6g.8xlarge"
-	InstanceTypeM6g12xlarge        InstanceType = "m6g.12xlarge"
-	InstanceTypeM6g16xlarge        InstanceType = "m6g.16xlarge"
-	InstanceTypeM6gdMetal          InstanceType = "m6gd.metal"
-	InstanceTypeM6gdMedium         InstanceType = "m6gd.medium"
-	InstanceTypeM6gdLarge          InstanceType = "m6gd.large"
-	InstanceTypeM6gdXlarge         InstanceType = "m6gd.xlarge"
-	InstanceTypeM6gd2xlarge        InstanceType = "m6gd.2xlarge"
-	InstanceTypeM6gd4xlarge        InstanceType = "m6gd.4xlarge"
-	InstanceTypeM6gd8xlarge        InstanceType = "m6gd.8xlarge"
-	InstanceTypeM6gd12xlarge       InstanceType = "m6gd.12xlarge"
-	InstanceTypeM6gd16xlarge       InstanceType = "m6gd.16xlarge"
-	InstanceTypeM6iLarge           InstanceType = "m6i.large"
-	InstanceTypeM6iXlarge          InstanceType = "m6i.xlarge"
-	InstanceTypeM6i2xlarge         InstanceType = "m6i.2xlarge"
-	InstanceTypeM6i4xlarge         InstanceType = "m6i.4xlarge"
-	InstanceTypeM6i8xlarge         InstanceType = "m6i.8xlarge"
-	InstanceTypeM6i12xlarge        InstanceType = "m6i.12xlarge"
-	InstanceTypeM6i16xlarge        InstanceType = "m6i.16xlarge"
-	InstanceTypeM6i24xlarge        InstanceType = "m6i.24xlarge"
-	InstanceTypeM6i32xlarge        InstanceType = "m6i.32xlarge"
-	InstanceTypeM6iMetal           InstanceType = "m6i.metal"
-	InstanceTypeMac1Metal          InstanceType = "mac1.metal"
-	InstanceTypeP2Xlarge           InstanceType = "p2.xlarge"
-	InstanceTypeP28xlarge          InstanceType = "p2.8xlarge"
-	InstanceTypeP216xlarge         InstanceType = "p2.16xlarge"
-	InstanceTypeP32xlarge          InstanceType = "p3.2xlarge"
-	InstanceTypeP38xlarge          InstanceType = "p3.8xlarge"
-	InstanceTypeP316xlarge         InstanceType = "p3.16xlarge"
-	InstanceTypeP3dn24xlarge       InstanceType = "p3dn.24xlarge"
-	InstanceTypeP4d24xlarge        InstanceType = "p4d.24xlarge"
-	InstanceTypeR3Large            InstanceType = "r3.large"
-	InstanceTypeR3Xlarge           InstanceType = "r3.xlarge"
-	InstanceTypeR32xlarge          InstanceType = "r3.2xlarge"
-	InstanceTypeR34xlarge          InstanceType = "r3.4xlarge"
-	InstanceTypeR38xlarge          InstanceType = "r3.8xlarge"
-	InstanceTypeR4Large            InstanceType = "r4.large"
-	InstanceTypeR4Xlarge           InstanceType = "r4.xlarge"
-	InstanceTypeR42xlarge          InstanceType = "r4.2xlarge"
-	InstanceTypeR44xlarge          InstanceType = "r4.4xlarge"
-	InstanceTypeR48xlarge          InstanceType = "r4.8xlarge"
-	InstanceTypeR416xlarge         InstanceType = "r4.16xlarge"
-	InstanceTypeR5Large            InstanceType = "r5.large"
-	InstanceTypeR5Xlarge           InstanceType = "r5.xlarge"
-	InstanceTypeR52xlarge          InstanceType = "r5.2xlarge"
-	InstanceTypeR54xlarge          InstanceType = "r5.4xlarge"
-	InstanceTypeR58xlarge          InstanceType = "r5.8xlarge"
-	InstanceTypeR512xlarge         InstanceType = "r5.12xlarge"
-	InstanceTypeR516xlarge         InstanceType = "r5.16xlarge"
-	InstanceTypeR524xlarge         InstanceType = "r5.24xlarge"
-	InstanceTypeR5Metal            InstanceType = "r5.metal"
-	InstanceTypeR5aLarge           InstanceType = "r5a.large"
-	InstanceTypeR5aXlarge          InstanceType = "r5a.xlarge"
-	InstanceTypeR5a2xlarge         InstanceType = "r5a.2xlarge"
-	InstanceTypeR5a4xlarge         InstanceType = "r5a.4xlarge"
-	InstanceTypeR5a8xlarge         InstanceType = "r5a.8xlarge"
-	InstanceTypeR5a12xlarge        InstanceType = "r5a.12xlarge"
-	InstanceTypeR5a16xlarge        InstanceType = "r5a.16xlarge"
-	InstanceTypeR5a24xlarge        InstanceType = "r5a.24xlarge"
-	InstanceTypeR5adLarge          InstanceType = "r5ad.large"
-	InstanceTypeR5adXlarge         InstanceType = "r5ad.xlarge"
-	InstanceTypeR5ad2xlarge        InstanceType = "r5ad.2xlarge"
-	InstanceTypeR5ad4xlarge        InstanceType = "r5ad.4xlarge"
-	InstanceTypeR5ad8xlarge        InstanceType = "r5ad.8xlarge"
-	InstanceTypeR5ad12xlarge       InstanceType = "r5ad.12xlarge"
-	InstanceTypeR5ad16xlarge       InstanceType = "r5ad.16xlarge"
-	InstanceTypeR5ad24xlarge       InstanceType = "r5ad.24xlarge"
-	InstanceTypeR5bLarge           InstanceType = "r5b.large"
-	InstanceTypeR5bXlarge          InstanceType = "r5b.xlarge"
-	InstanceTypeR5b2xlarge         InstanceType = "r5b.2xlarge"
-	InstanceTypeR5b4xlarge         InstanceType = "r5b.4xlarge"
-	InstanceTypeR5b8xlarge         InstanceType = "r5b.8xlarge"
-	InstanceTypeR5b12xlarge        InstanceType = "r5b.12xlarge"
-	InstanceTypeR5b16xlarge        InstanceType = "r5b.16xlarge"
-	InstanceTypeR5b24xlarge        InstanceType = "r5b.24xlarge"
-	InstanceTypeR5bMetal           InstanceType = "r5b.metal"
-	InstanceTypeR5dLarge           InstanceType = "r5d.large"
-	InstanceTypeR5dXlarge          InstanceType = "r5d.xlarge"
-	InstanceTypeR5d2xlarge         InstanceType = "r5d.2xlarge"
-	InstanceTypeR5d4xlarge         InstanceType = "r5d.4xlarge"
-	InstanceTypeR5d8xlarge         InstanceType = "r5d.8xlarge"
-	InstanceTypeR5d12xlarge        InstanceType = "r5d.12xlarge"
-	InstanceTypeR5d16xlarge        InstanceType = "r5d.16xlarge"
-	InstanceTypeR5d24xlarge        InstanceType = "r5d.24xlarge"
-	InstanceTypeR5dMetal           InstanceType = "r5d.metal"
-	InstanceTypeR5dnLarge          InstanceType = "r5dn.large"
-	InstanceTypeR5dnXlarge         InstanceType = "r5dn.xlarge"
-	InstanceTypeR5dn2xlarge        InstanceType = "r5dn.2xlarge"
-	InstanceTypeR5dn4xlarge        InstanceType = "r5dn.4xlarge"
-	InstanceTypeR5dn8xlarge        InstanceType = "r5dn.8xlarge"
-	InstanceTypeR5dn12xlarge       InstanceType = "r5dn.12xlarge"
-	InstanceTypeR5dn16xlarge       InstanceType = "r5dn.16xlarge"
-	InstanceTypeR5dn24xlarge       InstanceType = "r5dn.24xlarge"
-	InstanceTypeR5dnMetal          InstanceType = "r5dn.metal"
-	InstanceTypeR5nLarge           InstanceType = "r5n.large"
-	InstanceTypeR5nXlarge          InstanceType = "r5n.xlarge"
-	InstanceTypeR5n2xlarge         InstanceType = "r5n.2xlarge"
-	InstanceTypeR5n4xlarge         InstanceType = "r5n.4xlarge"
-	InstanceTypeR5n8xlarge         InstanceType = "r5n.8xlarge"
-	InstanceTypeR5n12xlarge        InstanceType = "r5n.12xlarge"
-	InstanceTypeR5n16xlarge        InstanceType = "r5n.16xlarge"
-	InstanceTypeR5n24xlarge        InstanceType = "r5n.24xlarge"
-	InstanceTypeR5nMetal           InstanceType = "r5n.metal"
-	InstanceTypeR6gMedium          InstanceType = "r6g.medium"
-	InstanceTypeR6gLarge           InstanceType = "r6g.large"
-	InstanceTypeR6gXlarge          InstanceType = "r6g.xlarge"
-	InstanceTypeR6g2xlarge         InstanceType = "r6g.2xlarge"
-	InstanceTypeR6g4xlarge         InstanceType = "r6g.4xlarge"
-	InstanceTypeR6g8xlarge         InstanceType = "r6g.8xlarge"
-	InstanceTypeR6g12xlarge        InstanceType = "r6g.12xlarge"
-	InstanceTypeR6g16xlarge        InstanceType = "r6g.16xlarge"
-	InstanceTypeR6gMetal           InstanceType = "r6g.metal"
-	InstanceTypeR6gdMedium         InstanceType = "r6gd.medium"
-	InstanceTypeR6gdLarge          InstanceType = "r6gd.large"
-	InstanceTypeR6gdXlarge         InstanceType = "r6gd.xlarge"
-	InstanceTypeR6gd2xlarge        InstanceType = "r6gd.2xlarge"
-	InstanceTypeR6gd4xlarge        InstanceType = "r6gd.4xlarge"
-	InstanceTypeR6gd8xlarge        InstanceType = "r6gd.8xlarge"
-	InstanceTypeR6gd12xlarge       InstanceType = "r6gd.12xlarge"
-	InstanceTypeR6gd16xlarge       InstanceType = "r6gd.16xlarge"
-	InstanceTypeR6gdMetal          InstanceType = "r6gd.metal"
-	InstanceTypeR6iLarge           InstanceType = "r6i.large"
-	InstanceTypeR6iXlarge          InstanceType = "r6i.xlarge"
-	InstanceTypeR6i2xlarge         InstanceType = "r6i.2xlarge"
-	InstanceTypeR6i4xlarge         InstanceType = "r6i.4xlarge"
-	InstanceTypeR6i8xlarge         InstanceType = "r6i.8xlarge"
-	InstanceTypeR6i12xlarge        InstanceType = "r6i.12xlarge"
-	InstanceTypeR6i16xlarge        InstanceType = "r6i.16xlarge"
-	InstanceTypeR6i24xlarge        InstanceType = "r6i.24xlarge"
-	InstanceTypeR6i32xlarge        InstanceType = "r6i.32xlarge"
-	InstanceTypeR6iMetal           InstanceType = "r6i.metal"
-	InstanceTypeT1Micro            InstanceType = "t1.micro"
-	InstanceTypeT2Nano             InstanceType = "t2.nano"
-	InstanceTypeT2Micro            InstanceType = "t2.micro"
-	InstanceTypeT2Small            InstanceType = "t2.small"
-	InstanceTypeT2Medium           InstanceType = "t2.medium"
-	InstanceTypeT2Large            InstanceType = "t2.large"
-	InstanceTypeT2Xlarge           InstanceType = "t2.xlarge"
-	InstanceTypeT22xlarge          InstanceType = "t2.2xlarge"
-	InstanceTypeT3Nano             InstanceType = "t3.nano"
-	InstanceTypeT3Micro            InstanceType = "t3.micro"
-	InstanceTypeT3Small            InstanceType = "t3.small"
-	InstanceTypeT3Medium           InstanceType = "t3.medium"
-	InstanceTypeT3Large            InstanceType = "t3.large"
-	InstanceTypeT3Xlarge           InstanceType = "t3.xlarge"
-	InstanceTypeT32xlarge          InstanceType = "t3.2xlarge"
-	InstanceTypeT3aNano            InstanceType = "t3a.nano"
-	InstanceTypeT3aMicro           InstanceType = "t3a.micro"
-	InstanceTypeT3aSmall           InstanceType = "t3a.small"
-	InstanceTypeT3aMedium          InstanceType = "t3a.medium"
-	InstanceTypeT3aLarge           InstanceType = "t3a.large"
-	InstanceTypeT3aXlarge          InstanceType = "t3a.xlarge"
-	InstanceTypeT3a2xlarge         InstanceType = "t3a.2xlarge"
-	InstanceTypeT4gNano            InstanceType = "t4g.nano"
-	InstanceTypeT4gMicro           InstanceType = "t4g.micro"
-	InstanceTypeT4gSmall           InstanceType = "t4g.small"
-	InstanceTypeT4gMedium          InstanceType = "t4g.medium"
-	InstanceTypeT4gLarge           InstanceType = "t4g.large"
-	InstanceTypeT4gXlarge          InstanceType = "t4g.xlarge"
-	InstanceTypeT4g2xlarge         InstanceType = "t4g.2xlarge"
-	InstanceTypeU6tb156xlarge      InstanceType = "u-6tb1.56xlarge"
-	InstanceTypeU6tb1112xlarge     InstanceType = "u-6tb1.112xlarge"
-	InstanceTypeU9tb1112xlarge     InstanceType = "u-9tb1.112xlarge"
-	InstanceTypeU12tb1112xlarge    InstanceType = "u-12tb1.112xlarge"
-	InstanceTypeU6tb1Metal         InstanceType = "u-6tb1.metal"
-	InstanceTypeU9tb1Metal         InstanceType = "u-9tb1.metal"
-	InstanceTypeU12tb1Metal        InstanceType = "u-12tb1.metal"
-	InstanceTypeU18tb1Metal        InstanceType = "u-18tb1.metal"
-	InstanceTypeU24tb1Metal        InstanceType = "u-24tb1.metal"
-	InstanceTypeVt13xlarge         InstanceType = "vt1.3xlarge"
-	InstanceTypeVt16xlarge         InstanceType = "vt1.6xlarge"
-	InstanceTypeVt124xlarge        InstanceType = "vt1.24xlarge"
-	InstanceTypeX116xlarge         InstanceType = "x1.16xlarge"
-	InstanceTypeX132xlarge         InstanceType = "x1.32xlarge"
-	InstanceTypeX1eXlarge          InstanceType = "x1e.xlarge"
-	InstanceTypeX1e2xlarge         InstanceType = "x1e.2xlarge"
-	InstanceTypeX1e4xlarge         InstanceType = "x1e.4xlarge"
-	InstanceTypeX1e8xlarge         InstanceType = "x1e.8xlarge"
-	InstanceTypeX1e16xlarge        InstanceType = "x1e.16xlarge"
-	InstanceTypeX1e32xlarge        InstanceType = "x1e.32xlarge"
-	InstanceTypeX2iezn2xlarge      InstanceType = "x2iezn.2xlarge"
-	InstanceTypeX2iezn4xlarge      InstanceType = "x2iezn.4xlarge"
-	InstanceTypeX2iezn6xlarge      InstanceType = "x2iezn.6xlarge"
-	InstanceTypeX2iezn8xlarge      InstanceType = "x2iezn.8xlarge"
-	InstanceTypeX2iezn12xlarge     InstanceType = "x2iezn.12xlarge"
-	InstanceTypeX2ieznMetal        InstanceType = "x2iezn.metal"
-	InstanceTypeX2gdMedium         InstanceType = "x2gd.medium"
-	InstanceTypeX2gdLarge          InstanceType = "x2gd.large"
-	InstanceTypeX2gdXlarge         InstanceType = "x2gd.xlarge"
-	InstanceTypeX2gd2xlarge        InstanceType = "x2gd.2xlarge"
-	InstanceTypeX2gd4xlarge        InstanceType = "x2gd.4xlarge"
-	InstanceTypeX2gd8xlarge        InstanceType = "x2gd.8xlarge"
-	InstanceTypeX2gd12xlarge       InstanceType = "x2gd.12xlarge"
-	InstanceTypeX2gd16xlarge       InstanceType = "x2gd.16xlarge"
-	InstanceTypeX2gdMetal          InstanceType = "x2gd.metal"
-	InstanceTypeZ1dLarge           InstanceType = "z1d.large"
-	InstanceTypeZ1dXlarge          InstanceType = "z1d.xlarge"
-	InstanceTypeZ1d2xlarge         InstanceType = "z1d.2xlarge"
-	InstanceTypeZ1d3xlarge         InstanceType = "z1d.3xlarge"
-	InstanceTypeZ1d6xlarge         InstanceType = "z1d.6xlarge"
-	InstanceTypeZ1d12xlarge        InstanceType = "z1d.12xlarge"
-	InstanceTypeZ1dMetal           InstanceType = "z1d.metal"
-	InstanceTypeX2idn16xlarge      InstanceType = "x2idn.16xlarge"
-	InstanceTypeX2idn24xlarge      InstanceType = "x2idn.24xlarge"
-	InstanceTypeX2idn32xlarge      InstanceType = "x2idn.32xlarge"
-	InstanceTypeX2iednXlarge       InstanceType = "x2iedn.xlarge"
-	InstanceTypeX2iedn2xlarge      InstanceType = "x2iedn.2xlarge"
-	InstanceTypeX2iedn4xlarge      InstanceType = "x2iedn.4xlarge"
-	InstanceTypeX2iedn8xlarge      InstanceType = "x2iedn.8xlarge"
-	InstanceTypeX2iedn16xlarge     InstanceType = "x2iedn.16xlarge"
-	InstanceTypeX2iedn24xlarge     InstanceType = "x2iedn.24xlarge"
-	InstanceTypeX2iedn32xlarge     InstanceType = "x2iedn.32xlarge"
-	InstanceTypeC6aLarge           InstanceType = "c6a.large"
-	InstanceTypeC6aXlarge          InstanceType = "c6a.xlarge"
-	InstanceTypeC6a2xlarge         InstanceType = "c6a.2xlarge"
-	InstanceTypeC6a4xlarge         InstanceType = "c6a.4xlarge"
-	InstanceTypeC6a8xlarge         InstanceType = "c6a.8xlarge"
-	InstanceTypeC6a12xlarge        InstanceType = "c6a.12xlarge"
-	InstanceTypeC6a16xlarge        InstanceType = "c6a.16xlarge"
-	InstanceTypeC6a24xlarge        InstanceType = "c6a.24xlarge"
-	InstanceTypeC6a32xlarge        InstanceType = "c6a.32xlarge"
-	InstanceTypeC6a48xlarge        InstanceType = "c6a.48xlarge"
-	InstanceTypeC6aMetal           InstanceType = "c6a.metal"
-	InstanceTypeM6aMetal           InstanceType = "m6a.metal"
-	InstanceTypeI4iLarge           InstanceType = "i4i.large"
-	InstanceTypeI4iXlarge          InstanceType = "i4i.xlarge"
-	InstanceTypeI4i2xlarge         InstanceType = "i4i.2xlarge"
-	InstanceTypeI4i4xlarge         InstanceType = "i4i.4xlarge"
-	InstanceTypeI4i8xlarge         InstanceType = "i4i.8xlarge"
-	InstanceTypeI4i16xlarge        InstanceType = "i4i.16xlarge"
-	InstanceTypeI4i32xlarge        InstanceType = "i4i.32xlarge"
-	InstanceTypeI4iMetal           InstanceType = "i4i.metal"
-	InstanceTypeX2idnMetal         InstanceType = "x2idn.metal"
-	InstanceTypeX2iednMetal        InstanceType = "x2iedn.metal"
-	InstanceTypeC7gMedium          InstanceType = "c7g.medium"
-	InstanceTypeC7gLarge           InstanceType = "c7g.large"
-	InstanceTypeC7gXlarge          InstanceType = "c7g.xlarge"
-	InstanceTypeC7g2xlarge         InstanceType = "c7g.2xlarge"
-	InstanceTypeC7g4xlarge         InstanceType = "c7g.4xlarge"
-	InstanceTypeC7g8xlarge         InstanceType = "c7g.8xlarge"
-	InstanceTypeC7g12xlarge        InstanceType = "c7g.12xlarge"
-	InstanceTypeC7g16xlarge        InstanceType = "c7g.16xlarge"
-	InstanceTypeMac2Metal          InstanceType = "mac2.metal"
-	InstanceTypeC6idLarge          InstanceType = "c6id.large"
-	InstanceTypeC6idXlarge         InstanceType = "c6id.xlarge"
-	InstanceTypeC6id2xlarge        InstanceType = "c6id.2xlarge"
-	InstanceTypeC6id4xlarge        InstanceType = "c6id.4xlarge"
-	InstanceTypeC6id8xlarge        InstanceType = "c6id.8xlarge"
-	InstanceTypeC6id12xlarge       InstanceType = "c6id.12xlarge"
-	InstanceTypeC6id16xlarge       InstanceType = "c6id.16xlarge"
-	InstanceTypeC6id24xlarge       InstanceType = "c6id.24xlarge"
-	InstanceTypeC6id32xlarge       InstanceType = "c6id.32xlarge"
-	InstanceTypeC6idMetal          InstanceType = "c6id.metal"
-	InstanceTypeM6idLarge          InstanceType = "m6id.large"
-	InstanceTypeM6idXlarge         InstanceType = "m6id.xlarge"
-	InstanceTypeM6id2xlarge        InstanceType = "m6id.2xlarge"
-	InstanceTypeM6id4xlarge        InstanceType = "m6id.4xlarge"
-	InstanceTypeM6id8xlarge        InstanceType = "m6id.8xlarge"
-	InstanceTypeM6id12xlarge       InstanceType = "m6id.12xlarge"
-	InstanceTypeM6id16xlarge       InstanceType = "m6id.16xlarge"
-	InstanceTypeM6id24xlarge       InstanceType = "m6id.24xlarge"
-	InstanceTypeM6id32xlarge       InstanceType = "m6id.32xlarge"
-	InstanceTypeM6idMetal          InstanceType = "m6id.metal"
-	InstanceTypeR6idLarge          InstanceType = "r6id.large"
-	InstanceTypeR6idXlarge         InstanceType = "r6id.xlarge"
-	InstanceTypeR6id2xlarge        InstanceType = "r6id.2xlarge"
-	InstanceTypeR6id4xlarge        InstanceType = "r6id.4xlarge"
-	InstanceTypeR6id8xlarge        InstanceType = "r6id.8xlarge"
-	InstanceTypeR6id12xlarge       InstanceType = "r6id.12xlarge"
-	InstanceTypeR6id16xlarge       InstanceType = "r6id.16xlarge"
-	InstanceTypeR6id24xlarge       InstanceType = "r6id.24xlarge"
-	InstanceTypeR6id32xlarge       InstanceType = "r6id.32xlarge"
-	InstanceTypeR6idMetal          InstanceType = "r6id.metal"
-	InstanceTypeR6aLarge           InstanceType = "r6a.large"
-	InstanceTypeR6aXlarge          InstanceType = "r6a.xlarge"
-	InstanceTypeR6a2xlarge         InstanceType = "r6a.2xlarge"
-	InstanceTypeR6a4xlarge         InstanceType = "r6a.4xlarge"
-	InstanceTypeR6a8xlarge         InstanceType = "r6a.8xlarge"
-	InstanceTypeR6a12xlarge        InstanceType = "r6a.12xlarge"
-	InstanceTypeR6a16xlarge        InstanceType = "r6a.16xlarge"
-	InstanceTypeR6a24xlarge        InstanceType = "r6a.24xlarge"
-	InstanceTypeR6a32xlarge        InstanceType = "r6a.32xlarge"
-	InstanceTypeR6a48xlarge        InstanceType = "r6a.48xlarge"
-	InstanceTypeR6aMetal           InstanceType = "r6a.metal"
-	InstanceTypeP4de24xlarge       InstanceType = "p4de.24xlarge"
-	InstanceTypeU3tb156xlarge      InstanceType = "u-3tb1.56xlarge"
-	InstanceTypeU18tb1112xlarge    InstanceType = "u-18tb1.112xlarge"
-	InstanceTypeU24tb1112xlarge    InstanceType = "u-24tb1.112xlarge"
-	InstanceTypeTrn12xlarge        InstanceType = "trn1.2xlarge"
-	InstanceTypeTrn132xlarge       InstanceType = "trn1.32xlarge"
-	InstanceTypeHpc6id32xlarge     InstanceType = "hpc6id.32xlarge"
-	InstanceTypeC6inLarge          InstanceType = "c6in.large"
-	InstanceTypeC6inXlarge         InstanceType = "c6in.xlarge"
-	InstanceTypeC6in2xlarge        InstanceType = "c6in.2xlarge"
-	InstanceTypeC6in4xlarge        InstanceType = "c6in.4xlarge"
-	InstanceTypeC6in8xlarge        InstanceType = "c6in.8xlarge"
-	InstanceTypeC6in12xlarge       InstanceType = "c6in.12xlarge"
-	InstanceTypeC6in16xlarge       InstanceType = "c6in.16xlarge"
-	InstanceTypeC6in24xlarge       InstanceType = "c6in.24xlarge"
-	InstanceTypeC6in32xlarge       InstanceType = "c6in.32xlarge"
-	InstanceTypeM6inLarge          InstanceType = "m6in.large"
-	InstanceTypeM6inXlarge         InstanceType = "m6in.xlarge"
-	InstanceTypeM6in2xlarge        InstanceType = "m6in.2xlarge"
-	InstanceTypeM6in4xlarge        InstanceType = "m6in.4xlarge"
-	InstanceTypeM6in8xlarge        InstanceType = "m6in.8xlarge"
-	InstanceTypeM6in12xlarge       InstanceType = "m6in.12xlarge"
-	InstanceTypeM6in16xlarge       InstanceType = "m6in.16xlarge"
-	InstanceTypeM6in24xlarge       InstanceType = "m6in.24xlarge"
-	InstanceTypeM6in32xlarge       InstanceType = "m6in.32xlarge"
-	InstanceTypeM6idnLarge         InstanceType = "m6idn.large"
-	InstanceTypeM6idnXlarge        InstanceType = "m6idn.xlarge"
-	InstanceTypeM6idn2xlarge       InstanceType = "m6idn.2xlarge"
-	InstanceTypeM6idn4xlarge       InstanceType = "m6idn.4xlarge"
-	InstanceTypeM6idn8xlarge       InstanceType = "m6idn.8xlarge"
-	InstanceTypeM6idn12xlarge      InstanceType = "m6idn.12xlarge"
-	InstanceTypeM6idn16xlarge      InstanceType = "m6idn.16xlarge"
-	InstanceTypeM6idn24xlarge      InstanceType = "m6idn.24xlarge"
-	InstanceTypeM6idn32xlarge      InstanceType = "m6idn.32xlarge"
-	InstanceTypeR6inLarge          InstanceType = "r6in.large"
-	InstanceTypeR6inXlarge         InstanceType = "r6in.xlarge"
-	InstanceTypeR6in2xlarge        InstanceType = "r6in.2xlarge"
-	InstanceTypeR6in4xlarge        InstanceType = "r6in.4xlarge"
-	InstanceTypeR6in8xlarge        InstanceType = "r6in.8xlarge"
-	InstanceTypeR6in12xlarge       InstanceType = "r6in.12xlarge"
-	InstanceTypeR6in16xlarge       InstanceType = "r6in.16xlarge"
-	InstanceTypeR6in24xlarge       InstanceType = "r6in.24xlarge"
-	InstanceTypeR6in32xlarge       InstanceType = "r6in.32xlarge"
-	InstanceTypeR6idnLarge         InstanceType = "r6idn.large"
-	InstanceTypeR6idnXlarge        InstanceType = "r6idn.xlarge"
-	InstanceTypeR6idn2xlarge       InstanceType = "r6idn.2xlarge"
-	InstanceTypeR6idn4xlarge       InstanceType = "r6idn.4xlarge"
-	InstanceTypeR6idn8xlarge       InstanceType = "r6idn.8xlarge"
-	InstanceTypeR6idn12xlarge      InstanceType = "r6idn.12xlarge"
-	InstanceTypeR6idn16xlarge      InstanceType = "r6idn.16xlarge"
-	InstanceTypeR6idn24xlarge      InstanceType = "r6idn.24xlarge"
-	InstanceTypeR6idn32xlarge      InstanceType = "r6idn.32xlarge"
-	InstanceTypeC7gMetal           InstanceType = "c7g.metal"
-	InstanceTypeM7gMedium          InstanceType = "m7g.medium"
-	InstanceTypeM7gLarge           InstanceType = "m7g.large"
-	InstanceTypeM7gXlarge          InstanceType = "m7g.xlarge"
-	InstanceTypeM7g2xlarge         InstanceType = "m7g.2xlarge"
-	InstanceTypeM7g4xlarge         InstanceType = "m7g.4xlarge"
-	InstanceTypeM7g8xlarge         InstanceType = "m7g.8xlarge"
-	InstanceTypeM7g12xlarge        InstanceType = "m7g.12xlarge"
-	InstanceTypeM7g16xlarge        InstanceType = "m7g.16xlarge"
-	InstanceTypeM7gMetal           InstanceType = "m7g.metal"
-	InstanceTypeR7gMedium          InstanceType = "r7g.medium"
-	InstanceTypeR7gLarge           InstanceType = "r7g.large"
-	InstanceTypeR7gXlarge          InstanceType = "r7g.xlarge"
-	InstanceTypeR7g2xlarge         InstanceType = "r7g.2xlarge"
-	InstanceTypeR7g4xlarge         InstanceType = "r7g.4xlarge"
-	InstanceTypeR7g8xlarge         InstanceType = "r7g.8xlarge"
-	InstanceTypeR7g12xlarge        InstanceType = "r7g.12xlarge"
-	InstanceTypeR7g16xlarge        InstanceType = "r7g.16xlarge"
-	InstanceTypeR7gMetal           InstanceType = "r7g.metal"
-	InstanceTypeC6inMetal          InstanceType = "c6in.metal"
-	InstanceTypeM6inMetal          InstanceType = "m6in.metal"
-	InstanceTypeM6idnMetal         InstanceType = "m6idn.metal"
-	InstanceTypeR6inMetal          InstanceType = "r6in.metal"
-	InstanceTypeR6idnMetal         InstanceType = "r6idn.metal"
-	InstanceTypeInf2Xlarge         InstanceType = "inf2.xlarge"
-	InstanceTypeInf28xlarge        InstanceType = "inf2.8xlarge"
-	InstanceTypeInf224xlarge       InstanceType = "inf2.24xlarge"
-	InstanceTypeInf248xlarge       InstanceType = "inf2.48xlarge"
-	InstanceTypeTrn1n32xlarge      InstanceType = "trn1n.32xlarge"
-	InstanceTypeI4gLarge           InstanceType = "i4g.large"
-	InstanceTypeI4gXlarge          InstanceType = "i4g.xlarge"
-	InstanceTypeI4g2xlarge         InstanceType = "i4g.2xlarge"
-	InstanceTypeI4g4xlarge         InstanceType = "i4g.4xlarge"
-	InstanceTypeI4g8xlarge         InstanceType = "i4g.8xlarge"
-	InstanceTypeI4g16xlarge        InstanceType = "i4g.16xlarge"
-	InstanceTypeHpc7g4xlarge       InstanceType = "hpc7g.4xlarge"
-	InstanceTypeHpc7g8xlarge       InstanceType = "hpc7g.8xlarge"
-	InstanceTypeHpc7g16xlarge      InstanceType = "hpc7g.16xlarge"
-	InstanceTypeC7gnMedium         InstanceType = "c7gn.medium"
-	InstanceTypeC7gnLarge          InstanceType = "c7gn.large"
-	InstanceTypeC7gnXlarge         InstanceType = "c7gn.xlarge"
-	InstanceTypeC7gn2xlarge        InstanceType = "c7gn.2xlarge"
-	InstanceTypeC7gn4xlarge        InstanceType = "c7gn.4xlarge"
-	InstanceTypeC7gn8xlarge        InstanceType = "c7gn.8xlarge"
-	InstanceTypeC7gn12xlarge       InstanceType = "c7gn.12xlarge"
-	InstanceTypeC7gn16xlarge       InstanceType = "c7gn.16xlarge"
-	InstanceTypeP548xlarge         InstanceType = "p5.48xlarge"
-	InstanceTypeM7iLarge           InstanceType = "m7i.large"
-	InstanceTypeM7iXlarge          InstanceType = "m7i.xlarge"
-	InstanceTypeM7i2xlarge         InstanceType = "m7i.2xlarge"
-	InstanceTypeM7i4xlarge         InstanceType = "m7i.4xlarge"
-	InstanceTypeM7i8xlarge         InstanceType = "m7i.8xlarge"
-	InstanceTypeM7i12xlarge        InstanceType = "m7i.12xlarge"
-	InstanceTypeM7i16xlarge        InstanceType = "m7i.16xlarge"
-	InstanceTypeM7i24xlarge        InstanceType = "m7i.24xlarge"
-	InstanceTypeM7i48xlarge        InstanceType = "m7i.48xlarge"
-	InstanceTypeM7iFlexLarge       InstanceType = "m7i-flex.large"
-	InstanceTypeM7iFlexXlarge      InstanceType = "m7i-flex.xlarge"
-	InstanceTypeM7iFlex2xlarge     InstanceType = "m7i-flex.2xlarge"
-	InstanceTypeM7iFlex4xlarge     InstanceType = "m7i-flex.4xlarge"
-	InstanceTypeM7iFlex8xlarge     InstanceType = "m7i-flex.8xlarge"
-	InstanceTypeM7aMedium          InstanceType = "m7a.medium"
-	InstanceTypeM7aLarge           InstanceType = "m7a.large"
-	InstanceTypeM7aXlarge          InstanceType = "m7a.xlarge"
-	InstanceTypeM7a2xlarge         InstanceType = "m7a.2xlarge"
-	InstanceTypeM7a4xlarge         InstanceType = "m7a.4xlarge"
-	InstanceTypeM7a8xlarge         InstanceType = "m7a.8xlarge"
-	InstanceTypeM7a12xlarge        InstanceType = "m7a.12xlarge"
-	InstanceTypeM7a16xlarge        InstanceType = "m7a.16xlarge"
-	InstanceTypeM7a24xlarge        InstanceType = "m7a.24xlarge"
-	InstanceTypeM7a32xlarge        InstanceType = "m7a.32xlarge"
-	InstanceTypeM7a48xlarge        InstanceType = "m7a.48xlarge"
-	InstanceTypeM7aMetal48xl       InstanceType = "m7a.metal-48xl"
-	InstanceTypeHpc7a12xlarge      InstanceType = "hpc7a.12xlarge"
-	InstanceTypeHpc7a24xlarge      InstanceType = "hpc7a.24xlarge"
-	InstanceTypeHpc7a48xlarge      InstanceType = "hpc7a.48xlarge"
-	InstanceTypeHpc7a96xlarge      InstanceType = "hpc7a.96xlarge"
-	InstanceTypeC7gdMedium         InstanceType = "c7gd.medium"
-	InstanceTypeC7gdLarge          InstanceType = "c7gd.large"
-	InstanceTypeC7gdXlarge         InstanceType = "c7gd.xlarge"
-	InstanceTypeC7gd2xlarge        InstanceType = "c7gd.2xlarge"
-	InstanceTypeC7gd4xlarge        InstanceType = "c7gd.4xlarge"
-	InstanceTypeC7gd8xlarge        InstanceType = "c7gd.8xlarge"
-	InstanceTypeC7gd12xlarge       InstanceType = "c7gd.12xlarge"
-	InstanceTypeC7gd16xlarge       InstanceType = "c7gd.16xlarge"
-	InstanceTypeM7gdMedium         InstanceType = "m7gd.medium"
-	InstanceTypeM7gdLarge          InstanceType = "m7gd.large"
-	InstanceTypeM7gdXlarge         InstanceType = "m7gd.xlarge"
-	InstanceTypeM7gd2xlarge        InstanceType = "m7gd.2xlarge"
-	InstanceTypeM7gd4xlarge        InstanceType = "m7gd.4xlarge"
-	InstanceTypeM7gd8xlarge        InstanceType = "m7gd.8xlarge"
-	InstanceTypeM7gd12xlarge       InstanceType = "m7gd.12xlarge"
-	InstanceTypeM7gd16xlarge       InstanceType = "m7gd.16xlarge"
-	InstanceTypeR7gdMedium         InstanceType = "r7gd.medium"
-	InstanceTypeR7gdLarge          InstanceType = "r7gd.large"
-	InstanceTypeR7gdXlarge         InstanceType = "r7gd.xlarge"
-	InstanceTypeR7gd2xlarge        InstanceType = "r7gd.2xlarge"
-	InstanceTypeR7gd4xlarge        InstanceType = "r7gd.4xlarge"
-	InstanceTypeR7gd8xlarge        InstanceType = "r7gd.8xlarge"
-	InstanceTypeR7gd12xlarge       InstanceType = "r7gd.12xlarge"
-	InstanceTypeR7gd16xlarge       InstanceType = "r7gd.16xlarge"
-	InstanceTypeR7aMedium          InstanceType = "r7a.medium"
-	InstanceTypeR7aLarge           InstanceType = "r7a.large"
-	InstanceTypeR7aXlarge          InstanceType = "r7a.xlarge"
-	InstanceTypeR7a2xlarge         InstanceType = "r7a.2xlarge"
-	InstanceTypeR7a4xlarge         InstanceType = "r7a.4xlarge"
-	InstanceTypeR7a8xlarge         InstanceType = "r7a.8xlarge"
-	InstanceTypeR7a12xlarge        InstanceType = "r7a.12xlarge"
-	InstanceTypeR7a16xlarge        InstanceType = "r7a.16xlarge"
-	InstanceTypeR7a24xlarge        InstanceType = "r7a.24xlarge"
-	InstanceTypeR7a32xlarge        InstanceType = "r7a.32xlarge"
-	InstanceTypeR7a48xlarge        InstanceType = "r7a.48xlarge"
-	InstanceTypeC7iLarge           InstanceType = "c7i.large"
-	InstanceTypeC7iXlarge          InstanceType = "c7i.xlarge"
-	InstanceTypeC7i2xlarge         InstanceType = "c7i.2xlarge"
-	InstanceTypeC7i4xlarge         InstanceType = "c7i.4xlarge"
-	InstanceTypeC7i8xlarge         InstanceType = "c7i.8xlarge"
-	InstanceTypeC7i12xlarge        InstanceType = "c7i.12xlarge"
-	InstanceTypeC7i16xlarge        InstanceType = "c7i.16xlarge"
-	InstanceTypeC7i24xlarge        InstanceType = "c7i.24xlarge"
-	InstanceTypeC7i48xlarge        InstanceType = "c7i.48xlarge"
-	InstanceTypeMac2M2proMetal     InstanceType = "mac2-m2pro.metal"
-	InstanceTypeR7izLarge          InstanceType = "r7iz.large"
-	InstanceTypeR7izXlarge         InstanceType = "r7iz.xlarge"
-	InstanceTypeR7iz2xlarge        InstanceType = "r7iz.2xlarge"
-	InstanceTypeR7iz4xlarge        InstanceType = "r7iz.4xlarge"
-	InstanceTypeR7iz8xlarge        InstanceType = "r7iz.8xlarge"
-	InstanceTypeR7iz12xlarge       InstanceType = "r7iz.12xlarge"
-	InstanceTypeR7iz16xlarge       InstanceType = "r7iz.16xlarge"
-	InstanceTypeR7iz32xlarge       InstanceType = "r7iz.32xlarge"
-	InstanceTypeC7aMedium          InstanceType = "c7a.medium"
-	InstanceTypeC7aLarge           InstanceType = "c7a.large"
-	InstanceTypeC7aXlarge          InstanceType = "c7a.xlarge"
-	InstanceTypeC7a2xlarge         InstanceType = "c7a.2xlarge"
-	InstanceTypeC7a4xlarge         InstanceType = "c7a.4xlarge"
-	InstanceTypeC7a8xlarge         InstanceType = "c7a.8xlarge"
-	InstanceTypeC7a12xlarge        InstanceType = "c7a.12xlarge"
-	InstanceTypeC7a16xlarge        InstanceType = "c7a.16xlarge"
-	InstanceTypeC7a24xlarge        InstanceType = "c7a.24xlarge"
-	InstanceTypeC7a32xlarge        InstanceType = "c7a.32xlarge"
-	InstanceTypeC7a48xlarge        InstanceType = "c7a.48xlarge"
-	InstanceTypeC7aMetal48xl       InstanceType = "c7a.metal-48xl"
-	InstanceTypeR7aMetal48xl       InstanceType = "r7a.metal-48xl"
-	InstanceTypeR7iLarge           InstanceType = "r7i.large"
-	InstanceTypeR7iXlarge          InstanceType = "r7i.xlarge"
-	InstanceTypeR7i2xlarge         InstanceType = "r7i.2xlarge"
-	InstanceTypeR7i4xlarge         InstanceType = "r7i.4xlarge"
-	InstanceTypeR7i8xlarge         InstanceType = "r7i.8xlarge"
-	InstanceTypeR7i12xlarge        InstanceType = "r7i.12xlarge"
-	InstanceTypeR7i16xlarge        InstanceType = "r7i.16xlarge"
-	InstanceTypeR7i24xlarge        InstanceType = "r7i.24xlarge"
-	InstanceTypeR7i48xlarge        InstanceType = "r7i.48xlarge"
-	InstanceTypeDl2q24xlarge       InstanceType = "dl2q.24xlarge"
-	InstanceTypeMac2M2Metal        InstanceType = "mac2-m2.metal"
-	InstanceTypeI4i12xlarge        InstanceType = "i4i.12xlarge"
-	InstanceTypeI4i24xlarge        InstanceType = "i4i.24xlarge"
-	InstanceTypeC7iMetal24xl       InstanceType = "c7i.metal-24xl"
-	InstanceTypeC7iMetal48xl       InstanceType = "c7i.metal-48xl"
-	InstanceTypeM7iMetal24xl       InstanceType = "m7i.metal-24xl"
-	InstanceTypeM7iMetal48xl       InstanceType = "m7i.metal-48xl"
-	InstanceTypeR7iMetal24xl       InstanceType = "r7i.metal-24xl"
-	InstanceTypeR7iMetal48xl       InstanceType = "r7i.metal-48xl"
-	InstanceTypeR7izMetal16xl      InstanceType = "r7iz.metal-16xl"
-	InstanceTypeR7izMetal32xl      InstanceType = "r7iz.metal-32xl"
-	InstanceTypeC7gdMetal          InstanceType = "c7gd.metal"
-	InstanceTypeM7gdMetal          InstanceType = "m7gd.metal"
-	InstanceTypeR7gdMetal          InstanceType = "r7gd.metal"
-	InstanceTypeG6Xlarge           InstanceType = "g6.xlarge"
-	InstanceTypeG62xlarge          InstanceType = "g6.2xlarge"
-	InstanceTypeG64xlarge          InstanceType = "g6.4xlarge"
-	InstanceTypeG68xlarge          InstanceType = "g6.8xlarge"
-	InstanceTypeG612xlarge         InstanceType = "g6.12xlarge"
-	InstanceTypeG616xlarge         InstanceType = "g6.16xlarge"
-	InstanceTypeG624xlarge         InstanceType = "g6.24xlarge"
-	InstanceTypeG648xlarge         InstanceType = "g6.48xlarge"
-	InstanceTypeGr64xlarge         InstanceType = "gr6.4xlarge"
-	InstanceTypeGr68xlarge         InstanceType = "gr6.8xlarge"
-	InstanceTypeC7iFlexLarge       InstanceType = "c7i-flex.large"
-	InstanceTypeC7iFlexXlarge      InstanceType = "c7i-flex.xlarge"
-	InstanceTypeC7iFlex2xlarge     InstanceType = "c7i-flex.2xlarge"
-	InstanceTypeC7iFlex4xlarge     InstanceType = "c7i-flex.4xlarge"
-	InstanceTypeC7iFlex8xlarge     InstanceType = "c7i-flex.8xlarge"
-	InstanceTypeU7i12tb224xlarge   InstanceType = "u7i-12tb.224xlarge"
-	InstanceTypeU7in16tb224xlarge  InstanceType = "u7in-16tb.224xlarge"
-	InstanceTypeU7in24tb224xlarge  InstanceType = "u7in-24tb.224xlarge"
-	InstanceTypeU7in32tb224xlarge  InstanceType = "u7in-32tb.224xlarge"
-	InstanceTypeU7ib12tb224xlarge  InstanceType = "u7ib-12tb.224xlarge"
-	InstanceTypeC7gnMetal          InstanceType = "c7gn.metal"
-	InstanceTypeR8gMedium          InstanceType = "r8g.medium"
-	InstanceTypeR8gLarge           InstanceType = "r8g.large"
-	InstanceTypeR8gXlarge          InstanceType = "r8g.xlarge"
-	InstanceTypeR8g2xlarge         InstanceType = "r8g.2xlarge"
-	InstanceTypeR8g4xlarge         InstanceType = "r8g.4xlarge"
-	InstanceTypeR8g8xlarge         InstanceType = "r8g.8xlarge"
-	InstanceTypeR8g12xlarge        InstanceType = "r8g.12xlarge"
-	InstanceTypeR8g16xlarge        InstanceType = "r8g.16xlarge"
-	InstanceTypeR8g24xlarge        InstanceType = "r8g.24xlarge"
-	InstanceTypeR8g48xlarge        InstanceType = "r8g.48xlarge"
-	InstanceTypeR8gMetal24xl       InstanceType = "r8g.metal-24xl"
-	InstanceTypeR8gMetal48xl       InstanceType = "r8g.metal-48xl"
-	InstanceTypeMac2M1ultraMetal   InstanceType = "mac2-m1ultra.metal"
-	InstanceTypeG6eXlarge          InstanceType = "g6e.xlarge"
-	InstanceTypeG6e2xlarge         InstanceType = "g6e.2xlarge"
-	InstanceTypeG6e4xlarge         InstanceType = "g6e.4xlarge"
-	InstanceTypeG6e8xlarge         InstanceType = "g6e.8xlarge"
-	InstanceTypeG6e12xlarge        InstanceType = "g6e.12xlarge"
-	InstanceTypeG6e16xlarge        InstanceType = "g6e.16xlarge"
-	InstanceTypeG6e24xlarge        InstanceType = "g6e.24xlarge"
-	InstanceTypeG6e48xlarge        InstanceType = "g6e.48xlarge"
-	InstanceTypeC8gMedium          InstanceType = "c8g.medium"
-	InstanceTypeC8gLarge           InstanceType = "c8g.large"
-	InstanceTypeC8gXlarge          InstanceType = "c8g.xlarge"
-	InstanceTypeC8g2xlarge         InstanceType = "c8g.2xlarge"
-	InstanceTypeC8g4xlarge         InstanceType = "c8g.4xlarge"
-	InstanceTypeC8g8xlarge         InstanceType = "c8g.8xlarge"
-	InstanceTypeC8g12xlarge        InstanceType = "c8g.12xlarge"
-	InstanceTypeC8g16xlarge        InstanceType = "c8g.16xlarge"
-	InstanceTypeC8g24xlarge        InstanceType = "c8g.24xlarge"
-	InstanceTypeC8g48xlarge        InstanceType = "c8g.48xlarge"
-	InstanceTypeC8gMetal24xl       InstanceType = "c8g.metal-24xl"
-	InstanceTypeC8gMetal48xl       InstanceType = "c8g.metal-48xl"
-	InstanceTypeM8gMedium          InstanceType = "m8g.medium"
-	InstanceTypeM8gLarge           InstanceType = "m8g.large"
-	InstanceTypeM8gXlarge          InstanceType = "m8g.xlarge"
-	InstanceTypeM8g2xlarge         InstanceType = "m8g.2xlarge"
-	InstanceTypeM8g4xlarge         InstanceType = "m8g.4xlarge"
-	InstanceTypeM8g8xlarge         InstanceType = "m8g.8xlarge"
-	InstanceTypeM8g12xlarge        InstanceType = "m8g.12xlarge"
-	InstanceTypeM8g16xlarge        InstanceType = "m8g.16xlarge"
-	InstanceTypeM8g24xlarge        InstanceType = "m8g.24xlarge"
-	InstanceTypeM8g48xlarge        InstanceType = "m8g.48xlarge"
-	InstanceTypeM8gMetal24xl       InstanceType = "m8g.metal-24xl"
-	InstanceTypeM8gMetal48xl       InstanceType = "m8g.metal-48xl"
-	InstanceTypeX8gMedium          InstanceType = "x8g.medium"
-	InstanceTypeX8gLarge           InstanceType = "x8g.large"
-	InstanceTypeX8gXlarge          InstanceType = "x8g.xlarge"
-	InstanceTypeX8g2xlarge         InstanceType = "x8g.2xlarge"
-	InstanceTypeX8g4xlarge         InstanceType = "x8g.4xlarge"
-	InstanceTypeX8g8xlarge         InstanceType = "x8g.8xlarge"
-	InstanceTypeX8g12xlarge        InstanceType = "x8g.12xlarge"
-	InstanceTypeX8g16xlarge        InstanceType = "x8g.16xlarge"
-	InstanceTypeX8g24xlarge        InstanceType = "x8g.24xlarge"
-	InstanceTypeX8g48xlarge        InstanceType = "x8g.48xlarge"
-	InstanceTypeX8gMetal24xl       InstanceType = "x8g.metal-24xl"
-	InstanceTypeX8gMetal48xl       InstanceType = "x8g.metal-48xl"
-	InstanceTypeI7ieLarge          InstanceType = "i7ie.large"
-	InstanceTypeI7ieXlarge         InstanceType = "i7ie.xlarge"
-	InstanceTypeI7ie2xlarge        InstanceType = "i7ie.2xlarge"
-	InstanceTypeI7ie3xlarge        InstanceType = "i7ie.3xlarge"
-	InstanceTypeI7ie6xlarge        InstanceType = "i7ie.6xlarge"
-	InstanceTypeI7ie12xlarge       InstanceType = "i7ie.12xlarge"
-	InstanceTypeI7ie18xlarge       InstanceType = "i7ie.18xlarge"
-	InstanceTypeI7ie24xlarge       InstanceType = "i7ie.24xlarge"
-	InstanceTypeI7ie48xlarge       InstanceType = "i7ie.48xlarge"
-	InstanceTypeI8gLarge           InstanceType = "i8g.large"
-	InstanceTypeI8gXlarge          InstanceType = "i8g.xlarge"
-	InstanceTypeI8g2xlarge         InstanceType = "i8g.2xlarge"
-	InstanceTypeI8g4xlarge         InstanceType = "i8g.4xlarge"
-	InstanceTypeI8g8xlarge         InstanceType = "i8g.8xlarge"
-	InstanceTypeI8g12xlarge        InstanceType = "i8g.12xlarge"
-	InstanceTypeI8g16xlarge        InstanceType = "i8g.16xlarge"
-	InstanceTypeI8g24xlarge        InstanceType = "i8g.24xlarge"
-	InstanceTypeI8gMetal24xl       InstanceType = "i8g.metal-24xl"
-	InstanceTypeU7i6tb112xlarge    InstanceType = "u7i-6tb.112xlarge"
-	InstanceTypeU7i8tb112xlarge    InstanceType = "u7i-8tb.112xlarge"
-	InstanceTypeU7inh32tb480xlarge InstanceType = "u7inh-32tb.480xlarge"
-	InstanceTypeP5e48xlarge        InstanceType = "p5e.48xlarge"
-	InstanceTypeP5en48xlarge       InstanceType = "p5en.48xlarge"
-	InstanceTypeF212xlarge         InstanceType = "f2.12xlarge"
-	InstanceTypeF248xlarge         InstanceType = "f2.48xlarge"
-	InstanceTypeTrn248xlarge       InstanceType = "trn2.48xlarge"
-	InstanceTypeC7iFlex12xlarge    InstanceType = "c7i-flex.12xlarge"
-	InstanceTypeC7iFlex16xlarge    InstanceType = "c7i-flex.16xlarge"
-	InstanceTypeM7iFlex12xlarge    InstanceType = "m7i-flex.12xlarge"
-	InstanceTypeM7iFlex16xlarge    InstanceType = "m7i-flex.16xlarge"
-	InstanceTypeI7ieMetal24xl      InstanceType = "i7ie.metal-24xl"
-	InstanceTypeI7ieMetal48xl      InstanceType = "i7ie.metal-48xl"
-	InstanceTypeI8g48xlarge        InstanceType = "i8g.48xlarge"
-	InstanceTypeC8gdMedium         InstanceType = "c8gd.medium"
-	InstanceTypeC8gdLarge          InstanceType = "c8gd.large"
-	InstanceTypeC8gdXlarge         InstanceType = "c8gd.xlarge"
-	InstanceTypeC8gd2xlarge        InstanceType = "c8gd.2xlarge"
-	InstanceTypeC8gd4xlarge        InstanceType = "c8gd.4xlarge"
-	InstanceTypeC8gd8xlarge        InstanceType = "c8gd.8xlarge"
-	InstanceTypeC8gd12xlarge       InstanceType = "c8gd.12xlarge"
-	InstanceTypeC8gd16xlarge       InstanceType = "c8gd.16xlarge"
-	InstanceTypeC8gd24xlarge       InstanceType = "c8gd.24xlarge"
-	InstanceTypeC8gd48xlarge       InstanceType = "c8gd.48xlarge"
-	InstanceTypeC8gdMetal24xl      InstanceType = "c8gd.metal-24xl"
-	InstanceTypeC8gdMetal48xl      InstanceType = "c8gd.metal-48xl"
-	InstanceTypeI7iLarge           InstanceType = "i7i.large"
-	InstanceTypeI7iXlarge          InstanceType = "i7i.xlarge"
-	InstanceTypeI7i2xlarge         InstanceType = "i7i.2xlarge"
-	InstanceTypeI7i4xlarge         InstanceType = "i7i.4xlarge"
-	InstanceTypeI7i8xlarge         InstanceType = "i7i.8xlarge"
-	InstanceTypeI7i12xlarge        InstanceType = "i7i.12xlarge"
-	InstanceTypeI7i16xlarge        InstanceType = "i7i.16xlarge"
-	InstanceTypeI7i24xlarge        InstanceType = "i7i.24xlarge"
-	InstanceTypeI7i48xlarge        InstanceType = "i7i.48xlarge"
-	InstanceTypeI7iMetal24xl       InstanceType = "i7i.metal-24xl"
-	InstanceTypeI7iMetal48xl       InstanceType = "i7i.metal-48xl"
-	InstanceTypeP6B20048xlarge     InstanceType = "p6-b200.48xlarge"
-	InstanceTypeM8gdMedium         InstanceType = "m8gd.medium"
-	InstanceTypeM8gdLarge          InstanceType = "m8gd.large"
-	InstanceTypeM8gdXlarge         InstanceType = "m8gd.xlarge"
-	InstanceTypeM8gd2xlarge        InstanceType = "m8gd.2xlarge"
-	InstanceTypeM8gd4xlarge        InstanceType = "m8gd.4xlarge"
-	InstanceTypeM8gd8xlarge        InstanceType = "m8gd.8xlarge"
-	InstanceTypeM8gd12xlarge       InstanceType = "m8gd.12xlarge"
-	InstanceTypeM8gd16xlarge       InstanceType = "m8gd.16xlarge"
-	InstanceTypeM8gd24xlarge       InstanceType = "m8gd.24xlarge"
-	InstanceTypeM8gd48xlarge       InstanceType = "m8gd.48xlarge"
-	InstanceTypeM8gdMetal24xl      InstanceType = "m8gd.metal-24xl"
-	InstanceTypeM8gdMetal48xl      InstanceType = "m8gd.metal-48xl"
-	InstanceTypeR8gdMedium         InstanceType = "r8gd.medium"
-	InstanceTypeR8gdLarge          InstanceType = "r8gd.large"
-	InstanceTypeR8gdXlarge         InstanceType = "r8gd.xlarge"
-	InstanceTypeR8gd2xlarge        InstanceType = "r8gd.2xlarge"
-	InstanceTypeR8gd4xlarge        InstanceType = "r8gd.4xlarge"
-	InstanceTypeR8gd8xlarge        InstanceType = "r8gd.8xlarge"
-	InstanceTypeR8gd12xlarge       InstanceType = "r8gd.12xlarge"
-	InstanceTypeR8gd16xlarge       InstanceType = "r8gd.16xlarge"
-	InstanceTypeR8gd24xlarge       InstanceType = "r8gd.24xlarge"
-	InstanceTypeR8gd48xlarge       InstanceType = "r8gd.48xlarge"
-	InstanceTypeR8gdMetal24xl      InstanceType = "r8gd.metal-24xl"
-	InstanceTypeR8gdMetal48xl      InstanceType = "r8gd.metal-48xl"
-	InstanceTypeC8gnMedium         InstanceType = "c8gn.medium"
-	InstanceTypeC8gnLarge          InstanceType = "c8gn.large"
-	InstanceTypeC8gnXlarge         InstanceType = "c8gn.xlarge"
-	InstanceTypeC8gn2xlarge        InstanceType = "c8gn.2xlarge"
-	InstanceTypeC8gn4xlarge        InstanceType = "c8gn.4xlarge"
-	InstanceTypeC8gn8xlarge        InstanceType = "c8gn.8xlarge"
-	InstanceTypeC8gn12xlarge       InstanceType = "c8gn.12xlarge"
-	InstanceTypeC8gn16xlarge       InstanceType = "c8gn.16xlarge"
-	InstanceTypeC8gn24xlarge       InstanceType = "c8gn.24xlarge"
-	InstanceTypeC8gn48xlarge       InstanceType = "c8gn.48xlarge"
-	InstanceTypeC8gnMetal24xl      InstanceType = "c8gn.metal-24xl"
-	InstanceTypeC8gnMetal48xl      InstanceType = "c8gn.metal-48xl"
-	InstanceTypeF26xlarge          InstanceType = "f2.6xlarge"
-	InstanceTypeP6eGb20036xlarge   InstanceType = "p6e-gb200.36xlarge"
-	InstanceTypeG6fLarge           InstanceType = "g6f.large"
-	InstanceTypeG6fXlarge          InstanceType = "g6f.xlarge"
-	InstanceTypeG6f2xlarge         InstanceType = "g6f.2xlarge"
-	InstanceTypeG6f4xlarge         InstanceType = "g6f.4xlarge"
-	InstanceTypeGr6f4xlarge        InstanceType = "gr6f.4xlarge"
-	InstanceTypeP54xlarge          InstanceType = "p5.4xlarge"
-	InstanceTypeR8iLarge           InstanceType = "r8i.large"
-	InstanceTypeR8iXlarge          InstanceType = "r8i.xlarge"
-	InstanceTypeR8i2xlarge         InstanceType = "r8i.2xlarge"
-	InstanceTypeR8i4xlarge         InstanceType = "r8i.4xlarge"
-	InstanceTypeR8i8xlarge         InstanceType = "r8i.8xlarge"
-	InstanceTypeR8i12xlarge        InstanceType = "r8i.12xlarge"
-	InstanceTypeR8i16xlarge        InstanceType = "r8i.16xlarge"
-	InstanceTypeR8i24xlarge        InstanceType = "r8i.24xlarge"
-	InstanceTypeR8i32xlarge        InstanceType = "r8i.32xlarge"
-	InstanceTypeR8i48xlarge        InstanceType = "r8i.48xlarge"
-	InstanceTypeR8i96xlarge        InstanceType = "r8i.96xlarge"
-	InstanceTypeR8iMetal48xl       InstanceType = "r8i.metal-48xl"
-	InstanceTypeR8iMetal96xl       InstanceType = "r8i.metal-96xl"
-	InstanceTypeR8iFlexLarge       InstanceType = "r8i-flex.large"
-	InstanceTypeR8iFlexXlarge      InstanceType = "r8i-flex.xlarge"
-	InstanceTypeR8iFlex2xlarge     InstanceType = "r8i-flex.2xlarge"
-	InstanceTypeR8iFlex4xlarge     InstanceType = "r8i-flex.4xlarge"
-	InstanceTypeR8iFlex8xlarge     InstanceType = "r8i-flex.8xlarge"
-	InstanceTypeR8iFlex12xlarge    InstanceType = "r8i-flex.12xlarge"
-	InstanceTypeR8iFlex16xlarge    InstanceType = "r8i-flex.16xlarge"
-	InstanceTypeM8iLarge           InstanceType = "m8i.large"
-	InstanceTypeM8iXlarge          InstanceType = "m8i.xlarge"
-	InstanceTypeM8i2xlarge         InstanceType = "m8i.2xlarge"
-	InstanceTypeM8i4xlarge         InstanceType = "m8i.4xlarge"
-	InstanceTypeM8i8xlarge         InstanceType = "m8i.8xlarge"
-	InstanceTypeM8i12xlarge        InstanceType = "m8i.12xlarge"
-	InstanceTypeM8i16xlarge        InstanceType = "m8i.16xlarge"
-	InstanceTypeM8i24xlarge        InstanceType = "m8i.24xlarge"
-	InstanceTypeM8i32xlarge        InstanceType = "m8i.32xlarge"
-	InstanceTypeM8i48xlarge        InstanceType = "m8i.48xlarge"
-	InstanceTypeM8i96xlarge        InstanceType = "m8i.96xlarge"
-	InstanceTypeM8iMetal48xl       InstanceType = "m8i.metal-48xl"
-	InstanceTypeM8iMetal96xl       InstanceType = "m8i.metal-96xl"
-	InstanceTypeM8iFlexLarge       InstanceType = "m8i-flex.large"
-	InstanceTypeM8iFlexXlarge      InstanceType = "m8i-flex.xlarge"
-	InstanceTypeM8iFlex2xlarge     InstanceType = "m8i-flex.2xlarge"
-	InstanceTypeM8iFlex4xlarge     InstanceType = "m8i-flex.4xlarge"
-	InstanceTypeM8iFlex8xlarge     InstanceType = "m8i-flex.8xlarge"
-	InstanceTypeM8iFlex12xlarge    InstanceType = "m8i-flex.12xlarge"
-	InstanceTypeM8iFlex16xlarge    InstanceType = "m8i-flex.16xlarge"
-	InstanceTypeI8geLarge          InstanceType = "i8ge.large"
-	InstanceTypeI8geXlarge         InstanceType = "i8ge.xlarge"
-	InstanceTypeI8ge2xlarge        InstanceType = "i8ge.2xlarge"
-	InstanceTypeI8ge3xlarge        InstanceType = "i8ge.3xlarge"
-	InstanceTypeI8ge6xlarge        InstanceType = "i8ge.6xlarge"
-	InstanceTypeI8ge12xlarge       InstanceType = "i8ge.12xlarge"
-	InstanceTypeI8ge18xlarge       InstanceType = "i8ge.18xlarge"
-	InstanceTypeI8ge24xlarge       InstanceType = "i8ge.24xlarge"
-	InstanceTypeI8ge48xlarge       InstanceType = "i8ge.48xlarge"
-	InstanceTypeI8geMetal24xl      InstanceType = "i8ge.metal-24xl"
-	InstanceTypeI8geMetal48xl      InstanceType = "i8ge.metal-48xl"
-	InstanceTypeMacM4Metal         InstanceType = "mac-m4.metal"
-	InstanceTypeMacM4proMetal      InstanceType = "mac-m4pro.metal"
-	InstanceTypeR8gnMedium         InstanceType = "r8gn.medium"
-	InstanceTypeR8gnLarge          InstanceType = "r8gn.large"
-	InstanceTypeR8gnXlarge         InstanceType = "r8gn.xlarge"
-	InstanceTypeR8gn2xlarge        InstanceType = "r8gn.2xlarge"
-	InstanceTypeR8gn4xlarge        InstanceType = "r8gn.4xlarge"
-	InstanceTypeR8gn8xlarge        InstanceType = "r8gn.8xlarge"
-	InstanceTypeR8gn12xlarge       InstanceType = "r8gn.12xlarge"
-	InstanceTypeR8gn16xlarge       InstanceType = "r8gn.16xlarge"
-	InstanceTypeR8gn24xlarge       InstanceType = "r8gn.24xlarge"
-	InstanceTypeR8gn48xlarge       InstanceType = "r8gn.48xlarge"
-	InstanceTypeR8gnMetal24xl      InstanceType = "r8gn.metal-24xl"
-	InstanceTypeR8gnMetal48xl      InstanceType = "r8gn.metal-48xl"
-	InstanceTypeC8iLarge           InstanceType = "c8i.large"
-	InstanceTypeC8iXlarge          InstanceType = "c8i.xlarge"
-	InstanceTypeC8i2xlarge         InstanceType = "c8i.2xlarge"
-	InstanceTypeC8i4xlarge         InstanceType = "c8i.4xlarge"
-	InstanceTypeC8i8xlarge         InstanceType = "c8i.8xlarge"
-	InstanceTypeC8i12xlarge        InstanceType = "c8i.12xlarge"
-	InstanceTypeC8i16xlarge        InstanceType = "c8i.16xlarge"
-	InstanceTypeC8i24xlarge        InstanceType = "c8i.24xlarge"
-	InstanceTypeC8i32xlarge        InstanceType = "c8i.32xlarge"
-	InstanceTypeC8i48xlarge        InstanceType = "c8i.48xlarge"
-	InstanceTypeC8i96xlarge        InstanceType = "c8i.96xlarge"
-	InstanceTypeC8iMetal48xl       InstanceType = "c8i.metal-48xl"
-	InstanceTypeC8iMetal96xl       InstanceType = "c8i.metal-96xl"
-	InstanceTypeC8iFlexLarge       InstanceType = "c8i-flex.large"
-	InstanceTypeC8iFlexXlarge      InstanceType = "c8i-flex.xlarge"
-	InstanceTypeC8iFlex2xlarge     InstanceType = "c8i-flex.2xlarge"
-	InstanceTypeC8iFlex4xlarge     InstanceType = "c8i-flex.4xlarge"
-	InstanceTypeC8iFlex8xlarge     InstanceType = "c8i-flex.8xlarge"
-	InstanceTypeC8iFlex12xlarge    InstanceType = "c8i-flex.12xlarge"
-	InstanceTypeC8iFlex16xlarge    InstanceType = "c8i-flex.16xlarge"
-	InstanceTypeR8gbMedium         InstanceType = "r8gb.medium"
-	InstanceTypeR8gbLarge          InstanceType = "r8gb.large"
-	InstanceTypeR8gbXlarge         InstanceType = "r8gb.xlarge"
-	InstanceTypeR8gb2xlarge        InstanceType = "r8gb.2xlarge"
-	InstanceTypeR8gb4xlarge        InstanceType = "r8gb.4xlarge"
-	InstanceTypeR8gb8xlarge        InstanceType = "r8gb.8xlarge"
-	InstanceTypeR8gb12xlarge       InstanceType = "r8gb.12xlarge"
-	InstanceTypeR8gb16xlarge       InstanceType = "r8gb.16xlarge"
-	InstanceTypeR8gb24xlarge       InstanceType = "r8gb.24xlarge"
-	InstanceTypeR8gbMetal24xl      InstanceType = "r8gb.metal-24xl"
-	InstanceTypeM8aMedium          InstanceType = "m8a.medium"
-	InstanceTypeM8aLarge           InstanceType = "m8a.large"
-	InstanceTypeM8aXlarge          InstanceType = "m8a.xlarge"
-	InstanceTypeM8a2xlarge         InstanceType = "m8a.2xlarge"
-	InstanceTypeM8a4xlarge         InstanceType = "m8a.4xlarge"
-	InstanceTypeM8a8xlarge         InstanceType = "m8a.8xlarge"
-	InstanceTypeM8a12xlarge        InstanceType = "m8a.12xlarge"
-	InstanceTypeM8a16xlarge        InstanceType = "m8a.16xlarge"
-	InstanceTypeM8a24xlarge        InstanceType = "m8a.24xlarge"
-	InstanceTypeM8a48xlarge        InstanceType = "m8a.48xlarge"
-	InstanceTypeM8aMetal24xl       InstanceType = "m8a.metal-24xl"
-	InstanceTypeM8aMetal48xl       InstanceType = "m8a.metal-48xl"
-	InstanceTypeTrn23xlarge        InstanceType = "trn2.3xlarge"
-	InstanceTypeR8aMedium          InstanceType = "r8a.medium"
-	InstanceTypeR8aLarge           InstanceType = "r8a.large"
-	InstanceTypeR8aXlarge          InstanceType = "r8a.xlarge"
-	InstanceTypeR8a2xlarge         InstanceType = "r8a.2xlarge"
-	InstanceTypeR8a4xlarge         InstanceType = "r8a.4xlarge"
-	InstanceTypeR8a8xlarge         InstanceType = "r8a.8xlarge"
-	InstanceTypeR8a12xlarge        InstanceType = "r8a.12xlarge"
-	InstanceTypeR8a16xlarge        InstanceType = "r8a.16xlarge"
-	InstanceTypeR8a24xlarge        InstanceType = "r8a.24xlarge"
-	InstanceTypeR8a48xlarge        InstanceType = "r8a.48xlarge"
-	InstanceTypeR8aMetal24xl       InstanceType = "r8a.metal-24xl"
-	InstanceTypeR8aMetal48xl       InstanceType = "r8a.metal-48xl"
-	InstanceTypeP6B30048xlarge     InstanceType = "p6-b300.48xlarge"
-	InstanceTypeC8aMedium          InstanceType = "c8a.medium"
-	InstanceTypeC8aLarge           InstanceType = "c8a.large"
-	InstanceTypeC8aXlarge          InstanceType = "c8a.xlarge"
-	InstanceTypeC8a2xlarge         InstanceType = "c8a.2xlarge"
-	InstanceTypeC8a4xlarge         InstanceType = "c8a.4xlarge"
-	InstanceTypeC8a8xlarge         InstanceType = "c8a.8xlarge"
-	InstanceTypeC8a12xlarge        InstanceType = "c8a.12xlarge"
-	InstanceTypeC8a16xlarge        InstanceType = "c8a.16xlarge"
-	InstanceTypeC8a24xlarge        InstanceType = "c8a.24xlarge"
-	InstanceTypeC8a48xlarge        InstanceType = "c8a.48xlarge"
-	InstanceTypeC8aMetal24xl       InstanceType = "c8a.metal-24xl"
-	InstanceTypeC8aMetal48xl       InstanceType = "c8a.metal-48xl"
+	InstanceTypeA1Medium            InstanceType = "a1.medium"
+	InstanceTypeA1Large             InstanceType = "a1.large"
+	InstanceTypeA1Xlarge            InstanceType = "a1.xlarge"
+	InstanceTypeA12xlarge           InstanceType = "a1.2xlarge"
+	InstanceTypeA14xlarge           InstanceType = "a1.4xlarge"
+	InstanceTypeA1Metal             InstanceType = "a1.metal"
+	InstanceTypeC1Medium            InstanceType = "c1.medium"
+	InstanceTypeC1Xlarge            InstanceType = "c1.xlarge"
+	InstanceTypeC3Large             InstanceType = "c3.large"
+	InstanceTypeC3Xlarge            InstanceType = "c3.xlarge"
+	InstanceTypeC32xlarge           InstanceType = "c3.2xlarge"
+	InstanceTypeC34xlarge           InstanceType = "c3.4xlarge"
+	InstanceTypeC38xlarge           InstanceType = "c3.8xlarge"
+	InstanceTypeC4Large             InstanceType = "c4.large"
+	InstanceTypeC4Xlarge            InstanceType = "c4.xlarge"
+	InstanceTypeC42xlarge           InstanceType = "c4.2xlarge"
+	InstanceTypeC44xlarge           InstanceType = "c4.4xlarge"
+	InstanceTypeC48xlarge           InstanceType = "c4.8xlarge"
+	InstanceTypeC5Large             InstanceType = "c5.large"
+	InstanceTypeC5Xlarge            InstanceType = "c5.xlarge"
+	InstanceTypeC52xlarge           InstanceType = "c5.2xlarge"
+	InstanceTypeC54xlarge           InstanceType = "c5.4xlarge"
+	InstanceTypeC59xlarge           InstanceType = "c5.9xlarge"
+	InstanceTypeC512xlarge          InstanceType = "c5.12xlarge"
+	InstanceTypeC518xlarge          InstanceType = "c5.18xlarge"
+	InstanceTypeC524xlarge          InstanceType = "c5.24xlarge"
+	InstanceTypeC5Metal             InstanceType = "c5.metal"
+	InstanceTypeC5aLarge            InstanceType = "c5a.large"
+	InstanceTypeC5aXlarge           InstanceType = "c5a.xlarge"
+	InstanceTypeC5a2xlarge          InstanceType = "c5a.2xlarge"
+	InstanceTypeC5a4xlarge          InstanceType = "c5a.4xlarge"
+	InstanceTypeC5a8xlarge          InstanceType = "c5a.8xlarge"
+	InstanceTypeC5a12xlarge         InstanceType = "c5a.12xlarge"
+	InstanceTypeC5a16xlarge         InstanceType = "c5a.16xlarge"
+	InstanceTypeC5a24xlarge         InstanceType = "c5a.24xlarge"
+	InstanceTypeC5adLarge           InstanceType = "c5ad.large"
+	InstanceTypeC5adXlarge          InstanceType = "c5ad.xlarge"
+	InstanceTypeC5ad2xlarge         InstanceType = "c5ad.2xlarge"
+	InstanceTypeC5ad4xlarge         InstanceType = "c5ad.4xlarge"
+	InstanceTypeC5ad8xlarge         InstanceType = "c5ad.8xlarge"
+	InstanceTypeC5ad12xlarge        InstanceType = "c5ad.12xlarge"
+	InstanceTypeC5ad16xlarge        InstanceType = "c5ad.16xlarge"
+	InstanceTypeC5ad24xlarge        InstanceType = "c5ad.24xlarge"
+	InstanceTypeC5dLarge            InstanceType = "c5d.large"
+	InstanceTypeC5dXlarge           InstanceType = "c5d.xlarge"
+	InstanceTypeC5d2xlarge          InstanceType = "c5d.2xlarge"
+	InstanceTypeC5d4xlarge          InstanceType = "c5d.4xlarge"
+	InstanceTypeC5d9xlarge          InstanceType = "c5d.9xlarge"
+	InstanceTypeC5d12xlarge         InstanceType = "c5d.12xlarge"
+	InstanceTypeC5d18xlarge         InstanceType = "c5d.18xlarge"
+	InstanceTypeC5d24xlarge         InstanceType = "c5d.24xlarge"
+	InstanceTypeC5dMetal            InstanceType = "c5d.metal"
+	InstanceTypeC5nLarge            InstanceType = "c5n.large"
+	InstanceTypeC5nXlarge           InstanceType = "c5n.xlarge"
+	InstanceTypeC5n2xlarge          InstanceType = "c5n.2xlarge"
+	InstanceTypeC5n4xlarge          InstanceType = "c5n.4xlarge"
+	InstanceTypeC5n9xlarge          InstanceType = "c5n.9xlarge"
+	InstanceTypeC5n18xlarge         InstanceType = "c5n.18xlarge"
+	InstanceTypeC5nMetal            InstanceType = "c5n.metal"
+	InstanceTypeC6gMedium           InstanceType = "c6g.medium"
+	InstanceTypeC6gLarge            InstanceType = "c6g.large"
+	InstanceTypeC6gXlarge           InstanceType = "c6g.xlarge"
+	InstanceTypeC6g2xlarge          InstanceType = "c6g.2xlarge"
+	InstanceTypeC6g4xlarge          InstanceType = "c6g.4xlarge"
+	InstanceTypeC6g8xlarge          InstanceType = "c6g.8xlarge"
+	InstanceTypeC6g12xlarge         InstanceType = "c6g.12xlarge"
+	InstanceTypeC6g16xlarge         InstanceType = "c6g.16xlarge"
+	InstanceTypeC6gMetal            InstanceType = "c6g.metal"
+	InstanceTypeC6gdMedium          InstanceType = "c6gd.medium"
+	InstanceTypeC6gdLarge           InstanceType = "c6gd.large"
+	InstanceTypeC6gdXlarge          InstanceType = "c6gd.xlarge"
+	InstanceTypeC6gd2xlarge         InstanceType = "c6gd.2xlarge"
+	InstanceTypeC6gd4xlarge         InstanceType = "c6gd.4xlarge"
+	InstanceTypeC6gd8xlarge         InstanceType = "c6gd.8xlarge"
+	InstanceTypeC6gd12xlarge        InstanceType = "c6gd.12xlarge"
+	InstanceTypeC6gd16xlarge        InstanceType = "c6gd.16xlarge"
+	InstanceTypeC6gdMetal           InstanceType = "c6gd.metal"
+	InstanceTypeC6gnMedium          InstanceType = "c6gn.medium"
+	InstanceTypeC6gnLarge           InstanceType = "c6gn.large"
+	InstanceTypeC6gnXlarge          InstanceType = "c6gn.xlarge"
+	InstanceTypeC6gn2xlarge         InstanceType = "c6gn.2xlarge"
+	InstanceTypeC6gn4xlarge         InstanceType = "c6gn.4xlarge"
+	InstanceTypeC6gn8xlarge         InstanceType = "c6gn.8xlarge"
+	InstanceTypeC6gn12xlarge        InstanceType = "c6gn.12xlarge"
+	InstanceTypeC6gn16xlarge        InstanceType = "c6gn.16xlarge"
+	InstanceTypeC6iLarge            InstanceType = "c6i.large"
+	InstanceTypeC6iXlarge           InstanceType = "c6i.xlarge"
+	InstanceTypeC6i2xlarge          InstanceType = "c6i.2xlarge"
+	InstanceTypeC6i4xlarge          InstanceType = "c6i.4xlarge"
+	InstanceTypeC6i8xlarge          InstanceType = "c6i.8xlarge"
+	InstanceTypeC6i12xlarge         InstanceType = "c6i.12xlarge"
+	InstanceTypeC6i16xlarge         InstanceType = "c6i.16xlarge"
+	InstanceTypeC6i24xlarge         InstanceType = "c6i.24xlarge"
+	InstanceTypeC6i32xlarge         InstanceType = "c6i.32xlarge"
+	InstanceTypeC6iMetal            InstanceType = "c6i.metal"
+	InstanceTypeCc14xlarge          InstanceType = "cc1.4xlarge"
+	InstanceTypeCc28xlarge          InstanceType = "cc2.8xlarge"
+	InstanceTypeCg14xlarge          InstanceType = "cg1.4xlarge"
+	InstanceTypeCr18xlarge          InstanceType = "cr1.8xlarge"
+	InstanceTypeD2Xlarge            InstanceType = "d2.xlarge"
+	InstanceTypeD22xlarge           InstanceType = "d2.2xlarge"
+	InstanceTypeD24xlarge           InstanceType = "d2.4xlarge"
+	InstanceTypeD28xlarge           InstanceType = "d2.8xlarge"
+	InstanceTypeD3Xlarge            InstanceType = "d3.xlarge"
+	InstanceTypeD32xlarge           InstanceType = "d3.2xlarge"
+	InstanceTypeD34xlarge           InstanceType = "d3.4xlarge"
+	InstanceTypeD38xlarge           InstanceType = "d3.8xlarge"
+	InstanceTypeD3enXlarge          InstanceType = "d3en.xlarge"
+	InstanceTypeD3en2xlarge         InstanceType = "d3en.2xlarge"
+	InstanceTypeD3en4xlarge         InstanceType = "d3en.4xlarge"
+	InstanceTypeD3en6xlarge         InstanceType = "d3en.6xlarge"
+	InstanceTypeD3en8xlarge         InstanceType = "d3en.8xlarge"
+	InstanceTypeD3en12xlarge        InstanceType = "d3en.12xlarge"
+	InstanceTypeDl124xlarge         InstanceType = "dl1.24xlarge"
+	InstanceTypeF12xlarge           InstanceType = "f1.2xlarge"
+	InstanceTypeF14xlarge           InstanceType = "f1.4xlarge"
+	InstanceTypeF116xlarge          InstanceType = "f1.16xlarge"
+	InstanceTypeG22xlarge           InstanceType = "g2.2xlarge"
+	InstanceTypeG28xlarge           InstanceType = "g2.8xlarge"
+	InstanceTypeG34xlarge           InstanceType = "g3.4xlarge"
+	InstanceTypeG38xlarge           InstanceType = "g3.8xlarge"
+	InstanceTypeG316xlarge          InstanceType = "g3.16xlarge"
+	InstanceTypeG3sXlarge           InstanceType = "g3s.xlarge"
+	InstanceTypeG4adXlarge          InstanceType = "g4ad.xlarge"
+	InstanceTypeG4ad2xlarge         InstanceType = "g4ad.2xlarge"
+	InstanceTypeG4ad4xlarge         InstanceType = "g4ad.4xlarge"
+	InstanceTypeG4ad8xlarge         InstanceType = "g4ad.8xlarge"
+	InstanceTypeG4ad16xlarge        InstanceType = "g4ad.16xlarge"
+	InstanceTypeG4dnXlarge          InstanceType = "g4dn.xlarge"
+	InstanceTypeG4dn2xlarge         InstanceType = "g4dn.2xlarge"
+	InstanceTypeG4dn4xlarge         InstanceType = "g4dn.4xlarge"
+	InstanceTypeG4dn8xlarge         InstanceType = "g4dn.8xlarge"
+	InstanceTypeG4dn12xlarge        InstanceType = "g4dn.12xlarge"
+	InstanceTypeG4dn16xlarge        InstanceType = "g4dn.16xlarge"
+	InstanceTypeG4dnMetal           InstanceType = "g4dn.metal"
+	InstanceTypeG5Xlarge            InstanceType = "g5.xlarge"
+	InstanceTypeG52xlarge           InstanceType = "g5.2xlarge"
+	InstanceTypeG54xlarge           InstanceType = "g5.4xlarge"
+	InstanceTypeG58xlarge           InstanceType = "g5.8xlarge"
+	InstanceTypeG512xlarge          InstanceType = "g5.12xlarge"
+	InstanceTypeG516xlarge          InstanceType = "g5.16xlarge"
+	InstanceTypeG524xlarge          InstanceType = "g5.24xlarge"
+	InstanceTypeG548xlarge          InstanceType = "g5.48xlarge"
+	InstanceTypeG5gXlarge           InstanceType = "g5g.xlarge"
+	InstanceTypeG5g2xlarge          InstanceType = "g5g.2xlarge"
+	InstanceTypeG5g4xlarge          InstanceType = "g5g.4xlarge"
+	InstanceTypeG5g8xlarge          InstanceType = "g5g.8xlarge"
+	InstanceTypeG5g16xlarge         InstanceType = "g5g.16xlarge"
+	InstanceTypeG5gMetal            InstanceType = "g5g.metal"
+	InstanceTypeHi14xlarge          InstanceType = "hi1.4xlarge"
+	InstanceTypeHpc6a48xlarge       InstanceType = "hpc6a.48xlarge"
+	InstanceTypeHs18xlarge          InstanceType = "hs1.8xlarge"
+	InstanceTypeH12xlarge           InstanceType = "h1.2xlarge"
+	InstanceTypeH14xlarge           InstanceType = "h1.4xlarge"
+	InstanceTypeH18xlarge           InstanceType = "h1.8xlarge"
+	InstanceTypeH116xlarge          InstanceType = "h1.16xlarge"
+	InstanceTypeI2Xlarge            InstanceType = "i2.xlarge"
+	InstanceTypeI22xlarge           InstanceType = "i2.2xlarge"
+	InstanceTypeI24xlarge           InstanceType = "i2.4xlarge"
+	InstanceTypeI28xlarge           InstanceType = "i2.8xlarge"
+	InstanceTypeI3Large             InstanceType = "i3.large"
+	InstanceTypeI3Xlarge            InstanceType = "i3.xlarge"
+	InstanceTypeI32xlarge           InstanceType = "i3.2xlarge"
+	InstanceTypeI34xlarge           InstanceType = "i3.4xlarge"
+	InstanceTypeI38xlarge           InstanceType = "i3.8xlarge"
+	InstanceTypeI316xlarge          InstanceType = "i3.16xlarge"
+	InstanceTypeI3Metal             InstanceType = "i3.metal"
+	InstanceTypeI3enLarge           InstanceType = "i3en.large"
+	InstanceTypeI3enXlarge          InstanceType = "i3en.xlarge"
+	InstanceTypeI3en2xlarge         InstanceType = "i3en.2xlarge"
+	InstanceTypeI3en3xlarge         InstanceType = "i3en.3xlarge"
+	InstanceTypeI3en6xlarge         InstanceType = "i3en.6xlarge"
+	InstanceTypeI3en12xlarge        InstanceType = "i3en.12xlarge"
+	InstanceTypeI3en24xlarge        InstanceType = "i3en.24xlarge"
+	InstanceTypeI3enMetal           InstanceType = "i3en.metal"
+	InstanceTypeIm4gnLarge          InstanceType = "im4gn.large"
+	InstanceTypeIm4gnXlarge         InstanceType = "im4gn.xlarge"
+	InstanceTypeIm4gn2xlarge        InstanceType = "im4gn.2xlarge"
+	InstanceTypeIm4gn4xlarge        InstanceType = "im4gn.4xlarge"
+	InstanceTypeIm4gn8xlarge        InstanceType = "im4gn.8xlarge"
+	InstanceTypeIm4gn16xlarge       InstanceType = "im4gn.16xlarge"
+	InstanceTypeInf1Xlarge          InstanceType = "inf1.xlarge"
+	InstanceTypeInf12xlarge         InstanceType = "inf1.2xlarge"
+	InstanceTypeInf16xlarge         InstanceType = "inf1.6xlarge"
+	InstanceTypeInf124xlarge        InstanceType = "inf1.24xlarge"
+	InstanceTypeIs4genMedium        InstanceType = "is4gen.medium"
+	InstanceTypeIs4genLarge         InstanceType = "is4gen.large"
+	InstanceTypeIs4genXlarge        InstanceType = "is4gen.xlarge"
+	InstanceTypeIs4gen2xlarge       InstanceType = "is4gen.2xlarge"
+	InstanceTypeIs4gen4xlarge       InstanceType = "is4gen.4xlarge"
+	InstanceTypeIs4gen8xlarge       InstanceType = "is4gen.8xlarge"
+	InstanceTypeM1Small             InstanceType = "m1.small"
+	InstanceTypeM1Medium            InstanceType = "m1.medium"
+	InstanceTypeM1Large             InstanceType = "m1.large"
+	InstanceTypeM1Xlarge            InstanceType = "m1.xlarge"
+	InstanceTypeM2Xlarge            InstanceType = "m2.xlarge"
+	InstanceTypeM22xlarge           InstanceType = "m2.2xlarge"
+	InstanceTypeM24xlarge           InstanceType = "m2.4xlarge"
+	InstanceTypeM3Medium            InstanceType = "m3.medium"
+	InstanceTypeM3Large             InstanceType = "m3.large"
+	InstanceTypeM3Xlarge            InstanceType = "m3.xlarge"
+	InstanceTypeM32xlarge           InstanceType = "m3.2xlarge"
+	InstanceTypeM4Large             InstanceType = "m4.large"
+	InstanceTypeM4Xlarge            InstanceType = "m4.xlarge"
+	InstanceTypeM42xlarge           InstanceType = "m4.2xlarge"
+	InstanceTypeM44xlarge           InstanceType = "m4.4xlarge"
+	InstanceTypeM410xlarge          InstanceType = "m4.10xlarge"
+	InstanceTypeM416xlarge          InstanceType = "m4.16xlarge"
+	InstanceTypeM5Large             InstanceType = "m5.large"
+	InstanceTypeM5Xlarge            InstanceType = "m5.xlarge"
+	InstanceTypeM52xlarge           InstanceType = "m5.2xlarge"
+	InstanceTypeM54xlarge           InstanceType = "m5.4xlarge"
+	InstanceTypeM58xlarge           InstanceType = "m5.8xlarge"
+	InstanceTypeM512xlarge          InstanceType = "m5.12xlarge"
+	InstanceTypeM516xlarge          InstanceType = "m5.16xlarge"
+	InstanceTypeM524xlarge          InstanceType = "m5.24xlarge"
+	InstanceTypeM5Metal             InstanceType = "m5.metal"
+	InstanceTypeM5aLarge            InstanceType = "m5a.large"
+	InstanceTypeM5aXlarge           InstanceType = "m5a.xlarge"
+	InstanceTypeM5a2xlarge          InstanceType = "m5a.2xlarge"
+	InstanceTypeM5a4xlarge          InstanceType = "m5a.4xlarge"
+	InstanceTypeM5a8xlarge          InstanceType = "m5a.8xlarge"
+	InstanceTypeM5a12xlarge         InstanceType = "m5a.12xlarge"
+	InstanceTypeM5a16xlarge         InstanceType = "m5a.16xlarge"
+	InstanceTypeM5a24xlarge         InstanceType = "m5a.24xlarge"
+	InstanceTypeM5adLarge           InstanceType = "m5ad.large"
+	InstanceTypeM5adXlarge          InstanceType = "m5ad.xlarge"
+	InstanceTypeM5ad2xlarge         InstanceType = "m5ad.2xlarge"
+	InstanceTypeM5ad4xlarge         InstanceType = "m5ad.4xlarge"
+	InstanceTypeM5ad8xlarge         InstanceType = "m5ad.8xlarge"
+	InstanceTypeM5ad12xlarge        InstanceType = "m5ad.12xlarge"
+	InstanceTypeM5ad16xlarge        InstanceType = "m5ad.16xlarge"
+	InstanceTypeM5ad24xlarge        InstanceType = "m5ad.24xlarge"
+	InstanceTypeM5dLarge            InstanceType = "m5d.large"
+	InstanceTypeM5dXlarge           InstanceType = "m5d.xlarge"
+	InstanceTypeM5d2xlarge          InstanceType = "m5d.2xlarge"
+	InstanceTypeM5d4xlarge          InstanceType = "m5d.4xlarge"
+	InstanceTypeM5d8xlarge          InstanceType = "m5d.8xlarge"
+	InstanceTypeM5d12xlarge         InstanceType = "m5d.12xlarge"
+	InstanceTypeM5d16xlarge         InstanceType = "m5d.16xlarge"
+	InstanceTypeM5d24xlarge         InstanceType = "m5d.24xlarge"
+	InstanceTypeM5dMetal            InstanceType = "m5d.metal"
+	InstanceTypeM5dnLarge           InstanceType = "m5dn.large"
+	InstanceTypeM5dnXlarge          InstanceType = "m5dn.xlarge"
+	InstanceTypeM5dn2xlarge         InstanceType = "m5dn.2xlarge"
+	InstanceTypeM5dn4xlarge         InstanceType = "m5dn.4xlarge"
+	InstanceTypeM5dn8xlarge         InstanceType = "m5dn.8xlarge"
+	InstanceTypeM5dn12xlarge        InstanceType = "m5dn.12xlarge"
+	InstanceTypeM5dn16xlarge        InstanceType = "m5dn.16xlarge"
+	InstanceTypeM5dn24xlarge        InstanceType = "m5dn.24xlarge"
+	InstanceTypeM5dnMetal           InstanceType = "m5dn.metal"
+	InstanceTypeM5nLarge            InstanceType = "m5n.large"
+	InstanceTypeM5nXlarge           InstanceType = "m5n.xlarge"
+	InstanceTypeM5n2xlarge          InstanceType = "m5n.2xlarge"
+	InstanceTypeM5n4xlarge          InstanceType = "m5n.4xlarge"
+	InstanceTypeM5n8xlarge          InstanceType = "m5n.8xlarge"
+	InstanceTypeM5n12xlarge         InstanceType = "m5n.12xlarge"
+	InstanceTypeM5n16xlarge         InstanceType = "m5n.16xlarge"
+	InstanceTypeM5n24xlarge         InstanceType = "m5n.24xlarge"
+	InstanceTypeM5nMetal            InstanceType = "m5n.metal"
+	InstanceTypeM5znLarge           InstanceType = "m5zn.large"
+	InstanceTypeM5znXlarge          InstanceType = "m5zn.xlarge"
+	InstanceTypeM5zn2xlarge         InstanceType = "m5zn.2xlarge"
+	InstanceTypeM5zn3xlarge         InstanceType = "m5zn.3xlarge"
+	InstanceTypeM5zn6xlarge         InstanceType = "m5zn.6xlarge"
+	InstanceTypeM5zn12xlarge        InstanceType = "m5zn.12xlarge"
+	InstanceTypeM5znMetal           InstanceType = "m5zn.metal"
+	InstanceTypeM6aLarge            InstanceType = "m6a.large"
+	InstanceTypeM6aXlarge           InstanceType = "m6a.xlarge"
+	InstanceTypeM6a2xlarge          InstanceType = "m6a.2xlarge"
+	InstanceTypeM6a4xlarge          InstanceType = "m6a.4xlarge"
+	InstanceTypeM6a8xlarge          InstanceType = "m6a.8xlarge"
+	InstanceTypeM6a12xlarge         InstanceType = "m6a.12xlarge"
+	InstanceTypeM6a16xlarge         InstanceType = "m6a.16xlarge"
+	InstanceTypeM6a24xlarge         InstanceType = "m6a.24xlarge"
+	InstanceTypeM6a32xlarge         InstanceType = "m6a.32xlarge"
+	InstanceTypeM6a48xlarge         InstanceType = "m6a.48xlarge"
+	InstanceTypeM6gMetal            InstanceType = "m6g.metal"
+	InstanceTypeM6gMedium           InstanceType = "m6g.medium"
+	InstanceTypeM6gLarge            InstanceType = "m6g.large"
+	InstanceTypeM6gXlarge           InstanceType = "m6g.xlarge"
+	InstanceTypeM6g2xlarge          InstanceType = "m6g.2xlarge"
+	InstanceTypeM6g4xlarge          InstanceType = "m6g.4xlarge"
+	InstanceTypeM6g8xlarge          InstanceType = "m6g.8xlarge"
+	InstanceTypeM6g12xlarge         InstanceType = "m6g.12xlarge"
+	InstanceTypeM6g16xlarge         InstanceType = "m6g.16xlarge"
+	InstanceTypeM6gdMetal           InstanceType = "m6gd.metal"
+	InstanceTypeM6gdMedium          InstanceType = "m6gd.medium"
+	InstanceTypeM6gdLarge           InstanceType = "m6gd.large"
+	InstanceTypeM6gdXlarge          InstanceType = "m6gd.xlarge"
+	InstanceTypeM6gd2xlarge         InstanceType = "m6gd.2xlarge"
+	InstanceTypeM6gd4xlarge         InstanceType = "m6gd.4xlarge"
+	InstanceTypeM6gd8xlarge         InstanceType = "m6gd.8xlarge"
+	InstanceTypeM6gd12xlarge        InstanceType = "m6gd.12xlarge"
+	InstanceTypeM6gd16xlarge        InstanceType = "m6gd.16xlarge"
+	InstanceTypeM6iLarge            InstanceType = "m6i.large"
+	InstanceTypeM6iXlarge           InstanceType = "m6i.xlarge"
+	InstanceTypeM6i2xlarge          InstanceType = "m6i.2xlarge"
+	InstanceTypeM6i4xlarge          InstanceType = "m6i.4xlarge"
+	InstanceTypeM6i8xlarge          InstanceType = "m6i.8xlarge"
+	InstanceTypeM6i12xlarge         InstanceType = "m6i.12xlarge"
+	InstanceTypeM6i16xlarge         InstanceType = "m6i.16xlarge"
+	InstanceTypeM6i24xlarge         InstanceType = "m6i.24xlarge"
+	InstanceTypeM6i32xlarge         InstanceType = "m6i.32xlarge"
+	InstanceTypeM6iMetal            InstanceType = "m6i.metal"
+	InstanceTypeMac1Metal           InstanceType = "mac1.metal"
+	InstanceTypeP2Xlarge            InstanceType = "p2.xlarge"
+	InstanceTypeP28xlarge           InstanceType = "p2.8xlarge"
+	InstanceTypeP216xlarge          InstanceType = "p2.16xlarge"
+	InstanceTypeP32xlarge           InstanceType = "p3.2xlarge"
+	InstanceTypeP38xlarge           InstanceType = "p3.8xlarge"
+	InstanceTypeP316xlarge          InstanceType = "p3.16xlarge"
+	InstanceTypeP3dn24xlarge        InstanceType = "p3dn.24xlarge"
+	InstanceTypeP4d24xlarge         InstanceType = "p4d.24xlarge"
+	InstanceTypeR3Large             InstanceType = "r3.large"
+	InstanceTypeR3Xlarge            InstanceType = "r3.xlarge"
+	InstanceTypeR32xlarge           InstanceType = "r3.2xlarge"
+	InstanceTypeR34xlarge           InstanceType = "r3.4xlarge"
+	InstanceTypeR38xlarge           InstanceType = "r3.8xlarge"
+	InstanceTypeR4Large             InstanceType = "r4.large"
+	InstanceTypeR4Xlarge            InstanceType = "r4.xlarge"
+	InstanceTypeR42xlarge           InstanceType = "r4.2xlarge"
+	InstanceTypeR44xlarge           InstanceType = "r4.4xlarge"
+	InstanceTypeR48xlarge           InstanceType = "r4.8xlarge"
+	InstanceTypeR416xlarge          InstanceType = "r4.16xlarge"
+	InstanceTypeR5Large             InstanceType = "r5.large"
+	InstanceTypeR5Xlarge            InstanceType = "r5.xlarge"
+	InstanceTypeR52xlarge           InstanceType = "r5.2xlarge"
+	InstanceTypeR54xlarge           InstanceType = "r5.4xlarge"
+	InstanceTypeR58xlarge           InstanceType = "r5.8xlarge"
+	InstanceTypeR512xlarge          InstanceType = "r5.12xlarge"
+	InstanceTypeR516xlarge          InstanceType = "r5.16xlarge"
+	InstanceTypeR524xlarge          InstanceType = "r5.24xlarge"
+	InstanceTypeR5Metal             InstanceType = "r5.metal"
+	InstanceTypeR5aLarge            InstanceType = "r5a.large"
+	InstanceTypeR5aXlarge           InstanceType = "r5a.xlarge"
+	InstanceTypeR5a2xlarge          InstanceType = "r5a.2xlarge"
+	InstanceTypeR5a4xlarge          InstanceType = "r5a.4xlarge"
+	InstanceTypeR5a8xlarge          InstanceType = "r5a.8xlarge"
+	InstanceTypeR5a12xlarge         InstanceType = "r5a.12xlarge"
+	InstanceTypeR5a16xlarge         InstanceType = "r5a.16xlarge"
+	InstanceTypeR5a24xlarge         InstanceType = "r5a.24xlarge"
+	InstanceTypeR5adLarge           InstanceType = "r5ad.large"
+	InstanceTypeR5adXlarge          InstanceType = "r5ad.xlarge"
+	InstanceTypeR5ad2xlarge         InstanceType = "r5ad.2xlarge"
+	InstanceTypeR5ad4xlarge         InstanceType = "r5ad.4xlarge"
+	InstanceTypeR5ad8xlarge         InstanceType = "r5ad.8xlarge"
+	InstanceTypeR5ad12xlarge        InstanceType = "r5ad.12xlarge"
+	InstanceTypeR5ad16xlarge        InstanceType = "r5ad.16xlarge"
+	InstanceTypeR5ad24xlarge        InstanceType = "r5ad.24xlarge"
+	InstanceTypeR5bLarge            InstanceType = "r5b.large"
+	InstanceTypeR5bXlarge           InstanceType = "r5b.xlarge"
+	InstanceTypeR5b2xlarge          InstanceType = "r5b.2xlarge"
+	InstanceTypeR5b4xlarge          InstanceType = "r5b.4xlarge"
+	InstanceTypeR5b8xlarge          InstanceType = "r5b.8xlarge"
+	InstanceTypeR5b12xlarge         InstanceType = "r5b.12xlarge"
+	InstanceTypeR5b16xlarge         InstanceType = "r5b.16xlarge"
+	InstanceTypeR5b24xlarge         InstanceType = "r5b.24xlarge"
+	InstanceTypeR5bMetal            InstanceType = "r5b.metal"
+	InstanceTypeR5dLarge            InstanceType = "r5d.large"
+	InstanceTypeR5dXlarge           InstanceType = "r5d.xlarge"
+	InstanceTypeR5d2xlarge          InstanceType = "r5d.2xlarge"
+	InstanceTypeR5d4xlarge          InstanceType = "r5d.4xlarge"
+	InstanceTypeR5d8xlarge          InstanceType = "r5d.8xlarge"
+	InstanceTypeR5d12xlarge         InstanceType = "r5d.12xlarge"
+	InstanceTypeR5d16xlarge         InstanceType = "r5d.16xlarge"
+	InstanceTypeR5d24xlarge         InstanceType = "r5d.24xlarge"
+	InstanceTypeR5dMetal            InstanceType = "r5d.metal"
+	InstanceTypeR5dnLarge           InstanceType = "r5dn.large"
+	InstanceTypeR5dnXlarge          InstanceType = "r5dn.xlarge"
+	InstanceTypeR5dn2xlarge         InstanceType = "r5dn.2xlarge"
+	InstanceTypeR5dn4xlarge         InstanceType = "r5dn.4xlarge"
+	InstanceTypeR5dn8xlarge         InstanceType = "r5dn.8xlarge"
+	InstanceTypeR5dn12xlarge        InstanceType = "r5dn.12xlarge"
+	InstanceTypeR5dn16xlarge        InstanceType = "r5dn.16xlarge"
+	InstanceTypeR5dn24xlarge        InstanceType = "r5dn.24xlarge"
+	InstanceTypeR5dnMetal           InstanceType = "r5dn.metal"
+	InstanceTypeR5nLarge            InstanceType = "r5n.large"
+	InstanceTypeR5nXlarge           InstanceType = "r5n.xlarge"
+	InstanceTypeR5n2xlarge          InstanceType = "r5n.2xlarge"
+	InstanceTypeR5n4xlarge          InstanceType = "r5n.4xlarge"
+	InstanceTypeR5n8xlarge          InstanceType = "r5n.8xlarge"
+	InstanceTypeR5n12xlarge         InstanceType = "r5n.12xlarge"
+	InstanceTypeR5n16xlarge         InstanceType = "r5n.16xlarge"
+	InstanceTypeR5n24xlarge         InstanceType = "r5n.24xlarge"
+	InstanceTypeR5nMetal            InstanceType = "r5n.metal"
+	InstanceTypeR6gMedium           InstanceType = "r6g.medium"
+	InstanceTypeR6gLarge            InstanceType = "r6g.large"
+	InstanceTypeR6gXlarge           InstanceType = "r6g.xlarge"
+	InstanceTypeR6g2xlarge          InstanceType = "r6g.2xlarge"
+	InstanceTypeR6g4xlarge          InstanceType = "r6g.4xlarge"
+	InstanceTypeR6g8xlarge          InstanceType = "r6g.8xlarge"
+	InstanceTypeR6g12xlarge         InstanceType = "r6g.12xlarge"
+	InstanceTypeR6g16xlarge         InstanceType = "r6g.16xlarge"
+	InstanceTypeR6gMetal            InstanceType = "r6g.metal"
+	InstanceTypeR6gdMedium          InstanceType = "r6gd.medium"
+	InstanceTypeR6gdLarge           InstanceType = "r6gd.large"
+	InstanceTypeR6gdXlarge          InstanceType = "r6gd.xlarge"
+	InstanceTypeR6gd2xlarge         InstanceType = "r6gd.2xlarge"
+	InstanceTypeR6gd4xlarge         InstanceType = "r6gd.4xlarge"
+	InstanceTypeR6gd8xlarge         InstanceType = "r6gd.8xlarge"
+	InstanceTypeR6gd12xlarge        InstanceType = "r6gd.12xlarge"
+	InstanceTypeR6gd16xlarge        InstanceType = "r6gd.16xlarge"
+	InstanceTypeR6gdMetal           InstanceType = "r6gd.metal"
+	InstanceTypeR6iLarge            InstanceType = "r6i.large"
+	InstanceTypeR6iXlarge           InstanceType = "r6i.xlarge"
+	InstanceTypeR6i2xlarge          InstanceType = "r6i.2xlarge"
+	InstanceTypeR6i4xlarge          InstanceType = "r6i.4xlarge"
+	InstanceTypeR6i8xlarge          InstanceType = "r6i.8xlarge"
+	InstanceTypeR6i12xlarge         InstanceType = "r6i.12xlarge"
+	InstanceTypeR6i16xlarge         InstanceType = "r6i.16xlarge"
+	InstanceTypeR6i24xlarge         InstanceType = "r6i.24xlarge"
+	InstanceTypeR6i32xlarge         InstanceType = "r6i.32xlarge"
+	InstanceTypeR6iMetal            InstanceType = "r6i.metal"
+	InstanceTypeT1Micro             InstanceType = "t1.micro"
+	InstanceTypeT2Nano              InstanceType = "t2.nano"
+	InstanceTypeT2Micro             InstanceType = "t2.micro"
+	InstanceTypeT2Small             InstanceType = "t2.small"
+	InstanceTypeT2Medium            InstanceType = "t2.medium"
+	InstanceTypeT2Large             InstanceType = "t2.large"
+	InstanceTypeT2Xlarge            InstanceType = "t2.xlarge"
+	InstanceTypeT22xlarge           InstanceType = "t2.2xlarge"
+	InstanceTypeT3Nano              InstanceType = "t3.nano"
+	InstanceTypeT3Micro             InstanceType = "t3.micro"
+	InstanceTypeT3Small             InstanceType = "t3.small"
+	InstanceTypeT3Medium            InstanceType = "t3.medium"
+	InstanceTypeT3Large             InstanceType = "t3.large"
+	InstanceTypeT3Xlarge            InstanceType = "t3.xlarge"
+	InstanceTypeT32xlarge           InstanceType = "t3.2xlarge"
+	InstanceTypeT3aNano             InstanceType = "t3a.nano"
+	InstanceTypeT3aMicro            InstanceType = "t3a.micro"
+	InstanceTypeT3aSmall            InstanceType = "t3a.small"
+	InstanceTypeT3aMedium           InstanceType = "t3a.medium"
+	InstanceTypeT3aLarge            InstanceType = "t3a.large"
+	InstanceTypeT3aXlarge           InstanceType = "t3a.xlarge"
+	InstanceTypeT3a2xlarge          InstanceType = "t3a.2xlarge"
+	InstanceTypeT4gNano             InstanceType = "t4g.nano"
+	InstanceTypeT4gMicro            InstanceType = "t4g.micro"
+	InstanceTypeT4gSmall            InstanceType = "t4g.small"
+	InstanceTypeT4gMedium           InstanceType = "t4g.medium"
+	InstanceTypeT4gLarge            InstanceType = "t4g.large"
+	InstanceTypeT4gXlarge           InstanceType = "t4g.xlarge"
+	InstanceTypeT4g2xlarge          InstanceType = "t4g.2xlarge"
+	InstanceTypeU6tb156xlarge       InstanceType = "u-6tb1.56xlarge"
+	InstanceTypeU6tb1112xlarge      InstanceType = "u-6tb1.112xlarge"
+	InstanceTypeU9tb1112xlarge      InstanceType = "u-9tb1.112xlarge"
+	InstanceTypeU12tb1112xlarge     InstanceType = "u-12tb1.112xlarge"
+	InstanceTypeU6tb1Metal          InstanceType = "u-6tb1.metal"
+	InstanceTypeU9tb1Metal          InstanceType = "u-9tb1.metal"
+	InstanceTypeU12tb1Metal         InstanceType = "u-12tb1.metal"
+	InstanceTypeU18tb1Metal         InstanceType = "u-18tb1.metal"
+	InstanceTypeU24tb1Metal         InstanceType = "u-24tb1.metal"
+	InstanceTypeVt13xlarge          InstanceType = "vt1.3xlarge"
+	InstanceTypeVt16xlarge          InstanceType = "vt1.6xlarge"
+	InstanceTypeVt124xlarge         InstanceType = "vt1.24xlarge"
+	InstanceTypeX116xlarge          InstanceType = "x1.16xlarge"
+	InstanceTypeX132xlarge          InstanceType = "x1.32xlarge"
+	InstanceTypeX1eXlarge           InstanceType = "x1e.xlarge"
+	InstanceTypeX1e2xlarge          InstanceType = "x1e.2xlarge"
+	InstanceTypeX1e4xlarge          InstanceType = "x1e.4xlarge"
+	InstanceTypeX1e8xlarge          InstanceType = "x1e.8xlarge"
+	InstanceTypeX1e16xlarge         InstanceType = "x1e.16xlarge"
+	InstanceTypeX1e32xlarge         InstanceType = "x1e.32xlarge"
+	InstanceTypeX2iezn2xlarge       InstanceType = "x2iezn.2xlarge"
+	InstanceTypeX2iezn4xlarge       InstanceType = "x2iezn.4xlarge"
+	InstanceTypeX2iezn6xlarge       InstanceType = "x2iezn.6xlarge"
+	InstanceTypeX2iezn8xlarge       InstanceType = "x2iezn.8xlarge"
+	InstanceTypeX2iezn12xlarge      InstanceType = "x2iezn.12xlarge"
+	InstanceTypeX2ieznMetal         InstanceType = "x2iezn.metal"
+	InstanceTypeX2gdMedium          InstanceType = "x2gd.medium"
+	InstanceTypeX2gdLarge           InstanceType = "x2gd.large"
+	InstanceTypeX2gdXlarge          InstanceType = "x2gd.xlarge"
+	InstanceTypeX2gd2xlarge         InstanceType = "x2gd.2xlarge"
+	InstanceTypeX2gd4xlarge         InstanceType = "x2gd.4xlarge"
+	InstanceTypeX2gd8xlarge         InstanceType = "x2gd.8xlarge"
+	InstanceTypeX2gd12xlarge        InstanceType = "x2gd.12xlarge"
+	InstanceTypeX2gd16xlarge        InstanceType = "x2gd.16xlarge"
+	InstanceTypeX2gdMetal           InstanceType = "x2gd.metal"
+	InstanceTypeZ1dLarge            InstanceType = "z1d.large"
+	InstanceTypeZ1dXlarge           InstanceType = "z1d.xlarge"
+	InstanceTypeZ1d2xlarge          InstanceType = "z1d.2xlarge"
+	InstanceTypeZ1d3xlarge          InstanceType = "z1d.3xlarge"
+	InstanceTypeZ1d6xlarge          InstanceType = "z1d.6xlarge"
+	InstanceTypeZ1d12xlarge         InstanceType = "z1d.12xlarge"
+	InstanceTypeZ1dMetal            InstanceType = "z1d.metal"
+	InstanceTypeX2idn16xlarge       InstanceType = "x2idn.16xlarge"
+	InstanceTypeX2idn24xlarge       InstanceType = "x2idn.24xlarge"
+	InstanceTypeX2idn32xlarge       InstanceType = "x2idn.32xlarge"
+	InstanceTypeX2iednXlarge        InstanceType = "x2iedn.xlarge"
+	InstanceTypeX2iedn2xlarge       InstanceType = "x2iedn.2xlarge"
+	InstanceTypeX2iedn4xlarge       InstanceType = "x2iedn.4xlarge"
+	InstanceTypeX2iedn8xlarge       InstanceType = "x2iedn.8xlarge"
+	InstanceTypeX2iedn16xlarge      InstanceType = "x2iedn.16xlarge"
+	InstanceTypeX2iedn24xlarge      InstanceType = "x2iedn.24xlarge"
+	InstanceTypeX2iedn32xlarge      InstanceType = "x2iedn.32xlarge"
+	InstanceTypeC6aLarge            InstanceType = "c6a.large"
+	InstanceTypeC6aXlarge           InstanceType = "c6a.xlarge"
+	InstanceTypeC6a2xlarge          InstanceType = "c6a.2xlarge"
+	InstanceTypeC6a4xlarge          InstanceType = "c6a.4xlarge"
+	InstanceTypeC6a8xlarge          InstanceType = "c6a.8xlarge"
+	InstanceTypeC6a12xlarge         InstanceType = "c6a.12xlarge"
+	InstanceTypeC6a16xlarge         InstanceType = "c6a.16xlarge"
+	InstanceTypeC6a24xlarge         InstanceType = "c6a.24xlarge"
+	InstanceTypeC6a32xlarge         InstanceType = "c6a.32xlarge"
+	InstanceTypeC6a48xlarge         InstanceType = "c6a.48xlarge"
+	InstanceTypeC6aMetal            InstanceType = "c6a.metal"
+	InstanceTypeM6aMetal            InstanceType = "m6a.metal"
+	InstanceTypeI4iLarge            InstanceType = "i4i.large"
+	InstanceTypeI4iXlarge           InstanceType = "i4i.xlarge"
+	InstanceTypeI4i2xlarge          InstanceType = "i4i.2xlarge"
+	InstanceTypeI4i4xlarge          InstanceType = "i4i.4xlarge"
+	InstanceTypeI4i8xlarge          InstanceType = "i4i.8xlarge"
+	InstanceTypeI4i16xlarge         InstanceType = "i4i.16xlarge"
+	InstanceTypeI4i32xlarge         InstanceType = "i4i.32xlarge"
+	InstanceTypeI4iMetal            InstanceType = "i4i.metal"
+	InstanceTypeX2idnMetal          InstanceType = "x2idn.metal"
+	InstanceTypeX2iednMetal         InstanceType = "x2iedn.metal"
+	InstanceTypeC7gMedium           InstanceType = "c7g.medium"
+	InstanceTypeC7gLarge            InstanceType = "c7g.large"
+	InstanceTypeC7gXlarge           InstanceType = "c7g.xlarge"
+	InstanceTypeC7g2xlarge          InstanceType = "c7g.2xlarge"
+	InstanceTypeC7g4xlarge          InstanceType = "c7g.4xlarge"
+	InstanceTypeC7g8xlarge          InstanceType = "c7g.8xlarge"
+	InstanceTypeC7g12xlarge         InstanceType = "c7g.12xlarge"
+	InstanceTypeC7g16xlarge         InstanceType = "c7g.16xlarge"
+	InstanceTypeMac2Metal           InstanceType = "mac2.metal"
+	InstanceTypeC6idLarge           InstanceType = "c6id.large"
+	InstanceTypeC6idXlarge          InstanceType = "c6id.xlarge"
+	InstanceTypeC6id2xlarge         InstanceType = "c6id.2xlarge"
+	InstanceTypeC6id4xlarge         InstanceType = "c6id.4xlarge"
+	InstanceTypeC6id8xlarge         InstanceType = "c6id.8xlarge"
+	InstanceTypeC6id12xlarge        InstanceType = "c6id.12xlarge"
+	InstanceTypeC6id16xlarge        InstanceType = "c6id.16xlarge"
+	InstanceTypeC6id24xlarge        InstanceType = "c6id.24xlarge"
+	InstanceTypeC6id32xlarge        InstanceType = "c6id.32xlarge"
+	InstanceTypeC6idMetal           InstanceType = "c6id.metal"
+	InstanceTypeM6idLarge           InstanceType = "m6id.large"
+	InstanceTypeM6idXlarge          InstanceType = "m6id.xlarge"
+	InstanceTypeM6id2xlarge         InstanceType = "m6id.2xlarge"
+	InstanceTypeM6id4xlarge         InstanceType = "m6id.4xlarge"
+	InstanceTypeM6id8xlarge         InstanceType = "m6id.8xlarge"
+	InstanceTypeM6id12xlarge        InstanceType = "m6id.12xlarge"
+	InstanceTypeM6id16xlarge        InstanceType = "m6id.16xlarge"
+	InstanceTypeM6id24xlarge        InstanceType = "m6id.24xlarge"
+	InstanceTypeM6id32xlarge        InstanceType = "m6id.32xlarge"
+	InstanceTypeM6idMetal           InstanceType = "m6id.metal"
+	InstanceTypeR6idLarge           InstanceType = "r6id.large"
+	InstanceTypeR6idXlarge          InstanceType = "r6id.xlarge"
+	InstanceTypeR6id2xlarge         InstanceType = "r6id.2xlarge"
+	InstanceTypeR6id4xlarge         InstanceType = "r6id.4xlarge"
+	InstanceTypeR6id8xlarge         InstanceType = "r6id.8xlarge"
+	InstanceTypeR6id12xlarge        InstanceType = "r6id.12xlarge"
+	InstanceTypeR6id16xlarge        InstanceType = "r6id.16xlarge"
+	InstanceTypeR6id24xlarge        InstanceType = "r6id.24xlarge"
+	InstanceTypeR6id32xlarge        InstanceType = "r6id.32xlarge"
+	InstanceTypeR6idMetal           InstanceType = "r6id.metal"
+	InstanceTypeR6aLarge            InstanceType = "r6a.large"
+	InstanceTypeR6aXlarge           InstanceType = "r6a.xlarge"
+	InstanceTypeR6a2xlarge          InstanceType = "r6a.2xlarge"
+	InstanceTypeR6a4xlarge          InstanceType = "r6a.4xlarge"
+	InstanceTypeR6a8xlarge          InstanceType = "r6a.8xlarge"
+	InstanceTypeR6a12xlarge         InstanceType = "r6a.12xlarge"
+	InstanceTypeR6a16xlarge         InstanceType = "r6a.16xlarge"
+	InstanceTypeR6a24xlarge         InstanceType = "r6a.24xlarge"
+	InstanceTypeR6a32xlarge         InstanceType = "r6a.32xlarge"
+	InstanceTypeR6a48xlarge         InstanceType = "r6a.48xlarge"
+	InstanceTypeR6aMetal            InstanceType = "r6a.metal"
+	InstanceTypeP4de24xlarge        InstanceType = "p4de.24xlarge"
+	InstanceTypeU3tb156xlarge       InstanceType = "u-3tb1.56xlarge"
+	InstanceTypeU18tb1112xlarge     InstanceType = "u-18tb1.112xlarge"
+	InstanceTypeU24tb1112xlarge     InstanceType = "u-24tb1.112xlarge"
+	InstanceTypeTrn12xlarge         InstanceType = "trn1.2xlarge"
+	InstanceTypeTrn132xlarge        InstanceType = "trn1.32xlarge"
+	InstanceTypeHpc6id32xlarge      InstanceType = "hpc6id.32xlarge"
+	InstanceTypeC6inLarge           InstanceType = "c6in.large"
+	InstanceTypeC6inXlarge          InstanceType = "c6in.xlarge"
+	InstanceTypeC6in2xlarge         InstanceType = "c6in.2xlarge"
+	InstanceTypeC6in4xlarge         InstanceType = "c6in.4xlarge"
+	InstanceTypeC6in8xlarge         InstanceType = "c6in.8xlarge"
+	InstanceTypeC6in12xlarge        InstanceType = "c6in.12xlarge"
+	InstanceTypeC6in16xlarge        InstanceType = "c6in.16xlarge"
+	InstanceTypeC6in24xlarge        InstanceType = "c6in.24xlarge"
+	InstanceTypeC6in32xlarge        InstanceType = "c6in.32xlarge"
+	InstanceTypeM6inLarge           InstanceType = "m6in.large"
+	InstanceTypeM6inXlarge          InstanceType = "m6in.xlarge"
+	InstanceTypeM6in2xlarge         InstanceType = "m6in.2xlarge"
+	InstanceTypeM6in4xlarge         InstanceType = "m6in.4xlarge"
+	InstanceTypeM6in8xlarge         InstanceType = "m6in.8xlarge"
+	InstanceTypeM6in12xlarge        InstanceType = "m6in.12xlarge"
+	InstanceTypeM6in16xlarge        InstanceType = "m6in.16xlarge"
+	InstanceTypeM6in24xlarge        InstanceType = "m6in.24xlarge"
+	InstanceTypeM6in32xlarge        InstanceType = "m6in.32xlarge"
+	InstanceTypeM6idnLarge          InstanceType = "m6idn.large"
+	InstanceTypeM6idnXlarge         InstanceType = "m6idn.xlarge"
+	InstanceTypeM6idn2xlarge        InstanceType = "m6idn.2xlarge"
+	InstanceTypeM6idn4xlarge        InstanceType = "m6idn.4xlarge"
+	InstanceTypeM6idn8xlarge        InstanceType = "m6idn.8xlarge"
+	InstanceTypeM6idn12xlarge       InstanceType = "m6idn.12xlarge"
+	InstanceTypeM6idn16xlarge       InstanceType = "m6idn.16xlarge"
+	InstanceTypeM6idn24xlarge       InstanceType = "m6idn.24xlarge"
+	InstanceTypeM6idn32xlarge       InstanceType = "m6idn.32xlarge"
+	InstanceTypeR6inLarge           InstanceType = "r6in.large"
+	InstanceTypeR6inXlarge          InstanceType = "r6in.xlarge"
+	InstanceTypeR6in2xlarge         InstanceType = "r6in.2xlarge"
+	InstanceTypeR6in4xlarge         InstanceType = "r6in.4xlarge"
+	InstanceTypeR6in8xlarge         InstanceType = "r6in.8xlarge"
+	InstanceTypeR6in12xlarge        InstanceType = "r6in.12xlarge"
+	InstanceTypeR6in16xlarge        InstanceType = "r6in.16xlarge"
+	InstanceTypeR6in24xlarge        InstanceType = "r6in.24xlarge"
+	InstanceTypeR6in32xlarge        InstanceType = "r6in.32xlarge"
+	InstanceTypeR6idnLarge          InstanceType = "r6idn.large"
+	InstanceTypeR6idnXlarge         InstanceType = "r6idn.xlarge"
+	InstanceTypeR6idn2xlarge        InstanceType = "r6idn.2xlarge"
+	InstanceTypeR6idn4xlarge        InstanceType = "r6idn.4xlarge"
+	InstanceTypeR6idn8xlarge        InstanceType = "r6idn.8xlarge"
+	InstanceTypeR6idn12xlarge       InstanceType = "r6idn.12xlarge"
+	InstanceTypeR6idn16xlarge       InstanceType = "r6idn.16xlarge"
+	InstanceTypeR6idn24xlarge       InstanceType = "r6idn.24xlarge"
+	InstanceTypeR6idn32xlarge       InstanceType = "r6idn.32xlarge"
+	InstanceTypeC7gMetal            InstanceType = "c7g.metal"
+	InstanceTypeM7gMedium           InstanceType = "m7g.medium"
+	InstanceTypeM7gLarge            InstanceType = "m7g.large"
+	InstanceTypeM7gXlarge           InstanceType = "m7g.xlarge"
+	InstanceTypeM7g2xlarge          InstanceType = "m7g.2xlarge"
+	InstanceTypeM7g4xlarge          InstanceType = "m7g.4xlarge"
+	InstanceTypeM7g8xlarge          InstanceType = "m7g.8xlarge"
+	InstanceTypeM7g12xlarge         InstanceType = "m7g.12xlarge"
+	InstanceTypeM7g16xlarge         InstanceType = "m7g.16xlarge"
+	InstanceTypeM7gMetal            InstanceType = "m7g.metal"
+	InstanceTypeR7gMedium           InstanceType = "r7g.medium"
+	InstanceTypeR7gLarge            InstanceType = "r7g.large"
+	InstanceTypeR7gXlarge           InstanceType = "r7g.xlarge"
+	InstanceTypeR7g2xlarge          InstanceType = "r7g.2xlarge"
+	InstanceTypeR7g4xlarge          InstanceType = "r7g.4xlarge"
+	InstanceTypeR7g8xlarge          InstanceType = "r7g.8xlarge"
+	InstanceTypeR7g12xlarge         InstanceType = "r7g.12xlarge"
+	InstanceTypeR7g16xlarge         InstanceType = "r7g.16xlarge"
+	InstanceTypeR7gMetal            InstanceType = "r7g.metal"
+	InstanceTypeC6inMetal           InstanceType = "c6in.metal"
+	InstanceTypeM6inMetal           InstanceType = "m6in.metal"
+	InstanceTypeM6idnMetal          InstanceType = "m6idn.metal"
+	InstanceTypeR6inMetal           InstanceType = "r6in.metal"
+	InstanceTypeR6idnMetal          InstanceType = "r6idn.metal"
+	InstanceTypeInf2Xlarge          InstanceType = "inf2.xlarge"
+	InstanceTypeInf28xlarge         InstanceType = "inf2.8xlarge"
+	InstanceTypeInf224xlarge        InstanceType = "inf2.24xlarge"
+	InstanceTypeInf248xlarge        InstanceType = "inf2.48xlarge"
+	InstanceTypeTrn1n32xlarge       InstanceType = "trn1n.32xlarge"
+	InstanceTypeI4gLarge            InstanceType = "i4g.large"
+	InstanceTypeI4gXlarge           InstanceType = "i4g.xlarge"
+	InstanceTypeI4g2xlarge          InstanceType = "i4g.2xlarge"
+	InstanceTypeI4g4xlarge          InstanceType = "i4g.4xlarge"
+	InstanceTypeI4g8xlarge          InstanceType = "i4g.8xlarge"
+	InstanceTypeI4g16xlarge         InstanceType = "i4g.16xlarge"
+	InstanceTypeHpc7g4xlarge        InstanceType = "hpc7g.4xlarge"
+	InstanceTypeHpc7g8xlarge        InstanceType = "hpc7g.8xlarge"
+	InstanceTypeHpc7g16xlarge       InstanceType = "hpc7g.16xlarge"
+	InstanceTypeC7gnMedium          InstanceType = "c7gn.medium"
+	InstanceTypeC7gnLarge           InstanceType = "c7gn.large"
+	InstanceTypeC7gnXlarge          InstanceType = "c7gn.xlarge"
+	InstanceTypeC7gn2xlarge         InstanceType = "c7gn.2xlarge"
+	InstanceTypeC7gn4xlarge         InstanceType = "c7gn.4xlarge"
+	InstanceTypeC7gn8xlarge         InstanceType = "c7gn.8xlarge"
+	InstanceTypeC7gn12xlarge        InstanceType = "c7gn.12xlarge"
+	InstanceTypeC7gn16xlarge        InstanceType = "c7gn.16xlarge"
+	InstanceTypeP548xlarge          InstanceType = "p5.48xlarge"
+	InstanceTypeM7iLarge            InstanceType = "m7i.large"
+	InstanceTypeM7iXlarge           InstanceType = "m7i.xlarge"
+	InstanceTypeM7i2xlarge          InstanceType = "m7i.2xlarge"
+	InstanceTypeM7i4xlarge          InstanceType = "m7i.4xlarge"
+	InstanceTypeM7i8xlarge          InstanceType = "m7i.8xlarge"
+	InstanceTypeM7i12xlarge         InstanceType = "m7i.12xlarge"
+	InstanceTypeM7i16xlarge         InstanceType = "m7i.16xlarge"
+	InstanceTypeM7i24xlarge         InstanceType = "m7i.24xlarge"
+	InstanceTypeM7i48xlarge         InstanceType = "m7i.48xlarge"
+	InstanceTypeM7iFlexLarge        InstanceType = "m7i-flex.large"
+	InstanceTypeM7iFlexXlarge       InstanceType = "m7i-flex.xlarge"
+	InstanceTypeM7iFlex2xlarge      InstanceType = "m7i-flex.2xlarge"
+	InstanceTypeM7iFlex4xlarge      InstanceType = "m7i-flex.4xlarge"
+	InstanceTypeM7iFlex8xlarge      InstanceType = "m7i-flex.8xlarge"
+	InstanceTypeM7aMedium           InstanceType = "m7a.medium"
+	InstanceTypeM7aLarge            InstanceType = "m7a.large"
+	InstanceTypeM7aXlarge           InstanceType = "m7a.xlarge"
+	InstanceTypeM7a2xlarge          InstanceType = "m7a.2xlarge"
+	InstanceTypeM7a4xlarge          InstanceType = "m7a.4xlarge"
+	InstanceTypeM7a8xlarge          InstanceType = "m7a.8xlarge"
+	InstanceTypeM7a12xlarge         InstanceType = "m7a.12xlarge"
+	InstanceTypeM7a16xlarge         InstanceType = "m7a.16xlarge"
+	InstanceTypeM7a24xlarge         InstanceType = "m7a.24xlarge"
+	InstanceTypeM7a32xlarge         InstanceType = "m7a.32xlarge"
+	InstanceTypeM7a48xlarge         InstanceType = "m7a.48xlarge"
+	InstanceTypeM7aMetal48xl        InstanceType = "m7a.metal-48xl"
+	InstanceTypeHpc7a12xlarge       InstanceType = "hpc7a.12xlarge"
+	InstanceTypeHpc7a24xlarge       InstanceType = "hpc7a.24xlarge"
+	InstanceTypeHpc7a48xlarge       InstanceType = "hpc7a.48xlarge"
+	InstanceTypeHpc7a96xlarge       InstanceType = "hpc7a.96xlarge"
+	InstanceTypeC7gdMedium          InstanceType = "c7gd.medium"
+	InstanceTypeC7gdLarge           InstanceType = "c7gd.large"
+	InstanceTypeC7gdXlarge          InstanceType = "c7gd.xlarge"
+	InstanceTypeC7gd2xlarge         InstanceType = "c7gd.2xlarge"
+	InstanceTypeC7gd4xlarge         InstanceType = "c7gd.4xlarge"
+	InstanceTypeC7gd8xlarge         InstanceType = "c7gd.8xlarge"
+	InstanceTypeC7gd12xlarge        InstanceType = "c7gd.12xlarge"
+	InstanceTypeC7gd16xlarge        InstanceType = "c7gd.16xlarge"
+	InstanceTypeM7gdMedium          InstanceType = "m7gd.medium"
+	InstanceTypeM7gdLarge           InstanceType = "m7gd.large"
+	InstanceTypeM7gdXlarge          InstanceType = "m7gd.xlarge"
+	InstanceTypeM7gd2xlarge         InstanceType = "m7gd.2xlarge"
+	InstanceTypeM7gd4xlarge         InstanceType = "m7gd.4xlarge"
+	InstanceTypeM7gd8xlarge         InstanceType = "m7gd.8xlarge"
+	InstanceTypeM7gd12xlarge        InstanceType = "m7gd.12xlarge"
+	InstanceTypeM7gd16xlarge        InstanceType = "m7gd.16xlarge"
+	InstanceTypeR7gdMedium          InstanceType = "r7gd.medium"
+	InstanceTypeR7gdLarge           InstanceType = "r7gd.large"
+	InstanceTypeR7gdXlarge          InstanceType = "r7gd.xlarge"
+	InstanceTypeR7gd2xlarge         InstanceType = "r7gd.2xlarge"
+	InstanceTypeR7gd4xlarge         InstanceType = "r7gd.4xlarge"
+	InstanceTypeR7gd8xlarge         InstanceType = "r7gd.8xlarge"
+	InstanceTypeR7gd12xlarge        InstanceType = "r7gd.12xlarge"
+	InstanceTypeR7gd16xlarge        InstanceType = "r7gd.16xlarge"
+	InstanceTypeR7aMedium           InstanceType = "r7a.medium"
+	InstanceTypeR7aLarge            InstanceType = "r7a.large"
+	InstanceTypeR7aXlarge           InstanceType = "r7a.xlarge"
+	InstanceTypeR7a2xlarge          InstanceType = "r7a.2xlarge"
+	InstanceTypeR7a4xlarge          InstanceType = "r7a.4xlarge"
+	InstanceTypeR7a8xlarge          InstanceType = "r7a.8xlarge"
+	InstanceTypeR7a12xlarge         InstanceType = "r7a.12xlarge"
+	InstanceTypeR7a16xlarge         InstanceType = "r7a.16xlarge"
+	InstanceTypeR7a24xlarge         InstanceType = "r7a.24xlarge"
+	InstanceTypeR7a32xlarge         InstanceType = "r7a.32xlarge"
+	InstanceTypeR7a48xlarge         InstanceType = "r7a.48xlarge"
+	InstanceTypeC7iLarge            InstanceType = "c7i.large"
+	InstanceTypeC7iXlarge           InstanceType = "c7i.xlarge"
+	InstanceTypeC7i2xlarge          InstanceType = "c7i.2xlarge"
+	InstanceTypeC7i4xlarge          InstanceType = "c7i.4xlarge"
+	InstanceTypeC7i8xlarge          InstanceType = "c7i.8xlarge"
+	InstanceTypeC7i12xlarge         InstanceType = "c7i.12xlarge"
+	InstanceTypeC7i16xlarge         InstanceType = "c7i.16xlarge"
+	InstanceTypeC7i24xlarge         InstanceType = "c7i.24xlarge"
+	InstanceTypeC7i48xlarge         InstanceType = "c7i.48xlarge"
+	InstanceTypeMac2M2proMetal      InstanceType = "mac2-m2pro.metal"
+	InstanceTypeR7izLarge           InstanceType = "r7iz.large"
+	InstanceTypeR7izXlarge          InstanceType = "r7iz.xlarge"
+	InstanceTypeR7iz2xlarge         InstanceType = "r7iz.2xlarge"
+	InstanceTypeR7iz4xlarge         InstanceType = "r7iz.4xlarge"
+	InstanceTypeR7iz8xlarge         InstanceType = "r7iz.8xlarge"
+	InstanceTypeR7iz12xlarge        InstanceType = "r7iz.12xlarge"
+	InstanceTypeR7iz16xlarge        InstanceType = "r7iz.16xlarge"
+	InstanceTypeR7iz32xlarge        InstanceType = "r7iz.32xlarge"
+	InstanceTypeC7aMedium           InstanceType = "c7a.medium"
+	InstanceTypeC7aLarge            InstanceType = "c7a.large"
+	InstanceTypeC7aXlarge           InstanceType = "c7a.xlarge"
+	InstanceTypeC7a2xlarge          InstanceType = "c7a.2xlarge"
+	InstanceTypeC7a4xlarge          InstanceType = "c7a.4xlarge"
+	InstanceTypeC7a8xlarge          InstanceType = "c7a.8xlarge"
+	InstanceTypeC7a12xlarge         InstanceType = "c7a.12xlarge"
+	InstanceTypeC7a16xlarge         InstanceType = "c7a.16xlarge"
+	InstanceTypeC7a24xlarge         InstanceType = "c7a.24xlarge"
+	InstanceTypeC7a32xlarge         InstanceType = "c7a.32xlarge"
+	InstanceTypeC7a48xlarge         InstanceType = "c7a.48xlarge"
+	InstanceTypeC7aMetal48xl        InstanceType = "c7a.metal-48xl"
+	InstanceTypeR7aMetal48xl        InstanceType = "r7a.metal-48xl"
+	InstanceTypeR7iLarge            InstanceType = "r7i.large"
+	InstanceTypeR7iXlarge           InstanceType = "r7i.xlarge"
+	InstanceTypeR7i2xlarge          InstanceType = "r7i.2xlarge"
+	InstanceTypeR7i4xlarge          InstanceType = "r7i.4xlarge"
+	InstanceTypeR7i8xlarge          InstanceType = "r7i.8xlarge"
+	InstanceTypeR7i12xlarge         InstanceType = "r7i.12xlarge"
+	InstanceTypeR7i16xlarge         InstanceType = "r7i.16xlarge"
+	InstanceTypeR7i24xlarge         InstanceType = "r7i.24xlarge"
+	InstanceTypeR7i48xlarge         InstanceType = "r7i.48xlarge"
+	InstanceTypeDl2q24xlarge        InstanceType = "dl2q.24xlarge"
+	InstanceTypeMac2M2Metal         InstanceType = "mac2-m2.metal"
+	InstanceTypeI4i12xlarge         InstanceType = "i4i.12xlarge"
+	InstanceTypeI4i24xlarge         InstanceType = "i4i.24xlarge"
+	InstanceTypeC7iMetal24xl        InstanceType = "c7i.metal-24xl"
+	InstanceTypeC7iMetal48xl        InstanceType = "c7i.metal-48xl"
+	InstanceTypeM7iMetal24xl        InstanceType = "m7i.metal-24xl"
+	InstanceTypeM7iMetal48xl        InstanceType = "m7i.metal-48xl"
+	InstanceTypeR7iMetal24xl        InstanceType = "r7i.metal-24xl"
+	InstanceTypeR7iMetal48xl        InstanceType = "r7i.metal-48xl"
+	InstanceTypeR7izMetal16xl       InstanceType = "r7iz.metal-16xl"
+	InstanceTypeR7izMetal32xl       InstanceType = "r7iz.metal-32xl"
+	InstanceTypeC7gdMetal           InstanceType = "c7gd.metal"
+	InstanceTypeM7gdMetal           InstanceType = "m7gd.metal"
+	InstanceTypeR7gdMetal           InstanceType = "r7gd.metal"
+	InstanceTypeG6Xlarge            InstanceType = "g6.xlarge"
+	InstanceTypeG62xlarge           InstanceType = "g6.2xlarge"
+	InstanceTypeG64xlarge           InstanceType = "g6.4xlarge"
+	InstanceTypeG68xlarge           InstanceType = "g6.8xlarge"
+	InstanceTypeG612xlarge          InstanceType = "g6.12xlarge"
+	InstanceTypeG616xlarge          InstanceType = "g6.16xlarge"
+	InstanceTypeG624xlarge          InstanceType = "g6.24xlarge"
+	InstanceTypeG648xlarge          InstanceType = "g6.48xlarge"
+	InstanceTypeGr64xlarge          InstanceType = "gr6.4xlarge"
+	InstanceTypeGr68xlarge          InstanceType = "gr6.8xlarge"
+	InstanceTypeC7iFlexLarge        InstanceType = "c7i-flex.large"
+	InstanceTypeC7iFlexXlarge       InstanceType = "c7i-flex.xlarge"
+	InstanceTypeC7iFlex2xlarge      InstanceType = "c7i-flex.2xlarge"
+	InstanceTypeC7iFlex4xlarge      InstanceType = "c7i-flex.4xlarge"
+	InstanceTypeC7iFlex8xlarge      InstanceType = "c7i-flex.8xlarge"
+	InstanceTypeU7i12tb224xlarge    InstanceType = "u7i-12tb.224xlarge"
+	InstanceTypeU7in16tb224xlarge   InstanceType = "u7in-16tb.224xlarge"
+	InstanceTypeU7in24tb224xlarge   InstanceType = "u7in-24tb.224xlarge"
+	InstanceTypeU7in32tb224xlarge   InstanceType = "u7in-32tb.224xlarge"
+	InstanceTypeU7ib12tb224xlarge   InstanceType = "u7ib-12tb.224xlarge"
+	InstanceTypeC7gnMetal           InstanceType = "c7gn.metal"
+	InstanceTypeR8gMedium           InstanceType = "r8g.medium"
+	InstanceTypeR8gLarge            InstanceType = "r8g.large"
+	InstanceTypeR8gXlarge           InstanceType = "r8g.xlarge"
+	InstanceTypeR8g2xlarge          InstanceType = "r8g.2xlarge"
+	InstanceTypeR8g4xlarge          InstanceType = "r8g.4xlarge"
+	InstanceTypeR8g8xlarge          InstanceType = "r8g.8xlarge"
+	InstanceTypeR8g12xlarge         InstanceType = "r8g.12xlarge"
+	InstanceTypeR8g16xlarge         InstanceType = "r8g.16xlarge"
+	InstanceTypeR8g24xlarge         InstanceType = "r8g.24xlarge"
+	InstanceTypeR8g48xlarge         InstanceType = "r8g.48xlarge"
+	InstanceTypeR8gMetal24xl        InstanceType = "r8g.metal-24xl"
+	InstanceTypeR8gMetal48xl        InstanceType = "r8g.metal-48xl"
+	InstanceTypeMac2M1ultraMetal    InstanceType = "mac2-m1ultra.metal"
+	InstanceTypeG6eXlarge           InstanceType = "g6e.xlarge"
+	InstanceTypeG6e2xlarge          InstanceType = "g6e.2xlarge"
+	InstanceTypeG6e4xlarge          InstanceType = "g6e.4xlarge"
+	InstanceTypeG6e8xlarge          InstanceType = "g6e.8xlarge"
+	InstanceTypeG6e12xlarge         InstanceType = "g6e.12xlarge"
+	InstanceTypeG6e16xlarge         InstanceType = "g6e.16xlarge"
+	InstanceTypeG6e24xlarge         InstanceType = "g6e.24xlarge"
+	InstanceTypeG6e48xlarge         InstanceType = "g6e.48xlarge"
+	InstanceTypeC8gMedium           InstanceType = "c8g.medium"
+	InstanceTypeC8gLarge            InstanceType = "c8g.large"
+	InstanceTypeC8gXlarge           InstanceType = "c8g.xlarge"
+	InstanceTypeC8g2xlarge          InstanceType = "c8g.2xlarge"
+	InstanceTypeC8g4xlarge          InstanceType = "c8g.4xlarge"
+	InstanceTypeC8g8xlarge          InstanceType = "c8g.8xlarge"
+	InstanceTypeC8g12xlarge         InstanceType = "c8g.12xlarge"
+	InstanceTypeC8g16xlarge         InstanceType = "c8g.16xlarge"
+	InstanceTypeC8g24xlarge         InstanceType = "c8g.24xlarge"
+	InstanceTypeC8g48xlarge         InstanceType = "c8g.48xlarge"
+	InstanceTypeC8gMetal24xl        InstanceType = "c8g.metal-24xl"
+	InstanceTypeC8gMetal48xl        InstanceType = "c8g.metal-48xl"
+	InstanceTypeM8gMedium           InstanceType = "m8g.medium"
+	InstanceTypeM8gLarge            InstanceType = "m8g.large"
+	InstanceTypeM8gXlarge           InstanceType = "m8g.xlarge"
+	InstanceTypeM8g2xlarge          InstanceType = "m8g.2xlarge"
+	InstanceTypeM8g4xlarge          InstanceType = "m8g.4xlarge"
+	InstanceTypeM8g8xlarge          InstanceType = "m8g.8xlarge"
+	InstanceTypeM8g12xlarge         InstanceType = "m8g.12xlarge"
+	InstanceTypeM8g16xlarge         InstanceType = "m8g.16xlarge"
+	InstanceTypeM8g24xlarge         InstanceType = "m8g.24xlarge"
+	InstanceTypeM8g48xlarge         InstanceType = "m8g.48xlarge"
+	InstanceTypeM8gMetal24xl        InstanceType = "m8g.metal-24xl"
+	InstanceTypeM8gMetal48xl        InstanceType = "m8g.metal-48xl"
+	InstanceTypeX8gMedium           InstanceType = "x8g.medium"
+	InstanceTypeX8gLarge            InstanceType = "x8g.large"
+	InstanceTypeX8gXlarge           InstanceType = "x8g.xlarge"
+	InstanceTypeX8g2xlarge          InstanceType = "x8g.2xlarge"
+	InstanceTypeX8g4xlarge          InstanceType = "x8g.4xlarge"
+	InstanceTypeX8g8xlarge          InstanceType = "x8g.8xlarge"
+	InstanceTypeX8g12xlarge         InstanceType = "x8g.12xlarge"
+	InstanceTypeX8g16xlarge         InstanceType = "x8g.16xlarge"
+	InstanceTypeX8g24xlarge         InstanceType = "x8g.24xlarge"
+	InstanceTypeX8g48xlarge         InstanceType = "x8g.48xlarge"
+	InstanceTypeX8gMetal24xl        InstanceType = "x8g.metal-24xl"
+	InstanceTypeX8gMetal48xl        InstanceType = "x8g.metal-48xl"
+	InstanceTypeI7ieLarge           InstanceType = "i7ie.large"
+	InstanceTypeI7ieXlarge          InstanceType = "i7ie.xlarge"
+	InstanceTypeI7ie2xlarge         InstanceType = "i7ie.2xlarge"
+	InstanceTypeI7ie3xlarge         InstanceType = "i7ie.3xlarge"
+	InstanceTypeI7ie6xlarge         InstanceType = "i7ie.6xlarge"
+	InstanceTypeI7ie12xlarge        InstanceType = "i7ie.12xlarge"
+	InstanceTypeI7ie18xlarge        InstanceType = "i7ie.18xlarge"
+	InstanceTypeI7ie24xlarge        InstanceType = "i7ie.24xlarge"
+	InstanceTypeI7ie48xlarge        InstanceType = "i7ie.48xlarge"
+	InstanceTypeI8gLarge            InstanceType = "i8g.large"
+	InstanceTypeI8gXlarge           InstanceType = "i8g.xlarge"
+	InstanceTypeI8g2xlarge          InstanceType = "i8g.2xlarge"
+	InstanceTypeI8g4xlarge          InstanceType = "i8g.4xlarge"
+	InstanceTypeI8g8xlarge          InstanceType = "i8g.8xlarge"
+	InstanceTypeI8g12xlarge         InstanceType = "i8g.12xlarge"
+	InstanceTypeI8g16xlarge         InstanceType = "i8g.16xlarge"
+	InstanceTypeI8g24xlarge         InstanceType = "i8g.24xlarge"
+	InstanceTypeI8gMetal24xl        InstanceType = "i8g.metal-24xl"
+	InstanceTypeU7i6tb112xlarge     InstanceType = "u7i-6tb.112xlarge"
+	InstanceTypeU7i8tb112xlarge     InstanceType = "u7i-8tb.112xlarge"
+	InstanceTypeU7inh32tb480xlarge  InstanceType = "u7inh-32tb.480xlarge"
+	InstanceTypeP5e48xlarge         InstanceType = "p5e.48xlarge"
+	InstanceTypeP5en48xlarge        InstanceType = "p5en.48xlarge"
+	InstanceTypeF212xlarge          InstanceType = "f2.12xlarge"
+	InstanceTypeF248xlarge          InstanceType = "f2.48xlarge"
+	InstanceTypeTrn248xlarge        InstanceType = "trn2.48xlarge"
+	InstanceTypeC7iFlex12xlarge     InstanceType = "c7i-flex.12xlarge"
+	InstanceTypeC7iFlex16xlarge     InstanceType = "c7i-flex.16xlarge"
+	InstanceTypeM7iFlex12xlarge     InstanceType = "m7i-flex.12xlarge"
+	InstanceTypeM7iFlex16xlarge     InstanceType = "m7i-flex.16xlarge"
+	InstanceTypeI7ieMetal24xl       InstanceType = "i7ie.metal-24xl"
+	InstanceTypeI7ieMetal48xl       InstanceType = "i7ie.metal-48xl"
+	InstanceTypeI8g48xlarge         InstanceType = "i8g.48xlarge"
+	InstanceTypeC8gdMedium          InstanceType = "c8gd.medium"
+	InstanceTypeC8gdLarge           InstanceType = "c8gd.large"
+	InstanceTypeC8gdXlarge          InstanceType = "c8gd.xlarge"
+	InstanceTypeC8gd2xlarge         InstanceType = "c8gd.2xlarge"
+	InstanceTypeC8gd4xlarge         InstanceType = "c8gd.4xlarge"
+	InstanceTypeC8gd8xlarge         InstanceType = "c8gd.8xlarge"
+	InstanceTypeC8gd12xlarge        InstanceType = "c8gd.12xlarge"
+	InstanceTypeC8gd16xlarge        InstanceType = "c8gd.16xlarge"
+	InstanceTypeC8gd24xlarge        InstanceType = "c8gd.24xlarge"
+	InstanceTypeC8gd48xlarge        InstanceType = "c8gd.48xlarge"
+	InstanceTypeC8gdMetal24xl       InstanceType = "c8gd.metal-24xl"
+	InstanceTypeC8gdMetal48xl       InstanceType = "c8gd.metal-48xl"
+	InstanceTypeI7iLarge            InstanceType = "i7i.large"
+	InstanceTypeI7iXlarge           InstanceType = "i7i.xlarge"
+	InstanceTypeI7i2xlarge          InstanceType = "i7i.2xlarge"
+	InstanceTypeI7i4xlarge          InstanceType = "i7i.4xlarge"
+	InstanceTypeI7i8xlarge          InstanceType = "i7i.8xlarge"
+	InstanceTypeI7i12xlarge         InstanceType = "i7i.12xlarge"
+	InstanceTypeI7i16xlarge         InstanceType = "i7i.16xlarge"
+	InstanceTypeI7i24xlarge         InstanceType = "i7i.24xlarge"
+	InstanceTypeI7i48xlarge         InstanceType = "i7i.48xlarge"
+	InstanceTypeI7iMetal24xl        InstanceType = "i7i.metal-24xl"
+	InstanceTypeI7iMetal48xl        InstanceType = "i7i.metal-48xl"
+	InstanceTypeP6B20048xlarge      InstanceType = "p6-b200.48xlarge"
+	InstanceTypeM8gdMedium          InstanceType = "m8gd.medium"
+	InstanceTypeM8gdLarge           InstanceType = "m8gd.large"
+	InstanceTypeM8gdXlarge          InstanceType = "m8gd.xlarge"
+	InstanceTypeM8gd2xlarge         InstanceType = "m8gd.2xlarge"
+	InstanceTypeM8gd4xlarge         InstanceType = "m8gd.4xlarge"
+	InstanceTypeM8gd8xlarge         InstanceType = "m8gd.8xlarge"
+	InstanceTypeM8gd12xlarge        InstanceType = "m8gd.12xlarge"
+	InstanceTypeM8gd16xlarge        InstanceType = "m8gd.16xlarge"
+	InstanceTypeM8gd24xlarge        InstanceType = "m8gd.24xlarge"
+	InstanceTypeM8gd48xlarge        InstanceType = "m8gd.48xlarge"
+	InstanceTypeM8gdMetal24xl       InstanceType = "m8gd.metal-24xl"
+	InstanceTypeM8gdMetal48xl       InstanceType = "m8gd.metal-48xl"
+	InstanceTypeR8gdMedium          InstanceType = "r8gd.medium"
+	InstanceTypeR8gdLarge           InstanceType = "r8gd.large"
+	InstanceTypeR8gdXlarge          InstanceType = "r8gd.xlarge"
+	InstanceTypeR8gd2xlarge         InstanceType = "r8gd.2xlarge"
+	InstanceTypeR8gd4xlarge         InstanceType = "r8gd.4xlarge"
+	InstanceTypeR8gd8xlarge         InstanceType = "r8gd.8xlarge"
+	InstanceTypeR8gd12xlarge        InstanceType = "r8gd.12xlarge"
+	InstanceTypeR8gd16xlarge        InstanceType = "r8gd.16xlarge"
+	InstanceTypeR8gd24xlarge        InstanceType = "r8gd.24xlarge"
+	InstanceTypeR8gd48xlarge        InstanceType = "r8gd.48xlarge"
+	InstanceTypeR8gdMetal24xl       InstanceType = "r8gd.metal-24xl"
+	InstanceTypeR8gdMetal48xl       InstanceType = "r8gd.metal-48xl"
+	InstanceTypeC8gnMedium          InstanceType = "c8gn.medium"
+	InstanceTypeC8gnLarge           InstanceType = "c8gn.large"
+	InstanceTypeC8gnXlarge          InstanceType = "c8gn.xlarge"
+	InstanceTypeC8gn2xlarge         InstanceType = "c8gn.2xlarge"
+	InstanceTypeC8gn4xlarge         InstanceType = "c8gn.4xlarge"
+	InstanceTypeC8gn8xlarge         InstanceType = "c8gn.8xlarge"
+	InstanceTypeC8gn12xlarge        InstanceType = "c8gn.12xlarge"
+	InstanceTypeC8gn16xlarge        InstanceType = "c8gn.16xlarge"
+	InstanceTypeC8gn24xlarge        InstanceType = "c8gn.24xlarge"
+	InstanceTypeC8gn48xlarge        InstanceType = "c8gn.48xlarge"
+	InstanceTypeC8gnMetal24xl       InstanceType = "c8gn.metal-24xl"
+	InstanceTypeC8gnMetal48xl       InstanceType = "c8gn.metal-48xl"
+	InstanceTypeF26xlarge           InstanceType = "f2.6xlarge"
+	InstanceTypeP6eGb20036xlarge    InstanceType = "p6e-gb200.36xlarge"
+	InstanceTypeG6fLarge            InstanceType = "g6f.large"
+	InstanceTypeG6fXlarge           InstanceType = "g6f.xlarge"
+	InstanceTypeG6f2xlarge          InstanceType = "g6f.2xlarge"
+	InstanceTypeG6f4xlarge          InstanceType = "g6f.4xlarge"
+	InstanceTypeGr6f4xlarge         InstanceType = "gr6f.4xlarge"
+	InstanceTypeP54xlarge           InstanceType = "p5.4xlarge"
+	InstanceTypeR8iLarge            InstanceType = "r8i.large"
+	InstanceTypeR8iXlarge           InstanceType = "r8i.xlarge"
+	InstanceTypeR8i2xlarge          InstanceType = "r8i.2xlarge"
+	InstanceTypeR8i4xlarge          InstanceType = "r8i.4xlarge"
+	InstanceTypeR8i8xlarge          InstanceType = "r8i.8xlarge"
+	InstanceTypeR8i12xlarge         InstanceType = "r8i.12xlarge"
+	InstanceTypeR8i16xlarge         InstanceType = "r8i.16xlarge"
+	InstanceTypeR8i24xlarge         InstanceType = "r8i.24xlarge"
+	InstanceTypeR8i32xlarge         InstanceType = "r8i.32xlarge"
+	InstanceTypeR8i48xlarge         InstanceType = "r8i.48xlarge"
+	InstanceTypeR8i96xlarge         InstanceType = "r8i.96xlarge"
+	InstanceTypeR8iMetal48xl        InstanceType = "r8i.metal-48xl"
+	InstanceTypeR8iMetal96xl        InstanceType = "r8i.metal-96xl"
+	InstanceTypeR8iFlexLarge        InstanceType = "r8i-flex.large"
+	InstanceTypeR8iFlexXlarge       InstanceType = "r8i-flex.xlarge"
+	InstanceTypeR8iFlex2xlarge      InstanceType = "r8i-flex.2xlarge"
+	InstanceTypeR8iFlex4xlarge      InstanceType = "r8i-flex.4xlarge"
+	InstanceTypeR8iFlex8xlarge      InstanceType = "r8i-flex.8xlarge"
+	InstanceTypeR8iFlex12xlarge     InstanceType = "r8i-flex.12xlarge"
+	InstanceTypeR8iFlex16xlarge     InstanceType = "r8i-flex.16xlarge"
+	InstanceTypeM8iLarge            InstanceType = "m8i.large"
+	InstanceTypeM8iXlarge           InstanceType = "m8i.xlarge"
+	InstanceTypeM8i2xlarge          InstanceType = "m8i.2xlarge"
+	InstanceTypeM8i4xlarge          InstanceType = "m8i.4xlarge"
+	InstanceTypeM8i8xlarge          InstanceType = "m8i.8xlarge"
+	InstanceTypeM8i12xlarge         InstanceType = "m8i.12xlarge"
+	InstanceTypeM8i16xlarge         InstanceType = "m8i.16xlarge"
+	InstanceTypeM8i24xlarge         InstanceType = "m8i.24xlarge"
+	InstanceTypeM8i32xlarge         InstanceType = "m8i.32xlarge"
+	InstanceTypeM8i48xlarge         InstanceType = "m8i.48xlarge"
+	InstanceTypeM8i96xlarge         InstanceType = "m8i.96xlarge"
+	InstanceTypeM8iMetal48xl        InstanceType = "m8i.metal-48xl"
+	InstanceTypeM8iMetal96xl        InstanceType = "m8i.metal-96xl"
+	InstanceTypeM8iFlexLarge        InstanceType = "m8i-flex.large"
+	InstanceTypeM8iFlexXlarge       InstanceType = "m8i-flex.xlarge"
+	InstanceTypeM8iFlex2xlarge      InstanceType = "m8i-flex.2xlarge"
+	InstanceTypeM8iFlex4xlarge      InstanceType = "m8i-flex.4xlarge"
+	InstanceTypeM8iFlex8xlarge      InstanceType = "m8i-flex.8xlarge"
+	InstanceTypeM8iFlex12xlarge     InstanceType = "m8i-flex.12xlarge"
+	InstanceTypeM8iFlex16xlarge     InstanceType = "m8i-flex.16xlarge"
+	InstanceTypeI8geLarge           InstanceType = "i8ge.large"
+	InstanceTypeI8geXlarge          InstanceType = "i8ge.xlarge"
+	InstanceTypeI8ge2xlarge         InstanceType = "i8ge.2xlarge"
+	InstanceTypeI8ge3xlarge         InstanceType = "i8ge.3xlarge"
+	InstanceTypeI8ge6xlarge         InstanceType = "i8ge.6xlarge"
+	InstanceTypeI8ge12xlarge        InstanceType = "i8ge.12xlarge"
+	InstanceTypeI8ge18xlarge        InstanceType = "i8ge.18xlarge"
+	InstanceTypeI8ge24xlarge        InstanceType = "i8ge.24xlarge"
+	InstanceTypeI8ge48xlarge        InstanceType = "i8ge.48xlarge"
+	InstanceTypeI8geMetal24xl       InstanceType = "i8ge.metal-24xl"
+	InstanceTypeI8geMetal48xl       InstanceType = "i8ge.metal-48xl"
+	InstanceTypeMacM4Metal          InstanceType = "mac-m4.metal"
+	InstanceTypeMacM4proMetal       InstanceType = "mac-m4pro.metal"
+	InstanceTypeR8gnMedium          InstanceType = "r8gn.medium"
+	InstanceTypeR8gnLarge           InstanceType = "r8gn.large"
+	InstanceTypeR8gnXlarge          InstanceType = "r8gn.xlarge"
+	InstanceTypeR8gn2xlarge         InstanceType = "r8gn.2xlarge"
+	InstanceTypeR8gn4xlarge         InstanceType = "r8gn.4xlarge"
+	InstanceTypeR8gn8xlarge         InstanceType = "r8gn.8xlarge"
+	InstanceTypeR8gn12xlarge        InstanceType = "r8gn.12xlarge"
+	InstanceTypeR8gn16xlarge        InstanceType = "r8gn.16xlarge"
+	InstanceTypeR8gn24xlarge        InstanceType = "r8gn.24xlarge"
+	InstanceTypeR8gn48xlarge        InstanceType = "r8gn.48xlarge"
+	InstanceTypeR8gnMetal24xl       InstanceType = "r8gn.metal-24xl"
+	InstanceTypeR8gnMetal48xl       InstanceType = "r8gn.metal-48xl"
+	InstanceTypeC8iLarge            InstanceType = "c8i.large"
+	InstanceTypeC8iXlarge           InstanceType = "c8i.xlarge"
+	InstanceTypeC8i2xlarge          InstanceType = "c8i.2xlarge"
+	InstanceTypeC8i4xlarge          InstanceType = "c8i.4xlarge"
+	InstanceTypeC8i8xlarge          InstanceType = "c8i.8xlarge"
+	InstanceTypeC8i12xlarge         InstanceType = "c8i.12xlarge"
+	InstanceTypeC8i16xlarge         InstanceType = "c8i.16xlarge"
+	InstanceTypeC8i24xlarge         InstanceType = "c8i.24xlarge"
+	InstanceTypeC8i32xlarge         InstanceType = "c8i.32xlarge"
+	InstanceTypeC8i48xlarge         InstanceType = "c8i.48xlarge"
+	InstanceTypeC8i96xlarge         InstanceType = "c8i.96xlarge"
+	InstanceTypeC8iMetal48xl        InstanceType = "c8i.metal-48xl"
+	InstanceTypeC8iMetal96xl        InstanceType = "c8i.metal-96xl"
+	InstanceTypeC8iFlexLarge        InstanceType = "c8i-flex.large"
+	InstanceTypeC8iFlexXlarge       InstanceType = "c8i-flex.xlarge"
+	InstanceTypeC8iFlex2xlarge      InstanceType = "c8i-flex.2xlarge"
+	InstanceTypeC8iFlex4xlarge      InstanceType = "c8i-flex.4xlarge"
+	InstanceTypeC8iFlex8xlarge      InstanceType = "c8i-flex.8xlarge"
+	InstanceTypeC8iFlex12xlarge     InstanceType = "c8i-flex.12xlarge"
+	InstanceTypeC8iFlex16xlarge     InstanceType = "c8i-flex.16xlarge"
+	InstanceTypeR8gbMedium          InstanceType = "r8gb.medium"
+	InstanceTypeR8gbLarge           InstanceType = "r8gb.large"
+	InstanceTypeR8gbXlarge          InstanceType = "r8gb.xlarge"
+	InstanceTypeR8gb2xlarge         InstanceType = "r8gb.2xlarge"
+	InstanceTypeR8gb4xlarge         InstanceType = "r8gb.4xlarge"
+	InstanceTypeR8gb8xlarge         InstanceType = "r8gb.8xlarge"
+	InstanceTypeR8gb12xlarge        InstanceType = "r8gb.12xlarge"
+	InstanceTypeR8gb16xlarge        InstanceType = "r8gb.16xlarge"
+	InstanceTypeR8gb24xlarge        InstanceType = "r8gb.24xlarge"
+	InstanceTypeR8gbMetal24xl       InstanceType = "r8gb.metal-24xl"
+	InstanceTypeM8aMedium           InstanceType = "m8a.medium"
+	InstanceTypeM8aLarge            InstanceType = "m8a.large"
+	InstanceTypeM8aXlarge           InstanceType = "m8a.xlarge"
+	InstanceTypeM8a2xlarge          InstanceType = "m8a.2xlarge"
+	InstanceTypeM8a4xlarge          InstanceType = "m8a.4xlarge"
+	InstanceTypeM8a8xlarge          InstanceType = "m8a.8xlarge"
+	InstanceTypeM8a12xlarge         InstanceType = "m8a.12xlarge"
+	InstanceTypeM8a16xlarge         InstanceType = "m8a.16xlarge"
+	InstanceTypeM8a24xlarge         InstanceType = "m8a.24xlarge"
+	InstanceTypeM8a48xlarge         InstanceType = "m8a.48xlarge"
+	InstanceTypeM8aMetal24xl        InstanceType = "m8a.metal-24xl"
+	InstanceTypeM8aMetal48xl        InstanceType = "m8a.metal-48xl"
+	InstanceTypeTrn23xlarge         InstanceType = "trn2.3xlarge"
+	InstanceTypeR8aMedium           InstanceType = "r8a.medium"
+	InstanceTypeR8aLarge            InstanceType = "r8a.large"
+	InstanceTypeR8aXlarge           InstanceType = "r8a.xlarge"
+	InstanceTypeR8a2xlarge          InstanceType = "r8a.2xlarge"
+	InstanceTypeR8a4xlarge          InstanceType = "r8a.4xlarge"
+	InstanceTypeR8a8xlarge          InstanceType = "r8a.8xlarge"
+	InstanceTypeR8a12xlarge         InstanceType = "r8a.12xlarge"
+	InstanceTypeR8a16xlarge         InstanceType = "r8a.16xlarge"
+	InstanceTypeR8a24xlarge         InstanceType = "r8a.24xlarge"
+	InstanceTypeR8a48xlarge         InstanceType = "r8a.48xlarge"
+	InstanceTypeR8aMetal24xl        InstanceType = "r8a.metal-24xl"
+	InstanceTypeR8aMetal48xl        InstanceType = "r8a.metal-48xl"
+	InstanceTypeP6B30048xlarge      InstanceType = "p6-b300.48xlarge"
+	InstanceTypeC8aMedium           InstanceType = "c8a.medium"
+	InstanceTypeC8aLarge            InstanceType = "c8a.large"
+	InstanceTypeC8aXlarge           InstanceType = "c8a.xlarge"
+	InstanceTypeC8a2xlarge          InstanceType = "c8a.2xlarge"
+	InstanceTypeC8a4xlarge          InstanceType = "c8a.4xlarge"
+	InstanceTypeC8a8xlarge          InstanceType = "c8a.8xlarge"
+	InstanceTypeC8a12xlarge         InstanceType = "c8a.12xlarge"
+	InstanceTypeC8a16xlarge         InstanceType = "c8a.16xlarge"
+	InstanceTypeC8a24xlarge         InstanceType = "c8a.24xlarge"
+	InstanceTypeC8a48xlarge         InstanceType = "c8a.48xlarge"
+	InstanceTypeC8aMetal24xl        InstanceType = "c8a.metal-24xl"
+	InstanceTypeC8aMetal48xl        InstanceType = "c8a.metal-48xl"
+	InstanceTypeC8gb12xlarge        InstanceType = "c8gb.12xlarge"
+	InstanceTypeC8gb16xlarge        InstanceType = "c8gb.16xlarge"
+	InstanceTypeC8gb24xlarge        InstanceType = "c8gb.24xlarge"
+	InstanceTypeC8gb2xlarge         InstanceType = "c8gb.2xlarge"
+	InstanceTypeC8gb4xlarge         InstanceType = "c8gb.4xlarge"
+	InstanceTypeC8gb8xlarge         InstanceType = "c8gb.8xlarge"
+	InstanceTypeC8gbLarge           InstanceType = "c8gb.large"
+	InstanceTypeC8gbMedium          InstanceType = "c8gb.medium"
+	InstanceTypeC8gbMetal24xl       InstanceType = "c8gb.metal-24xl"
+	InstanceTypeC8gbXlarge          InstanceType = "c8gb.xlarge"
+	InstanceTypeC8gb48xlarge        InstanceType = "c8gb.48xlarge"
+	InstanceTypeC8gbMetal48xl       InstanceType = "c8gb.metal-48xl"
+	InstanceTypeM8gb12xlarge        InstanceType = "m8gb.12xlarge"
+	InstanceTypeM8gb16xlarge        InstanceType = "m8gb.16xlarge"
+	InstanceTypeM8gb24xlarge        InstanceType = "m8gb.24xlarge"
+	InstanceTypeM8gb2xlarge         InstanceType = "m8gb.2xlarge"
+	InstanceTypeM8gb4xlarge         InstanceType = "m8gb.4xlarge"
+	InstanceTypeM8gb8xlarge         InstanceType = "m8gb.8xlarge"
+	InstanceTypeM8gbLarge           InstanceType = "m8gb.large"
+	InstanceTypeM8gbMedium          InstanceType = "m8gb.medium"
+	InstanceTypeM8gbXlarge          InstanceType = "m8gb.xlarge"
+	InstanceTypeM8gb48xlarge        InstanceType = "m8gb.48xlarge"
+	InstanceTypeM8gbMetal24xl       InstanceType = "m8gb.metal-24xl"
+	InstanceTypeM8gbMetal48xl       InstanceType = "m8gb.metal-48xl"
+	InstanceTypeM8gn12xlarge        InstanceType = "m8gn.12xlarge"
+	InstanceTypeM8gn16xlarge        InstanceType = "m8gn.16xlarge"
+	InstanceTypeM8gn24xlarge        InstanceType = "m8gn.24xlarge"
+	InstanceTypeM8gn2xlarge         InstanceType = "m8gn.2xlarge"
+	InstanceTypeM8gn48xlarge        InstanceType = "m8gn.48xlarge"
+	InstanceTypeM8gn4xlarge         InstanceType = "m8gn.4xlarge"
+	InstanceTypeM8gn8xlarge         InstanceType = "m8gn.8xlarge"
+	InstanceTypeM8gnLarge           InstanceType = "m8gn.large"
+	InstanceTypeM8gnMedium          InstanceType = "m8gn.medium"
+	InstanceTypeM8gnXlarge          InstanceType = "m8gn.xlarge"
+	InstanceTypeM8gnMetal24xl       InstanceType = "m8gn.metal-24xl"
+	InstanceTypeM8gnMetal48xl       InstanceType = "m8gn.metal-48xl"
+	InstanceTypeX8aedz12xlarge      InstanceType = "x8aedz.12xlarge"
+	InstanceTypeX8aedz24xlarge      InstanceType = "x8aedz.24xlarge"
+	InstanceTypeX8aedz3xlarge       InstanceType = "x8aedz.3xlarge"
+	InstanceTypeX8aedz6xlarge       InstanceType = "x8aedz.6xlarge"
+	InstanceTypeX8aedzLarge         InstanceType = "x8aedz.large"
+	InstanceTypeX8aedzMetal12xl     InstanceType = "x8aedz.metal-12xl"
+	InstanceTypeX8aedzMetal24xl     InstanceType = "x8aedz.metal-24xl"
+	InstanceTypeX8aedzXlarge        InstanceType = "x8aedz.xlarge"
+	InstanceTypeM8aznMedium         InstanceType = "m8azn.medium"
+	InstanceTypeM8aznLarge          InstanceType = "m8azn.large"
+	InstanceTypeM8aznXlarge         InstanceType = "m8azn.xlarge"
+	InstanceTypeM8azn3xlarge        InstanceType = "m8azn.3xlarge"
+	InstanceTypeM8azn6xlarge        InstanceType = "m8azn.6xlarge"
+	InstanceTypeM8azn12xlarge       InstanceType = "m8azn.12xlarge"
+	InstanceTypeM8azn24xlarge       InstanceType = "m8azn.24xlarge"
+	InstanceTypeM8aznMetal12xl      InstanceType = "m8azn.metal-12xl"
+	InstanceTypeM8aznMetal24xl      InstanceType = "m8azn.metal-24xl"
+	InstanceTypeX8iLarge            InstanceType = "x8i.large"
+	InstanceTypeX8iXlarge           InstanceType = "x8i.xlarge"
+	InstanceTypeX8i2xlarge          InstanceType = "x8i.2xlarge"
+	InstanceTypeX8i4xlarge          InstanceType = "x8i.4xlarge"
+	InstanceTypeX8i8xlarge          InstanceType = "x8i.8xlarge"
+	InstanceTypeX8i12xlarge         InstanceType = "x8i.12xlarge"
+	InstanceTypeX8i16xlarge         InstanceType = "x8i.16xlarge"
+	InstanceTypeX8i24xlarge         InstanceType = "x8i.24xlarge"
+	InstanceTypeX8i32xlarge         InstanceType = "x8i.32xlarge"
+	InstanceTypeX8i48xlarge         InstanceType = "x8i.48xlarge"
+	InstanceTypeX8i64xlarge         InstanceType = "x8i.64xlarge"
+	InstanceTypeX8i96xlarge         InstanceType = "x8i.96xlarge"
+	InstanceTypeX8iMetal48xl        InstanceType = "x8i.metal-48xl"
+	InstanceTypeX8iMetal96xl        InstanceType = "x8i.metal-96xl"
+	InstanceTypeMacM4maxMetal       InstanceType = "mac-m4max.metal"
+	InstanceTypeG7e2xlarge          InstanceType = "g7e.2xlarge"
+	InstanceTypeG7e4xlarge          InstanceType = "g7e.4xlarge"
+	InstanceTypeG7e8xlarge          InstanceType = "g7e.8xlarge"
+	InstanceTypeG7e12xlarge         InstanceType = "g7e.12xlarge"
+	InstanceTypeG7e24xlarge         InstanceType = "g7e.24xlarge"
+	InstanceTypeG7e48xlarge         InstanceType = "g7e.48xlarge"
+	InstanceTypeR8idLarge           InstanceType = "r8id.large"
+	InstanceTypeR8idXlarge          InstanceType = "r8id.xlarge"
+	InstanceTypeR8id2xlarge         InstanceType = "r8id.2xlarge"
+	InstanceTypeR8id4xlarge         InstanceType = "r8id.4xlarge"
+	InstanceTypeR8id8xlarge         InstanceType = "r8id.8xlarge"
+	InstanceTypeR8id12xlarge        InstanceType = "r8id.12xlarge"
+	InstanceTypeR8id16xlarge        InstanceType = "r8id.16xlarge"
+	InstanceTypeR8id24xlarge        InstanceType = "r8id.24xlarge"
+	InstanceTypeR8id32xlarge        InstanceType = "r8id.32xlarge"
+	InstanceTypeR8id48xlarge        InstanceType = "r8id.48xlarge"
+	InstanceTypeR8id96xlarge        InstanceType = "r8id.96xlarge"
+	InstanceTypeR8idMetal48xl       InstanceType = "r8id.metal-48xl"
+	InstanceTypeR8idMetal96xl       InstanceType = "r8id.metal-96xl"
+	InstanceTypeC8idLarge           InstanceType = "c8id.large"
+	InstanceTypeC8idXlarge          InstanceType = "c8id.xlarge"
+	InstanceTypeC8id2xlarge         InstanceType = "c8id.2xlarge"
+	InstanceTypeC8id4xlarge         InstanceType = "c8id.4xlarge"
+	InstanceTypeC8id8xlarge         InstanceType = "c8id.8xlarge"
+	InstanceTypeC8id12xlarge        InstanceType = "c8id.12xlarge"
+	InstanceTypeC8id16xlarge        InstanceType = "c8id.16xlarge"
+	InstanceTypeC8id24xlarge        InstanceType = "c8id.24xlarge"
+	InstanceTypeC8id32xlarge        InstanceType = "c8id.32xlarge"
+	InstanceTypeC8id48xlarge        InstanceType = "c8id.48xlarge"
+	InstanceTypeC8id96xlarge        InstanceType = "c8id.96xlarge"
+	InstanceTypeC8idMetal48xl       InstanceType = "c8id.metal-48xl"
+	InstanceTypeC8idMetal96xl       InstanceType = "c8id.metal-96xl"
+	InstanceTypeM8idLarge           InstanceType = "m8id.large"
+	InstanceTypeM8idXlarge          InstanceType = "m8id.xlarge"
+	InstanceTypeM8id2xlarge         InstanceType = "m8id.2xlarge"
+	InstanceTypeM8id4xlarge         InstanceType = "m8id.4xlarge"
+	InstanceTypeM8id8xlarge         InstanceType = "m8id.8xlarge"
+	InstanceTypeM8id12xlarge        InstanceType = "m8id.12xlarge"
+	InstanceTypeM8id16xlarge        InstanceType = "m8id.16xlarge"
+	InstanceTypeM8id24xlarge        InstanceType = "m8id.24xlarge"
+	InstanceTypeM8id32xlarge        InstanceType = "m8id.32xlarge"
+	InstanceTypeM8id48xlarge        InstanceType = "m8id.48xlarge"
+	InstanceTypeM8id96xlarge        InstanceType = "m8id.96xlarge"
+	InstanceTypeM8idMetal48xl       InstanceType = "m8id.metal-48xl"
+	InstanceTypeM8idMetal96xl       InstanceType = "m8id.metal-96xl"
+	InstanceTypeHpc8a96xlarge       InstanceType = "hpc8a.96xlarge"
+	InstanceTypeC8inLarge           InstanceType = "c8in.large"
+	InstanceTypeC8inXlarge          InstanceType = "c8in.xlarge"
+	InstanceTypeC8in2xlarge         InstanceType = "c8in.2xlarge"
+	InstanceTypeC8in4xlarge         InstanceType = "c8in.4xlarge"
+	InstanceTypeC8in8xlarge         InstanceType = "c8in.8xlarge"
+	InstanceTypeC8in12xlarge        InstanceType = "c8in.12xlarge"
+	InstanceTypeC8in16xlarge        InstanceType = "c8in.16xlarge"
+	InstanceTypeC8in24xlarge        InstanceType = "c8in.24xlarge"
+	InstanceTypeC8in32xlarge        InstanceType = "c8in.32xlarge"
+	InstanceTypeC8in48xlarge        InstanceType = "c8in.48xlarge"
+	InstanceTypeC8in96xlarge        InstanceType = "c8in.96xlarge"
+	InstanceTypeC8inMetal48xl       InstanceType = "c8in.metal-48xl"
+	InstanceTypeC8inMetal96xl       InstanceType = "c8in.metal-96xl"
+	InstanceTypeC8ibLarge           InstanceType = "c8ib.large"
+	InstanceTypeC8ibXlarge          InstanceType = "c8ib.xlarge"
+	InstanceTypeC8ib2xlarge         InstanceType = "c8ib.2xlarge"
+	InstanceTypeC8ib4xlarge         InstanceType = "c8ib.4xlarge"
+	InstanceTypeC8ib8xlarge         InstanceType = "c8ib.8xlarge"
+	InstanceTypeC8ib12xlarge        InstanceType = "c8ib.12xlarge"
+	InstanceTypeC8ib16xlarge        InstanceType = "c8ib.16xlarge"
+	InstanceTypeC8ib24xlarge        InstanceType = "c8ib.24xlarge"
+	InstanceTypeC8ib32xlarge        InstanceType = "c8ib.32xlarge"
+	InstanceTypeC8ib48xlarge        InstanceType = "c8ib.48xlarge"
+	InstanceTypeC8ib96xlarge        InstanceType = "c8ib.96xlarge"
+	InstanceTypeC8ibMetal48xl       InstanceType = "c8ib.metal-48xl"
+	InstanceTypeC8ibMetal96xl       InstanceType = "c8ib.metal-96xl"
+	InstanceTypeR8inLarge           InstanceType = "r8in.large"
+	InstanceTypeR8inXlarge          InstanceType = "r8in.xlarge"
+	InstanceTypeR8in2xlarge         InstanceType = "r8in.2xlarge"
+	InstanceTypeR8in4xlarge         InstanceType = "r8in.4xlarge"
+	InstanceTypeR8in8xlarge         InstanceType = "r8in.8xlarge"
+	InstanceTypeR8in12xlarge        InstanceType = "r8in.12xlarge"
+	InstanceTypeR8in16xlarge        InstanceType = "r8in.16xlarge"
+	InstanceTypeR8in24xlarge        InstanceType = "r8in.24xlarge"
+	InstanceTypeR8in32xlarge        InstanceType = "r8in.32xlarge"
+	InstanceTypeR8in48xlarge        InstanceType = "r8in.48xlarge"
+	InstanceTypeR8in96xlarge        InstanceType = "r8in.96xlarge"
+	InstanceTypeR8ibLarge           InstanceType = "r8ib.large"
+	InstanceTypeR8ibXlarge          InstanceType = "r8ib.xlarge"
+	InstanceTypeR8ib2xlarge         InstanceType = "r8ib.2xlarge"
+	InstanceTypeR8ib4xlarge         InstanceType = "r8ib.4xlarge"
+	InstanceTypeR8ib8xlarge         InstanceType = "r8ib.8xlarge"
+	InstanceTypeR8ib12xlarge        InstanceType = "r8ib.12xlarge"
+	InstanceTypeR8ib16xlarge        InstanceType = "r8ib.16xlarge"
+	InstanceTypeR8ib24xlarge        InstanceType = "r8ib.24xlarge"
+	InstanceTypeR8ib32xlarge        InstanceType = "r8ib.32xlarge"
+	InstanceTypeR8ib48xlarge        InstanceType = "r8ib.48xlarge"
+	InstanceTypeR8ib96xlarge        InstanceType = "r8ib.96xlarge"
+	InstanceTypeM8inLarge           InstanceType = "m8in.large"
+	InstanceTypeM8inXlarge          InstanceType = "m8in.xlarge"
+	InstanceTypeM8in2xlarge         InstanceType = "m8in.2xlarge"
+	InstanceTypeM8in4xlarge         InstanceType = "m8in.4xlarge"
+	InstanceTypeM8in8xlarge         InstanceType = "m8in.8xlarge"
+	InstanceTypeM8in12xlarge        InstanceType = "m8in.12xlarge"
+	InstanceTypeM8in16xlarge        InstanceType = "m8in.16xlarge"
+	InstanceTypeM8in24xlarge        InstanceType = "m8in.24xlarge"
+	InstanceTypeM8in32xlarge        InstanceType = "m8in.32xlarge"
+	InstanceTypeM8in48xlarge        InstanceType = "m8in.48xlarge"
+	InstanceTypeM8in96xlarge        InstanceType = "m8in.96xlarge"
+	InstanceTypeM8ibLarge           InstanceType = "m8ib.large"
+	InstanceTypeM8ibXlarge          InstanceType = "m8ib.xlarge"
+	InstanceTypeM8ib2xlarge         InstanceType = "m8ib.2xlarge"
+	InstanceTypeM8ib4xlarge         InstanceType = "m8ib.4xlarge"
+	InstanceTypeM8ib8xlarge         InstanceType = "m8ib.8xlarge"
+	InstanceTypeM8ib12xlarge        InstanceType = "m8ib.12xlarge"
+	InstanceTypeM8ib16xlarge        InstanceType = "m8ib.16xlarge"
+	InstanceTypeM8ib24xlarge        InstanceType = "m8ib.24xlarge"
+	InstanceTypeM8ib32xlarge        InstanceType = "m8ib.32xlarge"
+	InstanceTypeM8ib48xlarge        InstanceType = "m8ib.48xlarge"
+	InstanceTypeM8ib96xlarge        InstanceType = "m8ib.96xlarge"
+	InstanceTypeM8ineLarge          InstanceType = "m8ine.large"
+	InstanceTypeM8ineXlarge         InstanceType = "m8ine.xlarge"
+	InstanceTypeM8ine2xlarge        InstanceType = "m8ine.2xlarge"
+	InstanceTypeM8ine4xlarge        InstanceType = "m8ine.4xlarge"
+	InstanceTypeM8ine8xlarge        InstanceType = "m8ine.8xlarge"
+	InstanceTypeM8ine12xlarge       InstanceType = "m8ine.12xlarge"
+	InstanceTypeC8ineLarge          InstanceType = "c8ine.large"
+	InstanceTypeC8ineXlarge         InstanceType = "c8ine.xlarge"
+	InstanceTypeC8ine2xlarge        InstanceType = "c8ine.2xlarge"
+	InstanceTypeC8ine4xlarge        InstanceType = "c8ine.4xlarge"
+	InstanceTypeC8ine8xlarge        InstanceType = "c8ine.8xlarge"
+	InstanceTypeC8ine12xlarge       InstanceType = "c8ine.12xlarge"
+	InstanceTypeM8idnLarge          InstanceType = "m8idn.large"
+	InstanceTypeM8idnXlarge         InstanceType = "m8idn.xlarge"
+	InstanceTypeM8idn2xlarge        InstanceType = "m8idn.2xlarge"
+	InstanceTypeM8idn4xlarge        InstanceType = "m8idn.4xlarge"
+	InstanceTypeM8idn8xlarge        InstanceType = "m8idn.8xlarge"
+	InstanceTypeM8idn12xlarge       InstanceType = "m8idn.12xlarge"
+	InstanceTypeM8idn16xlarge       InstanceType = "m8idn.16xlarge"
+	InstanceTypeM8idn24xlarge       InstanceType = "m8idn.24xlarge"
+	InstanceTypeM8idn32xlarge       InstanceType = "m8idn.32xlarge"
+	InstanceTypeM8idn48xlarge       InstanceType = "m8idn.48xlarge"
+	InstanceTypeM8idn96xlarge       InstanceType = "m8idn.96xlarge"
+	InstanceTypeR8idnLarge          InstanceType = "r8idn.large"
+	InstanceTypeR8idnXlarge         InstanceType = "r8idn.xlarge"
+	InstanceTypeR8idn2xlarge        InstanceType = "r8idn.2xlarge"
+	InstanceTypeR8idn4xlarge        InstanceType = "r8idn.4xlarge"
+	InstanceTypeR8idn8xlarge        InstanceType = "r8idn.8xlarge"
+	InstanceTypeR8idn12xlarge       InstanceType = "r8idn.12xlarge"
+	InstanceTypeR8idn16xlarge       InstanceType = "r8idn.16xlarge"
+	InstanceTypeR8idn24xlarge       InstanceType = "r8idn.24xlarge"
+	InstanceTypeR8idn32xlarge       InstanceType = "r8idn.32xlarge"
+	InstanceTypeR8idn48xlarge       InstanceType = "r8idn.48xlarge"
+	InstanceTypeR8idn96xlarge       InstanceType = "r8idn.96xlarge"
+	InstanceTypeM8idbLarge          InstanceType = "m8idb.large"
+	InstanceTypeM8idbXlarge         InstanceType = "m8idb.xlarge"
+	InstanceTypeM8idb2xlarge        InstanceType = "m8idb.2xlarge"
+	InstanceTypeM8idb4xlarge        InstanceType = "m8idb.4xlarge"
+	InstanceTypeM8idb8xlarge        InstanceType = "m8idb.8xlarge"
+	InstanceTypeM8idb12xlarge       InstanceType = "m8idb.12xlarge"
+	InstanceTypeM8idb16xlarge       InstanceType = "m8idb.16xlarge"
+	InstanceTypeM8idb24xlarge       InstanceType = "m8idb.24xlarge"
+	InstanceTypeM8idb32xlarge       InstanceType = "m8idb.32xlarge"
+	InstanceTypeM8idb48xlarge       InstanceType = "m8idb.48xlarge"
+	InstanceTypeM8idb96xlarge       InstanceType = "m8idb.96xlarge"
+	InstanceTypeR8idbLarge          InstanceType = "r8idb.large"
+	InstanceTypeR8idbXlarge         InstanceType = "r8idb.xlarge"
+	InstanceTypeR8idb2xlarge        InstanceType = "r8idb.2xlarge"
+	InstanceTypeR8idb4xlarge        InstanceType = "r8idb.4xlarge"
+	InstanceTypeR8idb8xlarge        InstanceType = "r8idb.8xlarge"
+	InstanceTypeR8idb12xlarge       InstanceType = "r8idb.12xlarge"
+	InstanceTypeR8idb16xlarge       InstanceType = "r8idb.16xlarge"
+	InstanceTypeR8idb24xlarge       InstanceType = "r8idb.24xlarge"
+	InstanceTypeR8idb32xlarge       InstanceType = "r8idb.32xlarge"
+	InstanceTypeR8idb48xlarge       InstanceType = "r8idb.48xlarge"
+	InstanceTypeR8idb96xlarge       InstanceType = "r8idb.96xlarge"
+	InstanceTypeMacM3ultraMetal     InstanceType = "mac-m3ultra.metal"
+	InstanceTypeM9gLarge            InstanceType = "m9g.large"
+	InstanceTypeM9gXlarge           InstanceType = "m9g.xlarge"
+	InstanceTypeM9g2xlarge          InstanceType = "m9g.2xlarge"
+	InstanceTypeM9g4xlarge          InstanceType = "m9g.4xlarge"
+	InstanceTypeM9g8xlarge          InstanceType = "m9g.8xlarge"
+	InstanceTypeM9g12xlarge         InstanceType = "m9g.12xlarge"
+	InstanceTypeM9g16xlarge         InstanceType = "m9g.16xlarge"
+	InstanceTypeM9g24xlarge         InstanceType = "m9g.24xlarge"
+	InstanceTypeM9g48xlarge         InstanceType = "m9g.48xlarge"
+	InstanceTypeM9gMetal24xl        InstanceType = "m9g.metal-24xl"
+	InstanceTypeM9gMetal48xl        InstanceType = "m9g.metal-48xl"
+	InstanceTypeM9gdLarge           InstanceType = "m9gd.large"
+	InstanceTypeM9gdXlarge          InstanceType = "m9gd.xlarge"
+	InstanceTypeM9gd2xlarge         InstanceType = "m9gd.2xlarge"
+	InstanceTypeM9gd4xlarge         InstanceType = "m9gd.4xlarge"
+	InstanceTypeM9gd8xlarge         InstanceType = "m9gd.8xlarge"
+	InstanceTypeM9gd12xlarge        InstanceType = "m9gd.12xlarge"
+	InstanceTypeM9gd16xlarge        InstanceType = "m9gd.16xlarge"
+	InstanceTypeM9gd24xlarge        InstanceType = "m9gd.24xlarge"
+	InstanceTypeM9gd48xlarge        InstanceType = "m9gd.48xlarge"
+	InstanceTypeM9gdMetal24xl       InstanceType = "m9gd.metal-24xl"
+	InstanceTypeM9gdMetal48xl       InstanceType = "m9gd.metal-48xl"
+	InstanceTypeR8inMetal48xl       InstanceType = "r8in.metal-48xl"
+	InstanceTypeR8inMetal96xl       InstanceType = "r8in.metal-96xl"
+	InstanceTypeR8ibMetal48xl       InstanceType = "r8ib.metal-48xl"
+	InstanceTypeR8ibMetal96xl       InstanceType = "r8ib.metal-96xl"
+	InstanceTypeR8idnMetal48xl      InstanceType = "r8idn.metal-48xl"
+	InstanceTypeR8idnMetal96xl      InstanceType = "r8idn.metal-96xl"
+	InstanceTypeR8idbMetal48xl      InstanceType = "r8idb.metal-48xl"
+	InstanceTypeR8idbMetal96xl      InstanceType = "r8idb.metal-96xl"
+	InstanceTypeM8inMetal48xl       InstanceType = "m8in.metal-48xl"
+	InstanceTypeM8inMetal96xl       InstanceType = "m8in.metal-96xl"
+	InstanceTypeM8ibMetal48xl       InstanceType = "m8ib.metal-48xl"
+	InstanceTypeM8ibMetal96xl       InstanceType = "m8ib.metal-96xl"
+	InstanceTypeM8idnMetal48xl      InstanceType = "m8idn.metal-48xl"
+	InstanceTypeM8idnMetal96xl      InstanceType = "m8idn.metal-96xl"
+	InstanceTypeM8idbMetal48xl      InstanceType = "m8idb.metal-48xl"
+	InstanceTypeM8idbMetal96xl      InstanceType = "m8idb.metal-96xl"
+	InstanceTypeG72xlarge           InstanceType = "g7.2xlarge"
+	InstanceTypeG74xlarge           InstanceType = "g7.4xlarge"
+	InstanceTypeG78xlarge           InstanceType = "g7.8xlarge"
+	InstanceTypeG712xlarge          InstanceType = "g7.12xlarge"
+	InstanceTypeG724xlarge          InstanceType = "g7.24xlarge"
+	InstanceTypeG748xlarge          InstanceType = "g7.48xlarge"
+	InstanceTypeC9gMedium           InstanceType = "c9g.medium"
+	InstanceTypeC9gLarge            InstanceType = "c9g.large"
+	InstanceTypeC9gXlarge           InstanceType = "c9g.xlarge"
+	InstanceTypeC9g2xlarge          InstanceType = "c9g.2xlarge"
+	InstanceTypeC9g4xlarge          InstanceType = "c9g.4xlarge"
+	InstanceTypeC9g8xlarge          InstanceType = "c9g.8xlarge"
+	InstanceTypeC9g12xlarge         InstanceType = "c9g.12xlarge"
+	InstanceTypeC9g16xlarge         InstanceType = "c9g.16xlarge"
+	InstanceTypeC9g24xlarge         InstanceType = "c9g.24xlarge"
+	InstanceTypeC9g48xlarge         InstanceType = "c9g.48xlarge"
+	InstanceTypeC9gMetal48xl        InstanceType = "c9g.metal-48xl"
+	InstanceTypeC9gdMedium          InstanceType = "c9gd.medium"
+	InstanceTypeC9gdLarge           InstanceType = "c9gd.large"
+	InstanceTypeC9gdXlarge          InstanceType = "c9gd.xlarge"
+	InstanceTypeC9gd2xlarge         InstanceType = "c9gd.2xlarge"
+	InstanceTypeC9gd4xlarge         InstanceType = "c9gd.4xlarge"
+	InstanceTypeC9gd8xlarge         InstanceType = "c9gd.8xlarge"
+	InstanceTypeC9gd12xlarge        InstanceType = "c9gd.12xlarge"
+	InstanceTypeC9gd16xlarge        InstanceType = "c9gd.16xlarge"
+	InstanceTypeC9gd24xlarge        InstanceType = "c9gd.24xlarge"
+	InstanceTypeC9gd48xlarge        InstanceType = "c9gd.48xlarge"
+	InstanceTypeC9gdMetal48xl       InstanceType = "c9gd.metal-48xl"
+	InstanceTypeR9gMedium           InstanceType = "r9g.medium"
+	InstanceTypeR9gLarge            InstanceType = "r9g.large"
+	InstanceTypeR9gXlarge           InstanceType = "r9g.xlarge"
+	InstanceTypeR9g2xlarge          InstanceType = "r9g.2xlarge"
+	InstanceTypeR9g4xlarge          InstanceType = "r9g.4xlarge"
+	InstanceTypeR9g8xlarge          InstanceType = "r9g.8xlarge"
+	InstanceTypeR9g12xlarge         InstanceType = "r9g.12xlarge"
+	InstanceTypeR9g16xlarge         InstanceType = "r9g.16xlarge"
+	InstanceTypeR9g24xlarge         InstanceType = "r9g.24xlarge"
+	InstanceTypeR9g48xlarge         InstanceType = "r9g.48xlarge"
+	InstanceTypeR9gMetal48xl        InstanceType = "r9g.metal-48xl"
+	InstanceTypeR9gdMedium          InstanceType = "r9gd.medium"
+	InstanceTypeR9gdLarge           InstanceType = "r9gd.large"
+	InstanceTypeR9gdXlarge          InstanceType = "r9gd.xlarge"
+	InstanceTypeR9gd2xlarge         InstanceType = "r9gd.2xlarge"
+	InstanceTypeR9gd4xlarge         InstanceType = "r9gd.4xlarge"
+	InstanceTypeR9gd8xlarge         InstanceType = "r9gd.8xlarge"
+	InstanceTypeR9gd12xlarge        InstanceType = "r9gd.12xlarge"
+	InstanceTypeR9gd16xlarge        InstanceType = "r9gd.16xlarge"
+	InstanceTypeR9gd24xlarge        InstanceType = "r9gd.24xlarge"
+	InstanceTypeR9gd48xlarge        InstanceType = "r9gd.48xlarge"
+	InstanceTypeR9gdMetal48xl       InstanceType = "r9gd.metal-48xl"
+	InstanceTypeM9gMedium           InstanceType = "m9g.medium"
+	InstanceTypeT8iNano             InstanceType = "t8i.nano"
+	InstanceTypeT8iMicro            InstanceType = "t8i.micro"
+	InstanceTypeT8iSmall            InstanceType = "t8i.small"
+	InstanceTypeT8iMedium           InstanceType = "t8i.medium"
+	InstanceTypeI8gMetal48xl        InstanceType = "i8g.metal-48xl"
+	InstanceTypeR8gb48xlarge        InstanceType = "r8gb.48xlarge"
+	InstanceTypeR8gbMetal48xl       InstanceType = "r8gb.metal-48xl"
+	InstanceTypeM9gdMedium          InstanceType = "m9gd.medium"
+	InstanceTypeTrn2u48xlarge       InstanceType = "trn2u.48xlarge"
+	InstanceTypeT9gNano             InstanceType = "t9g.nano"
+	InstanceTypeT9gMicro            InstanceType = "t9g.micro"
+	InstanceTypeT9gSmall            InstanceType = "t9g.small"
+	InstanceTypeT9gMedium           InstanceType = "t9g.medium"
+	InstanceTypeG7Metal             InstanceType = "g7.metal"
+	InstanceTypeTrn348xlarge        InstanceType = "trn3.48xlarge"
+	InstanceTypeI9gLarge            InstanceType = "i9g.large"
+	InstanceTypeI9gXlarge           InstanceType = "i9g.xlarge"
+	InstanceTypeI9g2xlarge          InstanceType = "i9g.2xlarge"
+	InstanceTypeI9g4xlarge          InstanceType = "i9g.4xlarge"
+	InstanceTypeI9g8xlarge          InstanceType = "i9g.8xlarge"
+	InstanceTypeI9g12xlarge         InstanceType = "i9g.12xlarge"
+	InstanceTypeI9g16xlarge         InstanceType = "i9g.16xlarge"
+	InstanceTypeI9g24xlarge         InstanceType = "i9g.24xlarge"
+	InstanceTypeI9g48xlarge         InstanceType = "i9g.48xlarge"
+	InstanceTypeI9gMetal48xl        InstanceType = "i9g.metal-48xl"
+	InstanceTypeI9geLarge           InstanceType = "i9ge.large"
+	InstanceTypeI9geXlarge          InstanceType = "i9ge.xlarge"
+	InstanceTypeI9ge2xlarge         InstanceType = "i9ge.2xlarge"
+	InstanceTypeI9ge3xlarge         InstanceType = "i9ge.3xlarge"
+	InstanceTypeI9ge6xlarge         InstanceType = "i9ge.6xlarge"
+	InstanceTypeI9ge12xlarge        InstanceType = "i9ge.12xlarge"
+	InstanceTypeI9ge18xlarge        InstanceType = "i9ge.18xlarge"
+	InstanceTypeI9ge24xlarge        InstanceType = "i9ge.24xlarge"
+	InstanceTypeI9ge48xlarge        InstanceType = "i9ge.48xlarge"
+	InstanceTypeI9geMetal48xl       InstanceType = "i9ge.metal-48xl"
+	InstanceTypeX9gMedium           InstanceType = "x9g.medium"
+	InstanceTypeX9gLarge            InstanceType = "x9g.large"
+	InstanceTypeX9gXlarge           InstanceType = "x9g.xlarge"
+	InstanceTypeX9g2xlarge          InstanceType = "x9g.2xlarge"
+	InstanceTypeX9g4xlarge          InstanceType = "x9g.4xlarge"
+	InstanceTypeX9g12xlarge         InstanceType = "x9g.12xlarge"
+	InstanceTypeX9g24xlarge         InstanceType = "x9g.24xlarge"
+	InstanceTypeX9g48xlarge         InstanceType = "x9g.48xlarge"
+	InstanceTypeX9gMetal48xl        InstanceType = "x9g.metal-48xl"
+	InstanceTypeX9gdMedium          InstanceType = "x9gd.medium"
+	InstanceTypeX9gdLarge           InstanceType = "x9gd.large"
+	InstanceTypeX9gdXlarge          InstanceType = "x9gd.xlarge"
+	InstanceTypeX9gd2xlarge         InstanceType = "x9gd.2xlarge"
+	InstanceTypeX9gd4xlarge         InstanceType = "x9gd.4xlarge"
+	InstanceTypeX9gd12xlarge        InstanceType = "x9gd.12xlarge"
+	InstanceTypeX9gd24xlarge        InstanceType = "x9gd.24xlarge"
+	InstanceTypeX9gd48xlarge        InstanceType = "x9gd.48xlarge"
+	InstanceTypeX9gdMetal48xl       InstanceType = "x9gd.metal-48xl"
+	InstanceTypeP7Verarubin88xlarge InstanceType = "p7-verarubin.88xlarge"
+	InstanceTypeP7Rubin48xlarge     InstanceType = "p7-rubin.48xlarge"
 )
 
 // Values returns all known values for InstanceType. Note that this can be
@@ -6101,6 +7248,391 @@ func (InstanceType) Values() []InstanceType {
 		"c8a.48xlarge",
 		"c8a.metal-24xl",
 		"c8a.metal-48xl",
+		"c8gb.12xlarge",
+		"c8gb.16xlarge",
+		"c8gb.24xlarge",
+		"c8gb.2xlarge",
+		"c8gb.4xlarge",
+		"c8gb.8xlarge",
+		"c8gb.large",
+		"c8gb.medium",
+		"c8gb.metal-24xl",
+		"c8gb.xlarge",
+		"c8gb.48xlarge",
+		"c8gb.metal-48xl",
+		"m8gb.12xlarge",
+		"m8gb.16xlarge",
+		"m8gb.24xlarge",
+		"m8gb.2xlarge",
+		"m8gb.4xlarge",
+		"m8gb.8xlarge",
+		"m8gb.large",
+		"m8gb.medium",
+		"m8gb.xlarge",
+		"m8gb.48xlarge",
+		"m8gb.metal-24xl",
+		"m8gb.metal-48xl",
+		"m8gn.12xlarge",
+		"m8gn.16xlarge",
+		"m8gn.24xlarge",
+		"m8gn.2xlarge",
+		"m8gn.48xlarge",
+		"m8gn.4xlarge",
+		"m8gn.8xlarge",
+		"m8gn.large",
+		"m8gn.medium",
+		"m8gn.xlarge",
+		"m8gn.metal-24xl",
+		"m8gn.metal-48xl",
+		"x8aedz.12xlarge",
+		"x8aedz.24xlarge",
+		"x8aedz.3xlarge",
+		"x8aedz.6xlarge",
+		"x8aedz.large",
+		"x8aedz.metal-12xl",
+		"x8aedz.metal-24xl",
+		"x8aedz.xlarge",
+		"m8azn.medium",
+		"m8azn.large",
+		"m8azn.xlarge",
+		"m8azn.3xlarge",
+		"m8azn.6xlarge",
+		"m8azn.12xlarge",
+		"m8azn.24xlarge",
+		"m8azn.metal-12xl",
+		"m8azn.metal-24xl",
+		"x8i.large",
+		"x8i.xlarge",
+		"x8i.2xlarge",
+		"x8i.4xlarge",
+		"x8i.8xlarge",
+		"x8i.12xlarge",
+		"x8i.16xlarge",
+		"x8i.24xlarge",
+		"x8i.32xlarge",
+		"x8i.48xlarge",
+		"x8i.64xlarge",
+		"x8i.96xlarge",
+		"x8i.metal-48xl",
+		"x8i.metal-96xl",
+		"mac-m4max.metal",
+		"g7e.2xlarge",
+		"g7e.4xlarge",
+		"g7e.8xlarge",
+		"g7e.12xlarge",
+		"g7e.24xlarge",
+		"g7e.48xlarge",
+		"r8id.large",
+		"r8id.xlarge",
+		"r8id.2xlarge",
+		"r8id.4xlarge",
+		"r8id.8xlarge",
+		"r8id.12xlarge",
+		"r8id.16xlarge",
+		"r8id.24xlarge",
+		"r8id.32xlarge",
+		"r8id.48xlarge",
+		"r8id.96xlarge",
+		"r8id.metal-48xl",
+		"r8id.metal-96xl",
+		"c8id.large",
+		"c8id.xlarge",
+		"c8id.2xlarge",
+		"c8id.4xlarge",
+		"c8id.8xlarge",
+		"c8id.12xlarge",
+		"c8id.16xlarge",
+		"c8id.24xlarge",
+		"c8id.32xlarge",
+		"c8id.48xlarge",
+		"c8id.96xlarge",
+		"c8id.metal-48xl",
+		"c8id.metal-96xl",
+		"m8id.large",
+		"m8id.xlarge",
+		"m8id.2xlarge",
+		"m8id.4xlarge",
+		"m8id.8xlarge",
+		"m8id.12xlarge",
+		"m8id.16xlarge",
+		"m8id.24xlarge",
+		"m8id.32xlarge",
+		"m8id.48xlarge",
+		"m8id.96xlarge",
+		"m8id.metal-48xl",
+		"m8id.metal-96xl",
+		"hpc8a.96xlarge",
+		"c8in.large",
+		"c8in.xlarge",
+		"c8in.2xlarge",
+		"c8in.4xlarge",
+		"c8in.8xlarge",
+		"c8in.12xlarge",
+		"c8in.16xlarge",
+		"c8in.24xlarge",
+		"c8in.32xlarge",
+		"c8in.48xlarge",
+		"c8in.96xlarge",
+		"c8in.metal-48xl",
+		"c8in.metal-96xl",
+		"c8ib.large",
+		"c8ib.xlarge",
+		"c8ib.2xlarge",
+		"c8ib.4xlarge",
+		"c8ib.8xlarge",
+		"c8ib.12xlarge",
+		"c8ib.16xlarge",
+		"c8ib.24xlarge",
+		"c8ib.32xlarge",
+		"c8ib.48xlarge",
+		"c8ib.96xlarge",
+		"c8ib.metal-48xl",
+		"c8ib.metal-96xl",
+		"r8in.large",
+		"r8in.xlarge",
+		"r8in.2xlarge",
+		"r8in.4xlarge",
+		"r8in.8xlarge",
+		"r8in.12xlarge",
+		"r8in.16xlarge",
+		"r8in.24xlarge",
+		"r8in.32xlarge",
+		"r8in.48xlarge",
+		"r8in.96xlarge",
+		"r8ib.large",
+		"r8ib.xlarge",
+		"r8ib.2xlarge",
+		"r8ib.4xlarge",
+		"r8ib.8xlarge",
+		"r8ib.12xlarge",
+		"r8ib.16xlarge",
+		"r8ib.24xlarge",
+		"r8ib.32xlarge",
+		"r8ib.48xlarge",
+		"r8ib.96xlarge",
+		"m8in.large",
+		"m8in.xlarge",
+		"m8in.2xlarge",
+		"m8in.4xlarge",
+		"m8in.8xlarge",
+		"m8in.12xlarge",
+		"m8in.16xlarge",
+		"m8in.24xlarge",
+		"m8in.32xlarge",
+		"m8in.48xlarge",
+		"m8in.96xlarge",
+		"m8ib.large",
+		"m8ib.xlarge",
+		"m8ib.2xlarge",
+		"m8ib.4xlarge",
+		"m8ib.8xlarge",
+		"m8ib.12xlarge",
+		"m8ib.16xlarge",
+		"m8ib.24xlarge",
+		"m8ib.32xlarge",
+		"m8ib.48xlarge",
+		"m8ib.96xlarge",
+		"m8ine.large",
+		"m8ine.xlarge",
+		"m8ine.2xlarge",
+		"m8ine.4xlarge",
+		"m8ine.8xlarge",
+		"m8ine.12xlarge",
+		"c8ine.large",
+		"c8ine.xlarge",
+		"c8ine.2xlarge",
+		"c8ine.4xlarge",
+		"c8ine.8xlarge",
+		"c8ine.12xlarge",
+		"m8idn.large",
+		"m8idn.xlarge",
+		"m8idn.2xlarge",
+		"m8idn.4xlarge",
+		"m8idn.8xlarge",
+		"m8idn.12xlarge",
+		"m8idn.16xlarge",
+		"m8idn.24xlarge",
+		"m8idn.32xlarge",
+		"m8idn.48xlarge",
+		"m8idn.96xlarge",
+		"r8idn.large",
+		"r8idn.xlarge",
+		"r8idn.2xlarge",
+		"r8idn.4xlarge",
+		"r8idn.8xlarge",
+		"r8idn.12xlarge",
+		"r8idn.16xlarge",
+		"r8idn.24xlarge",
+		"r8idn.32xlarge",
+		"r8idn.48xlarge",
+		"r8idn.96xlarge",
+		"m8idb.large",
+		"m8idb.xlarge",
+		"m8idb.2xlarge",
+		"m8idb.4xlarge",
+		"m8idb.8xlarge",
+		"m8idb.12xlarge",
+		"m8idb.16xlarge",
+		"m8idb.24xlarge",
+		"m8idb.32xlarge",
+		"m8idb.48xlarge",
+		"m8idb.96xlarge",
+		"r8idb.large",
+		"r8idb.xlarge",
+		"r8idb.2xlarge",
+		"r8idb.4xlarge",
+		"r8idb.8xlarge",
+		"r8idb.12xlarge",
+		"r8idb.16xlarge",
+		"r8idb.24xlarge",
+		"r8idb.32xlarge",
+		"r8idb.48xlarge",
+		"r8idb.96xlarge",
+		"mac-m3ultra.metal",
+		"m9g.large",
+		"m9g.xlarge",
+		"m9g.2xlarge",
+		"m9g.4xlarge",
+		"m9g.8xlarge",
+		"m9g.12xlarge",
+		"m9g.16xlarge",
+		"m9g.24xlarge",
+		"m9g.48xlarge",
+		"m9g.metal-24xl",
+		"m9g.metal-48xl",
+		"m9gd.large",
+		"m9gd.xlarge",
+		"m9gd.2xlarge",
+		"m9gd.4xlarge",
+		"m9gd.8xlarge",
+		"m9gd.12xlarge",
+		"m9gd.16xlarge",
+		"m9gd.24xlarge",
+		"m9gd.48xlarge",
+		"m9gd.metal-24xl",
+		"m9gd.metal-48xl",
+		"r8in.metal-48xl",
+		"r8in.metal-96xl",
+		"r8ib.metal-48xl",
+		"r8ib.metal-96xl",
+		"r8idn.metal-48xl",
+		"r8idn.metal-96xl",
+		"r8idb.metal-48xl",
+		"r8idb.metal-96xl",
+		"m8in.metal-48xl",
+		"m8in.metal-96xl",
+		"m8ib.metal-48xl",
+		"m8ib.metal-96xl",
+		"m8idn.metal-48xl",
+		"m8idn.metal-96xl",
+		"m8idb.metal-48xl",
+		"m8idb.metal-96xl",
+		"g7.2xlarge",
+		"g7.4xlarge",
+		"g7.8xlarge",
+		"g7.12xlarge",
+		"g7.24xlarge",
+		"g7.48xlarge",
+		"c9g.medium",
+		"c9g.large",
+		"c9g.xlarge",
+		"c9g.2xlarge",
+		"c9g.4xlarge",
+		"c9g.8xlarge",
+		"c9g.12xlarge",
+		"c9g.16xlarge",
+		"c9g.24xlarge",
+		"c9g.48xlarge",
+		"c9g.metal-48xl",
+		"c9gd.medium",
+		"c9gd.large",
+		"c9gd.xlarge",
+		"c9gd.2xlarge",
+		"c9gd.4xlarge",
+		"c9gd.8xlarge",
+		"c9gd.12xlarge",
+		"c9gd.16xlarge",
+		"c9gd.24xlarge",
+		"c9gd.48xlarge",
+		"c9gd.metal-48xl",
+		"r9g.medium",
+		"r9g.large",
+		"r9g.xlarge",
+		"r9g.2xlarge",
+		"r9g.4xlarge",
+		"r9g.8xlarge",
+		"r9g.12xlarge",
+		"r9g.16xlarge",
+		"r9g.24xlarge",
+		"r9g.48xlarge",
+		"r9g.metal-48xl",
+		"r9gd.medium",
+		"r9gd.large",
+		"r9gd.xlarge",
+		"r9gd.2xlarge",
+		"r9gd.4xlarge",
+		"r9gd.8xlarge",
+		"r9gd.12xlarge",
+		"r9gd.16xlarge",
+		"r9gd.24xlarge",
+		"r9gd.48xlarge",
+		"r9gd.metal-48xl",
+		"m9g.medium",
+		"t8i.nano",
+		"t8i.micro",
+		"t8i.small",
+		"t8i.medium",
+		"i8g.metal-48xl",
+		"r8gb.48xlarge",
+		"r8gb.metal-48xl",
+		"m9gd.medium",
+		"trn2u.48xlarge",
+		"t9g.nano",
+		"t9g.micro",
+		"t9g.small",
+		"t9g.medium",
+		"g7.metal",
+		"trn3.48xlarge",
+		"i9g.large",
+		"i9g.xlarge",
+		"i9g.2xlarge",
+		"i9g.4xlarge",
+		"i9g.8xlarge",
+		"i9g.12xlarge",
+		"i9g.16xlarge",
+		"i9g.24xlarge",
+		"i9g.48xlarge",
+		"i9g.metal-48xl",
+		"i9ge.large",
+		"i9ge.xlarge",
+		"i9ge.2xlarge",
+		"i9ge.3xlarge",
+		"i9ge.6xlarge",
+		"i9ge.12xlarge",
+		"i9ge.18xlarge",
+		"i9ge.24xlarge",
+		"i9ge.48xlarge",
+		"i9ge.metal-48xl",
+		"x9g.medium",
+		"x9g.large",
+		"x9g.xlarge",
+		"x9g.2xlarge",
+		"x9g.4xlarge",
+		"x9g.12xlarge",
+		"x9g.24xlarge",
+		"x9g.48xlarge",
+		"x9g.metal-48xl",
+		"x9gd.medium",
+		"x9gd.large",
+		"x9gd.xlarge",
+		"x9gd.2xlarge",
+		"x9gd.4xlarge",
+		"x9gd.12xlarge",
+		"x9gd.24xlarge",
+		"x9gd.48xlarge",
+		"x9gd.metal-48xl",
+		"p7-verarubin.88xlarge",
+		"p7-rubin.48xlarge",
 	}
 }
 
@@ -6314,6 +7846,60 @@ func (IpamAssociatedResourceDiscoveryStatus) Values() []IpamAssociatedResourceDi
 	}
 }
 
+type IpamByoipAdvertisementType string
+
+// Enum values for IpamByoipAdvertisementType
+const (
+	IpamByoipAdvertisementTypeRegional IpamByoipAdvertisementType = "regional"
+	IpamByoipAdvertisementTypeGlobal   IpamByoipAdvertisementType = "global"
+)
+
+// Values returns all known values for IpamByoipAdvertisementType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamByoipAdvertisementType) Values() []IpamByoipAdvertisementType {
+	return []IpamByoipAdvertisementType{
+		"regional",
+		"global",
+	}
+}
+
+type IpamByoipCidrState string
+
+// Enum values for IpamByoipCidrState
+const (
+	IpamByoipCidrStateAdvertised                         IpamByoipCidrState = "advertised"
+	IpamByoipCidrStateDeprovisioned                      IpamByoipCidrState = "deprovisioned"
+	IpamByoipCidrStateFailedDeprovision                  IpamByoipCidrState = "failed-deprovision"
+	IpamByoipCidrStateFailedProvision                    IpamByoipCidrState = "failed-provision"
+	IpamByoipCidrStatePendingAdvertising                 IpamByoipCidrState = "pending-advertising"
+	IpamByoipCidrStatePendingDeprovision                 IpamByoipCidrState = "pending-deprovision"
+	IpamByoipCidrStatePendingProvision                   IpamByoipCidrState = "pending-provision"
+	IpamByoipCidrStatePendingWithdrawal                  IpamByoipCidrState = "pending-withdrawal"
+	IpamByoipCidrStateProvisioned                        IpamByoipCidrState = "provisioned"
+	IpamByoipCidrStateProvisionedNotPubliclyAdvertisable IpamByoipCidrState = "provisioned-not-publicly-advertisable"
+)
+
+// Values returns all known values for IpamByoipCidrState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamByoipCidrState) Values() []IpamByoipCidrState {
+	return []IpamByoipCidrState{
+		"advertised",
+		"deprovisioned",
+		"failed-deprovision",
+		"failed-provision",
+		"pending-advertising",
+		"pending-deprovision",
+		"pending-provision",
+		"pending-withdrawal",
+		"provisioned",
+		"provisioned-not-publicly-advertisable",
+	}
+}
+
 type IpamComplianceStatus string
 
 // Enum values for IpamComplianceStatus
@@ -6380,6 +7966,46 @@ func (IpamExternalResourceVerificationTokenState) Values() []IpamExternalResourc
 		"create-in-progress",
 		"create-complete",
 		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type IpamInternetRegistryAssociationState string
+
+// Enum values for IpamInternetRegistryAssociationState
+const (
+	IpamInternetRegistryAssociationStatePendingEnable     IpamInternetRegistryAssociationState = "pending-enable"
+	IpamInternetRegistryAssociationStateCreateInProgress  IpamInternetRegistryAssociationState = "create-in-progress"
+	IpamInternetRegistryAssociationStateCreateFailed      IpamInternetRegistryAssociationState = "create-failed"
+	IpamInternetRegistryAssociationStateEnableInProgress  IpamInternetRegistryAssociationState = "enable-in-progress"
+	IpamInternetRegistryAssociationStateEnableComplete    IpamInternetRegistryAssociationState = "enable-complete"
+	IpamInternetRegistryAssociationStateEnableFailed      IpamInternetRegistryAssociationState = "enable-failed"
+	IpamInternetRegistryAssociationStateDisableInProgress IpamInternetRegistryAssociationState = "disable-in-progress"
+	IpamInternetRegistryAssociationStateDisableComplete   IpamInternetRegistryAssociationState = "disable-complete"
+	IpamInternetRegistryAssociationStateDisableFailed     IpamInternetRegistryAssociationState = "disable-failed"
+	IpamInternetRegistryAssociationStateDeleteInProgress  IpamInternetRegistryAssociationState = "delete-in-progress"
+	IpamInternetRegistryAssociationStateDeleteComplete    IpamInternetRegistryAssociationState = "delete-complete"
+	IpamInternetRegistryAssociationStateDeleteFailed      IpamInternetRegistryAssociationState = "delete-failed"
+)
+
+// Values returns all known values for IpamInternetRegistryAssociationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamInternetRegistryAssociationState) Values() []IpamInternetRegistryAssociationState {
+	return []IpamInternetRegistryAssociationState{
+		"pending-enable",
+		"create-in-progress",
+		"create-failed",
+		"enable-in-progress",
+		"enable-complete",
+		"enable-failed",
+		"disable-in-progress",
+		"disable-complete",
+		"disable-failed",
 		"delete-in-progress",
 		"delete-complete",
 		"delete-failed",
@@ -6490,10 +8116,13 @@ type IpamPolicyResourceType string
 
 // Enum values for IpamPolicyResourceType
 const (
-	IpamPolicyResourceTypeAlb  IpamPolicyResourceType = "alb"
-	IpamPolicyResourceTypeEip  IpamPolicyResourceType = "eip"
-	IpamPolicyResourceTypeRds  IpamPolicyResourceType = "rds"
-	IpamPolicyResourceTypeRnat IpamPolicyResourceType = "rnat"
+	IpamPolicyResourceTypeAlb                    IpamPolicyResourceType = "alb"
+	IpamPolicyResourceTypeEip                    IpamPolicyResourceType = "eip"
+	IpamPolicyResourceTypeRds                    IpamPolicyResourceType = "rds"
+	IpamPolicyResourceTypeRnat                   IpamPolicyResourceType = "rnat"
+	IpamPolicyResourceTypeLambdaNetworkConnector IpamPolicyResourceType = "lambda-network-connector"
+	IpamPolicyResourceTypeIgwFirewall            IpamPolicyResourceType = "igw-firewall"
+	IpamPolicyResourceTypeNlb                    IpamPolicyResourceType = "nlb"
 )
 
 // Values returns all known values for IpamPolicyResourceType. Note that this can
@@ -6506,6 +8135,9 @@ func (IpamPolicyResourceType) Values() []IpamPolicyResourceType {
 		"eip",
 		"rds",
 		"rnat",
+		"lambda-network-connector",
+		"igw-firewall",
+		"nlb",
 	}
 }
 
@@ -6552,13 +8184,14 @@ type IpamPoolAllocationResourceType string
 
 // Enum values for IpamPoolAllocationResourceType
 const (
-	IpamPoolAllocationResourceTypeIpamPool          IpamPoolAllocationResourceType = "ipam-pool"
-	IpamPoolAllocationResourceTypeVpc               IpamPoolAllocationResourceType = "vpc"
-	IpamPoolAllocationResourceTypeEc2PublicIpv4Pool IpamPoolAllocationResourceType = "ec2-public-ipv4-pool"
-	IpamPoolAllocationResourceTypeCustom            IpamPoolAllocationResourceType = "custom"
-	IpamPoolAllocationResourceTypeSubnet            IpamPoolAllocationResourceType = "subnet"
-	IpamPoolAllocationResourceTypeEip               IpamPoolAllocationResourceType = "eip"
-	IpamPoolAllocationResourceTypeAnycastIpList     IpamPoolAllocationResourceType = "anycast-ip-list"
+	IpamPoolAllocationResourceTypeIpamPool                                      IpamPoolAllocationResourceType = "ipam-pool"
+	IpamPoolAllocationResourceTypeVpc                                           IpamPoolAllocationResourceType = "vpc"
+	IpamPoolAllocationResourceTypeEc2PublicIpv4Pool                             IpamPoolAllocationResourceType = "ec2-public-ipv4-pool"
+	IpamPoolAllocationResourceTypeCustom                                        IpamPoolAllocationResourceType = "custom"
+	IpamPoolAllocationResourceTypeSubnet                                        IpamPoolAllocationResourceType = "subnet"
+	IpamPoolAllocationResourceTypeEip                                           IpamPoolAllocationResourceType = "eip"
+	IpamPoolAllocationResourceTypeAnycastIpList                                 IpamPoolAllocationResourceType = "anycast-ip-list"
+	IpamPoolAllocationResourceTypeVirtualEdgeNetworkGatewayAllowedAdvertisement IpamPoolAllocationResourceType = "virtual-edge-network-gateway-allowed-advertisement"
 )
 
 // Values returns all known values for IpamPoolAllocationResourceType. Note that
@@ -6575,6 +8208,7 @@ func (IpamPoolAllocationResourceType) Values() []IpamPoolAllocationResourceType 
 		"subnet",
 		"eip",
 		"anycast-ip-list",
+		"virtual-edge-network-gateway-allowed-advertisement",
 	}
 }
 
@@ -6582,8 +8216,9 @@ type IpamPoolAwsService string
 
 // Enum values for IpamPoolAwsService
 const (
-	IpamPoolAwsServiceEc2            IpamPoolAwsService = "ec2"
-	IpamPoolAwsServiceGlobalServices IpamPoolAwsService = "global-services"
+	IpamPoolAwsServiceEc2                IpamPoolAwsService = "ec2"
+	IpamPoolAwsServiceGlobalServices     IpamPoolAwsService = "global-services"
+	IpamPoolAwsServiceVirtualEdgeNetwork IpamPoolAwsService = "virtual-edge-network"
 )
 
 // Values returns all known values for IpamPoolAwsService. Note that this can be
@@ -6594,6 +8229,7 @@ func (IpamPoolAwsService) Values() []IpamPoolAwsService {
 	return []IpamPoolAwsService{
 		"ec2",
 		"global-services",
+		"virtual-edge-network",
 	}
 }
 
@@ -7080,6 +8716,102 @@ func (IpamResourceType) Values() []IpamResourceType {
 	}
 }
 
+type IpamRoutingPolicyRegistrationDeltaState string
+
+// Enum values for IpamRoutingPolicyRegistrationDeltaState
+const (
+	IpamRoutingPolicyRegistrationDeltaStatePending   IpamRoutingPolicyRegistrationDeltaState = "pending"
+	IpamRoutingPolicyRegistrationDeltaStatePublished IpamRoutingPolicyRegistrationDeltaState = "published"
+	IpamRoutingPolicyRegistrationDeltaStateFailed    IpamRoutingPolicyRegistrationDeltaState = "failed"
+)
+
+// Values returns all known values for IpamRoutingPolicyRegistrationDeltaState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRoutingPolicyRegistrationDeltaState) Values() []IpamRoutingPolicyRegistrationDeltaState {
+	return []IpamRoutingPolicyRegistrationDeltaState{
+		"pending",
+		"published",
+		"failed",
+	}
+}
+
+type IpamRoutingPolicyRegistrationState string
+
+// Enum values for IpamRoutingPolicyRegistrationState
+const (
+	IpamRoutingPolicyRegistrationStatePendingActivate  IpamRoutingPolicyRegistrationState = "pending-activate"
+	IpamRoutingPolicyRegistrationStateActivateFailed   IpamRoutingPolicyRegistrationState = "activate-failed"
+	IpamRoutingPolicyRegistrationStateCreateInProgress IpamRoutingPolicyRegistrationState = "create-in-progress"
+	IpamRoutingPolicyRegistrationStateCreateComplete   IpamRoutingPolicyRegistrationState = "create-complete"
+	IpamRoutingPolicyRegistrationStateUpdateInProgress IpamRoutingPolicyRegistrationState = "update-in-progress"
+	IpamRoutingPolicyRegistrationStateUpdateComplete   IpamRoutingPolicyRegistrationState = "update-complete"
+	IpamRoutingPolicyRegistrationStateDeleteInProgress IpamRoutingPolicyRegistrationState = "delete-in-progress"
+	IpamRoutingPolicyRegistrationStateDeleteComplete   IpamRoutingPolicyRegistrationState = "delete-complete"
+	IpamRoutingPolicyRegistrationStateDisableComplete  IpamRoutingPolicyRegistrationState = "disable-complete"
+)
+
+// Values returns all known values for IpamRoutingPolicyRegistrationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRoutingPolicyRegistrationState) Values() []IpamRoutingPolicyRegistrationState {
+	return []IpamRoutingPolicyRegistrationState{
+		"pending-activate",
+		"activate-failed",
+		"create-in-progress",
+		"create-complete",
+		"update-in-progress",
+		"update-complete",
+		"delete-in-progress",
+		"delete-complete",
+		"disable-complete",
+	}
+}
+
+type IpamRpkiStatus string
+
+// Enum values for IpamRpkiStatus
+const (
+	IpamRpkiStatusValid   IpamRpkiStatus = "valid"
+	IpamRpkiStatusInvalid IpamRpkiStatus = "invalid"
+	IpamRpkiStatusUnknown IpamRpkiStatus = "unknown"
+)
+
+// Values returns all known values for IpamRpkiStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRpkiStatus) Values() []IpamRpkiStatus {
+	return []IpamRpkiStatus{
+		"valid",
+		"invalid",
+		"unknown",
+	}
+}
+
+type IpamRpkiStrength string
+
+// Enum values for IpamRpkiStrength
+const (
+	IpamRpkiStrengthStrict     IpamRpkiStrength = "strict"
+	IpamRpkiStrengthPermissive IpamRpkiStrength = "permissive"
+)
+
+// Values returns all known values for IpamRpkiStrength. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpamRpkiStrength) Values() []IpamRpkiStrength {
+	return []IpamRpkiStrength{
+		"strict",
+		"permissive",
+	}
+}
+
 type IpamScopeExternalAuthorityType string
 
 // Enum values for IpamScopeExternalAuthorityType
@@ -7214,6 +8946,23 @@ func (IpamTier) Values() []IpamTier {
 	}
 }
 
+type IpScopeEnum string
+
+// Enum values for IpScopeEnum
+const (
+	IpScopeEnumPrivate IpScopeEnum = "private"
+)
+
+// Values returns all known values for IpScopeEnum. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpScopeEnum) Values() []IpScopeEnum {
+	return []IpScopeEnum{
+		"private",
+	}
+}
+
 type IpSource string
 
 // Enum values for IpSource
@@ -7270,6 +9019,25 @@ func (Ipv6SupportValue) Values() []Ipv6SupportValue {
 	return []Ipv6SupportValue{
 		"enable",
 		"disable",
+	}
+}
+
+type IpVersionEnum string
+
+// Enum values for IpVersionEnum
+const (
+	IpVersionEnumIpv4 IpVersionEnum = "ipv4"
+	IpVersionEnumIpv6 IpVersionEnum = "ipv6"
+)
+
+// Values returns all known values for IpVersionEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IpVersionEnum) Values() []IpVersionEnum {
+	return []IpVersionEnum{
+		"ipv4",
+		"ipv6",
 	}
 }
 
@@ -7824,6 +9592,26 @@ func (ManagedBy) Values() []ManagedBy {
 	}
 }
 
+type ManagedResourceDefaultVisibility string
+
+// Enum values for ManagedResourceDefaultVisibility
+const (
+	ManagedResourceDefaultVisibilityHidden  ManagedResourceDefaultVisibility = "hidden"
+	ManagedResourceDefaultVisibilityVisible ManagedResourceDefaultVisibility = "visible"
+)
+
+// Values returns all known values for ManagedResourceDefaultVisibility. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ManagedResourceDefaultVisibility) Values() []ManagedResourceDefaultVisibility {
+	return []ManagedResourceDefaultVisibility{
+		"hidden",
+		"visible",
+	}
+}
+
 type MarketType string
 
 // Enum values for MarketType
@@ -7831,6 +9619,7 @@ const (
 	MarketTypeSpot                             MarketType = "spot"
 	MarketTypeCapacityBlock                    MarketType = "capacity-block"
 	MarketTypeInterruptibleCapacityReservation MarketType = "interruptible-capacity-reservation"
+	MarketTypeOnDemand                         MarketType = "on-demand"
 )
 
 // Values returns all known values for MarketType. Note that this can be expanded
@@ -7842,6 +9631,28 @@ func (MarketType) Values() []MarketType {
 		"spot",
 		"capacity-block",
 		"interruptible-capacity-reservation",
+		"on-demand",
+	}
+}
+
+type MaxRulesUpdateStatusCode string
+
+// Enum values for MaxRulesUpdateStatusCode
+const (
+	MaxRulesUpdateStatusCodeModifyInProgress MaxRulesUpdateStatusCode = "modify-in-progress"
+	MaxRulesUpdateStatusCodeModifyComplete   MaxRulesUpdateStatusCode = "modify-complete"
+	MaxRulesUpdateStatusCodeModifyFailed     MaxRulesUpdateStatusCode = "modify-failed"
+)
+
+// Values returns all known values for MaxRulesUpdateStatusCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MaxRulesUpdateStatusCode) Values() []MaxRulesUpdateStatusCode {
+	return []MaxRulesUpdateStatusCode{
+		"modify-in-progress",
+		"modify-complete",
+		"modify-failed",
 	}
 }
 
@@ -7939,6 +9750,16 @@ const (
 	MetricSpotTotalCountVcpu                    Metric = "spot-total-count-vcpu"
 	MetricSpotInterruptionRateInst              Metric = "spot-interruption-rate-inst"
 	MetricSpotInterruptionRateVcpu              Metric = "spot-interruption-rate-vcpu"
+	MetricCapacityTotalRequestedVcpu            Metric = "capacity-total-requested-vcpu"
+	MetricCapacityTotalFulfilledVcpu            Metric = "capacity-total-fulfilled-vcpu"
+	MetricSpotCapacityTotalRequestedVcpu        Metric = "spot-capacity-total-requested-vcpu"
+	MetricSpotCapacityTotalFulfilledVcpu        Metric = "spot-capacity-total-fulfilled-vcpu"
+	MetricCapacityRequestFulfillmentRate        Metric = "capacity-request-fulfillment-rate"
+	MetricAvgInstAzCountPerRequestedVcpu        Metric = "avg-inst-az-count-per-requested-vcpu"
+	MetricInstAzFulfillmentRate                 Metric = "inst-az-fulfillment-rate"
+	MetricSpotCapacityRequestFulfillmentRate    Metric = "spot-capacity-request-fulfillment-rate"
+	MetricSpotAvgInstAzCountPerRequestedVcpu    Metric = "spot-avg-inst-az-count-per-requested-vcpu"
+	MetricSpotInstAzFulfillmentRate             Metric = "spot-inst-az-fulfillment-rate"
 )
 
 // Values returns all known values for Metric. Note that this can be expanded in
@@ -7996,6 +9817,16 @@ func (Metric) Values() []Metric {
 		"spot-total-count-vcpu",
 		"spot-interruption-rate-inst",
 		"spot-interruption-rate-vcpu",
+		"capacity-total-requested-vcpu",
+		"capacity-total-fulfilled-vcpu",
+		"spot-capacity-total-requested-vcpu",
+		"spot-capacity-total-fulfilled-vcpu",
+		"capacity-request-fulfillment-rate",
+		"avg-inst-az-count-per-requested-vcpu",
+		"inst-az-fulfillment-rate",
+		"spot-capacity-request-fulfillment-rate",
+		"spot-avg-inst-az-count-per-requested-vcpu",
+		"spot-inst-az-fulfillment-rate",
 	}
 }
 
@@ -8078,6 +9909,23 @@ func (MoveStatus) Values() []MoveStatus {
 	}
 }
 
+type MultiAzConfigurationType string
+
+// Enum values for MultiAzConfigurationType
+const (
+	MultiAzConfigurationTypeMultiAz1 MultiAzConfigurationType = "multi-az-1"
+)
+
+// Values returns all known values for MultiAzConfigurationType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultiAzConfigurationType) Values() []MultiAzConfigurationType {
+	return []MultiAzConfigurationType{
+		"multi-az-1",
+	}
+}
+
 type MulticastSupportValue string
 
 // Enum values for MulticastSupportValue
@@ -8094,6 +9942,44 @@ func (MulticastSupportValue) Values() []MulticastSupportValue {
 	return []MulticastSupportValue{
 		"enable",
 		"disable",
+	}
+}
+
+type MultipathResilienceMode string
+
+// Enum values for MultipathResilienceMode
+const (
+	MultipathResilienceModeAlwaysOn MultipathResilienceMode = "always-on"
+)
+
+// Values returns all known values for MultipathResilienceMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultipathResilienceMode) Values() []MultipathResilienceMode {
+	return []MultipathResilienceMode{
+		"always-on",
+	}
+}
+
+type MultipathResilienceStatus string
+
+// Enum values for MultipathResilienceStatus
+const (
+	MultipathResilienceStatusPending  MultipathResilienceStatus = "pending"
+	MultipathResilienceStatusEnabled  MultipathResilienceStatus = "enabled"
+	MultipathResilienceStatusDisabled MultipathResilienceStatus = "disabled"
+)
+
+// Values returns all known values for MultipathResilienceStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultipathResilienceStatus) Values() []MultipathResilienceStatus {
+	return []MultipathResilienceStatus{
+		"pending",
+		"enabled",
+		"disabled",
 	}
 }
 
@@ -8212,6 +10098,75 @@ func (NatGatewayState) Values() []NatGatewayState {
 		"available",
 		"deleting",
 		"deleted",
+	}
+}
+
+type NestedVirtualizationSpecification string
+
+// Enum values for NestedVirtualizationSpecification
+const (
+	NestedVirtualizationSpecificationEnabled  NestedVirtualizationSpecification = "enabled"
+	NestedVirtualizationSpecificationDisabled NestedVirtualizationSpecification = "disabled"
+)
+
+// Values returns all known values for NestedVirtualizationSpecification. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NestedVirtualizationSpecification) Values() []NestedVirtualizationSpecification {
+	return []NestedVirtualizationSpecification{
+		"enabled",
+		"disabled",
+	}
+}
+
+type NetworkCardInterfaceType string
+
+// Enum values for NetworkCardInterfaceType
+const (
+	NetworkCardInterfaceTypeInterface NetworkCardInterfaceType = "interface"
+	NetworkCardInterfaceTypeEfa       NetworkCardInterfaceType = "efa"
+	NetworkCardInterfaceTypeEfaOnly   NetworkCardInterfaceType = "efa-only"
+	NetworkCardInterfaceTypeSecondary NetworkCardInterfaceType = "secondary"
+)
+
+// Values returns all known values for NetworkCardInterfaceType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkCardInterfaceType) Values() []NetworkCardInterfaceType {
+	return []NetworkCardInterfaceType{
+		"interface",
+		"efa",
+		"efa-only",
+		"secondary",
+	}
+}
+
+type NetworkFirewallConnectivityType string
+
+// Enum values for NetworkFirewallConnectivityType
+const (
+	NetworkFirewallConnectivityTypeFlexible      NetworkFirewallConnectivityType = "flexible"
+	NetworkFirewallConnectivityTypeOutboundOnly  NetworkFirewallConnectivityType = "outbound-only"
+	NetworkFirewallConnectivityTypeBidirectional NetworkFirewallConnectivityType = "bidirectional"
+	NetworkFirewallConnectivityTypeExclude       NetworkFirewallConnectivityType = "exclude"
+	NetworkFirewallConnectivityTypeAzUnsupported NetworkFirewallConnectivityType = "az-unsupported"
+)
+
+// Values returns all known values for NetworkFirewallConnectivityType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkFirewallConnectivityType) Values() []NetworkFirewallConnectivityType {
+	return []NetworkFirewallConnectivityType{
+		"flexible",
+		"outbound-only",
+		"bidirectional",
+		"exclude",
+		"az-unsupported",
 	}
 }
 
@@ -8361,6 +10316,25 @@ func (NetworkInterfaceType) Values() []NetworkInterfaceType {
 		"gateway_load_balancer_endpoint",
 		"iot_rules_managed",
 		"aws_codestar_connections_managed",
+	}
+}
+
+type NetworkProtocolEnum string
+
+// Enum values for NetworkProtocolEnum
+const (
+	NetworkProtocolEnumHttp  NetworkProtocolEnum = "http"
+	NetworkProtocolEnumHttps NetworkProtocolEnum = "https"
+)
+
+// Values returns all known values for NetworkProtocolEnum. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkProtocolEnum) Values() []NetworkProtocolEnum {
+	return []NetworkProtocolEnum{
+		"http",
+		"https",
 	}
 }
 
@@ -8545,6 +10519,46 @@ func (PayerResponsibility) Values() []PayerResponsibility {
 	}
 }
 
+type PayerResponsibilityScope string
+
+// Enum values for PayerResponsibilityScope
+const (
+	PayerResponsibilityScopeVpcEndpointCharges     PayerResponsibilityScope = "vpc-endpoint-charges"
+	PayerResponsibilityScopeResourceGatewayCharges PayerResponsibilityScope = "resource-gateway-charges"
+)
+
+// Values returns all known values for PayerResponsibilityScope. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayerResponsibilityScope) Values() []PayerResponsibilityScope {
+	return []PayerResponsibilityScope{
+		"vpc-endpoint-charges",
+		"resource-gateway-charges",
+	}
+}
+
+type PayerResponsibilityType string
+
+// Enum values for PayerResponsibilityType
+const (
+	PayerResponsibilityTypeVpcEndpointAccount        PayerResponsibilityType = "vpc-endpoint-account"
+	PayerResponsibilityTypeResourceGatewayAccount    PayerResponsibilityType = "resource-gateway-account"
+	PayerResponsibilityTypeVpcEndpointServiceAccount PayerResponsibilityType = "vpc-endpoint-service-account"
+)
+
+// Values returns all known values for PayerResponsibilityType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayerResponsibilityType) Values() []PayerResponsibilityType {
+	return []PayerResponsibilityType{
+		"vpc-endpoint-account",
+		"resource-gateway-account",
+		"vpc-endpoint-service-account",
+	}
+}
+
 type PaymentOption string
 
 // Enum values for PaymentOption
@@ -8607,6 +10621,25 @@ const (
 func (PermissionGroup) Values() []PermissionGroup {
 	return []PermissionGroup{
 		"all",
+	}
+}
+
+type PermissionType string
+
+// Enum values for PermissionType
+const (
+	PermissionTypeVpcEndpoint              PermissionType = "vpc-endpoint"
+	PermissionTypeTransitGatewayAttachment PermissionType = "transit-gateway-attachment"
+)
+
+// Values returns all known values for PermissionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PermissionType) Values() []PermissionType {
+	return []PermissionType{
+		"vpc-endpoint",
+		"transit-gateway-attachment",
 	}
 }
 
@@ -8677,9 +10710,10 @@ type PlacementStrategy string
 
 // Enum values for PlacementStrategy
 const (
-	PlacementStrategyCluster   PlacementStrategy = "cluster"
-	PlacementStrategySpread    PlacementStrategy = "spread"
-	PlacementStrategyPartition PlacementStrategy = "partition"
+	PlacementStrategyCluster       PlacementStrategy = "cluster"
+	PlacementStrategySpread        PlacementStrategy = "spread"
+	PlacementStrategyPartition     PlacementStrategy = "partition"
+	PlacementStrategyPrecisionTime PlacementStrategy = "precision-time"
 )
 
 // Values returns all known values for PlacementStrategy. Note that this can be
@@ -8691,6 +10725,7 @@ func (PlacementStrategy) Values() []PlacementStrategy {
 		"cluster",
 		"spread",
 		"partition",
+		"precision-time",
 	}
 }
 
@@ -8935,6 +10970,29 @@ func (ReplaceRootVolumeTaskState) Values() []ReplaceRootVolumeTaskState {
 	}
 }
 
+type ReplicationDataState string
+
+// Enum values for ReplicationDataState
+const (
+	ReplicationDataStateInSync           ReplicationDataState = "in-sync"
+	ReplicationDataStateOutOfSync        ReplicationDataState = "out-of-sync"
+	ReplicationDataStateCatchingUp       ReplicationDataState = "catching-up"
+	ReplicationDataStateInsufficientData ReplicationDataState = "insufficient-data"
+)
+
+// Values returns all known values for ReplicationDataState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicationDataState) Values() []ReplicationDataState {
+	return []ReplicationDataState{
+		"in-sync",
+		"out-of-sync",
+		"catching-up",
+		"insufficient-data",
+	}
+}
+
 type ReportInstanceReasonCodes string
 
 // Enum values for ReportInstanceReasonCodes
@@ -9085,6 +11143,42 @@ func (ReservationType) Values() []ReservationType {
 	}
 }
 
+type ReservedCapacityAllocationStrategy string
+
+// Enum values for ReservedCapacityAllocationStrategy
+const (
+	ReservedCapacityAllocationStrategyPrioritized ReservedCapacityAllocationStrategy = "prioritized"
+)
+
+// Values returns all known values for ReservedCapacityAllocationStrategy. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReservedCapacityAllocationStrategy) Values() []ReservedCapacityAllocationStrategy {
+	return []ReservedCapacityAllocationStrategy{
+		"prioritized",
+	}
+}
+
+type ReservedCapacityFallbackMarketType string
+
+// Enum values for ReservedCapacityFallbackMarketType
+const (
+	ReservedCapacityFallbackMarketTypeOnDemand ReservedCapacityFallbackMarketType = "on-demand"
+)
+
+// Values returns all known values for ReservedCapacityFallbackMarketType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReservedCapacityFallbackMarketType) Values() []ReservedCapacityFallbackMarketType {
+	return []ReservedCapacityFallbackMarketType{
+		"on-demand",
+	}
+}
+
 type ReservedInstanceState string
 
 // Enum values for ReservedInstanceState
@@ -9163,6 +11257,7 @@ const (
 	ResourceTypeElasticGpu                                             ResourceType = "elastic-gpu"
 	ResourceTypeExportImageTask                                        ResourceType = "export-image-task"
 	ResourceTypeExportInstanceTask                                     ResourceType = "export-instance-task"
+	ResourceTypeFcaPolicy                                              ResourceType = "fca-policy"
 	ResourceTypeFleet                                                  ResourceType = "fleet"
 	ResourceTypeFpgaImage                                              ResourceType = "fpga-image"
 	ResourceTypeHostReservation                                        ResourceType = "host-reservation"
@@ -9252,8 +11347,23 @@ const (
 	ResourceTypeIpamPrefixListResolver                                 ResourceType = "ipam-prefix-list-resolver"
 	ResourceTypeIpamPolicy                                             ResourceType = "ipam-policy"
 	ResourceTypeIpamPrefixListResolverTarget                           ResourceType = "ipam-prefix-list-resolver-target"
+	ResourceTypeIpamInternetRegistryAssociation                        ResourceType = "ipam-internet-registry-association"
+	ResourceTypeSecondaryInterface                                     ResourceType = "secondary-interface"
+	ResourceTypeSecondaryNetwork                                       ResourceType = "secondary-network"
+	ResourceTypeSecondarySubnet                                        ResourceType = "secondary-subnet"
 	ResourceTypeCapacityManagerDataExport                              ResourceType = "capacity-manager-data-export"
 	ResourceTypeVpnConcentrator                                        ResourceType = "vpn-concentrator"
+	ResourceTypeIpamPoolAllocation                                     ResourceType = "ipam-pool-allocation"
+	ResourceTypeCapacityReservationCancellationQuote                   ResourceType = "capacity-reservation-cancellation-quote"
+	ResourceTypeApplicationStatusCheck                                 ResourceType = "application-status-check"
+	ResourceTypeCapacityReservationModificationQuote                   ResourceType = "capacity-reservation-modification-quote"
+	ResourceTypeSecondaryNetworkAcl                                    ResourceType = "secondary-network-acl"
+	ResourceTypeSecondaryNetworkAclAssociation                         ResourceType = "secondary-network-acl-association"
+	ResourceTypeMetricCategory                                         ResourceType = "metric-category"
+	ResourceTypeVirtualEdgeNetworkGateway                              ResourceType = "virtual-edge-network-gateway"
+	ResourceTypeVirtualEdgeNetworkGatewayRouteTable                    ResourceType = "virtual-edge-network-gateway-route-table"
+	ResourceTypeVirtualEdgeNetworkGatewayRouteTableAssociation         ResourceType = "virtual-edge-network-gateway-route-table-association"
+	ResourceTypeVirtualEdgeNetworkRouteServerPeer                      ResourceType = "virtual-edge-network-route-server-peer"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -9275,6 +11385,7 @@ func (ResourceType) Values() []ResourceType {
 		"elastic-gpu",
 		"export-image-task",
 		"export-instance-task",
+		"fca-policy",
 		"fleet",
 		"fpga-image",
 		"host-reservation",
@@ -9364,8 +11475,23 @@ func (ResourceType) Values() []ResourceType {
 		"ipam-prefix-list-resolver",
 		"ipam-policy",
 		"ipam-prefix-list-resolver-target",
+		"ipam-internet-registry-association",
+		"secondary-interface",
+		"secondary-network",
+		"secondary-subnet",
 		"capacity-manager-data-export",
 		"vpn-concentrator",
+		"ipam-pool-allocation",
+		"capacity-reservation-cancellation-quote",
+		"application-status-check",
+		"capacity-reservation-modification-quote",
+		"secondary-network-acl",
+		"secondary-network-acl-association",
+		"metric-category",
+		"virtual-edge-network-gateway",
+		"virtual-edge-network-gateway-route-table",
+		"virtual-edge-network-gateway-route-table-association",
+		"virtual-edge-network-route-server-peer",
 	}
 }
 
@@ -9389,6 +11515,31 @@ func (RIProductDescription) Values() []RIProductDescription {
 		"Linux/UNIX (Amazon VPC)",
 		"Windows",
 		"Windows (Amazon VPC)",
+	}
+}
+
+type Rir string
+
+// Enum values for Rir
+const (
+	RirRipe   Rir = "ripe"
+	RirApnic  Rir = "apnic"
+	RirArin   Rir = "arin"
+	RirLacnic Rir = "lacnic"
+	RirNicbr  Rir = "nicbr"
+)
+
+// Values returns all known values for Rir. Note that this can be expanded in the
+// future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Rir) Values() []Rir {
+	return []Rir{
+		"ripe",
+		"apnic",
+		"arin",
+		"lacnic",
+		"nicbr",
 	}
 }
 
@@ -9805,6 +11956,349 @@ func (Scope) Values() []Scope {
 	}
 }
 
+type SecondaryInterfaceStatus string
+
+// Enum values for SecondaryInterfaceStatus
+const (
+	SecondaryInterfaceStatusAvailable SecondaryInterfaceStatus = "available"
+	SecondaryInterfaceStatusInUse     SecondaryInterfaceStatus = "in-use"
+)
+
+// Values returns all known values for SecondaryInterfaceStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryInterfaceStatus) Values() []SecondaryInterfaceStatus {
+	return []SecondaryInterfaceStatus{
+		"available",
+		"in-use",
+	}
+}
+
+type SecondaryInterfaceType string
+
+// Enum values for SecondaryInterfaceType
+const (
+	SecondaryInterfaceTypeSecondary SecondaryInterfaceType = "secondary"
+)
+
+// Values returns all known values for SecondaryInterfaceType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryInterfaceType) Values() []SecondaryInterfaceType {
+	return []SecondaryInterfaceType{
+		"secondary",
+	}
+}
+
+type SecondaryInterfaceVlanMode string
+
+// Enum values for SecondaryInterfaceVlanMode
+const (
+	SecondaryInterfaceVlanModeAccess SecondaryInterfaceVlanMode = "access"
+)
+
+// Values returns all known values for SecondaryInterfaceVlanMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryInterfaceVlanMode) Values() []SecondaryInterfaceVlanMode {
+	return []SecondaryInterfaceVlanMode{
+		"access",
+	}
+}
+
+type SecondaryNetworkAclAddressType string
+
+// Enum values for SecondaryNetworkAclAddressType
+const (
+	SecondaryNetworkAclAddressTypeIpv4 SecondaryNetworkAclAddressType = "ipv4"
+	SecondaryNetworkAclAddressTypeIpv6 SecondaryNetworkAclAddressType = "ipv6"
+)
+
+// Values returns all known values for SecondaryNetworkAclAddressType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclAddressType) Values() []SecondaryNetworkAclAddressType {
+	return []SecondaryNetworkAclAddressType{
+		"ipv4",
+		"ipv6",
+	}
+}
+
+type SecondaryNetworkAclAssociationState string
+
+// Enum values for SecondaryNetworkAclAssociationState
+const (
+	SecondaryNetworkAclAssociationStateCreateInProgress SecondaryNetworkAclAssociationState = "create-in-progress"
+	SecondaryNetworkAclAssociationStateCreateComplete   SecondaryNetworkAclAssociationState = "create-complete"
+	SecondaryNetworkAclAssociationStateCreateFailed     SecondaryNetworkAclAssociationState = "create-failed"
+	SecondaryNetworkAclAssociationStateUpdateInProgress SecondaryNetworkAclAssociationState = "update-in-progress"
+	SecondaryNetworkAclAssociationStateUpdateComplete   SecondaryNetworkAclAssociationState = "update-complete"
+	SecondaryNetworkAclAssociationStateUpdateFailed     SecondaryNetworkAclAssociationState = "update-failed"
+	SecondaryNetworkAclAssociationStateDeleteInProgress SecondaryNetworkAclAssociationState = "delete-in-progress"
+	SecondaryNetworkAclAssociationStateDeleteComplete   SecondaryNetworkAclAssociationState = "delete-complete"
+	SecondaryNetworkAclAssociationStateDeleteFailed     SecondaryNetworkAclAssociationState = "delete-failed"
+)
+
+// Values returns all known values for SecondaryNetworkAclAssociationState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclAssociationState) Values() []SecondaryNetworkAclAssociationState {
+	return []SecondaryNetworkAclAssociationState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type SecondaryNetworkAclEntryAction string
+
+// Enum values for SecondaryNetworkAclEntryAction
+const (
+	SecondaryNetworkAclEntryActionAllow SecondaryNetworkAclEntryAction = "allow"
+	SecondaryNetworkAclEntryActionDeny  SecondaryNetworkAclEntryAction = "deny"
+)
+
+// Values returns all known values for SecondaryNetworkAclEntryAction. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclEntryAction) Values() []SecondaryNetworkAclEntryAction {
+	return []SecondaryNetworkAclEntryAction{
+		"allow",
+		"deny",
+	}
+}
+
+type SecondaryNetworkAclEntryDirection string
+
+// Enum values for SecondaryNetworkAclEntryDirection
+const (
+	SecondaryNetworkAclEntryDirectionIngress SecondaryNetworkAclEntryDirection = "ingress"
+	SecondaryNetworkAclEntryDirectionEgress  SecondaryNetworkAclEntryDirection = "egress"
+)
+
+// Values returns all known values for SecondaryNetworkAclEntryDirection. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclEntryDirection) Values() []SecondaryNetworkAclEntryDirection {
+	return []SecondaryNetworkAclEntryDirection{
+		"ingress",
+		"egress",
+	}
+}
+
+type SecondaryNetworkAclState string
+
+// Enum values for SecondaryNetworkAclState
+const (
+	SecondaryNetworkAclStateCreateInProgress SecondaryNetworkAclState = "create-in-progress"
+	SecondaryNetworkAclStateCreateComplete   SecondaryNetworkAclState = "create-complete"
+	SecondaryNetworkAclStateCreateFailed     SecondaryNetworkAclState = "create-failed"
+	SecondaryNetworkAclStateUpdateInProgress SecondaryNetworkAclState = "update-in-progress"
+	SecondaryNetworkAclStateUpdateComplete   SecondaryNetworkAclState = "update-complete"
+	SecondaryNetworkAclStateUpdateFailed     SecondaryNetworkAclState = "update-failed"
+	SecondaryNetworkAclStateDeleteInProgress SecondaryNetworkAclState = "delete-in-progress"
+	SecondaryNetworkAclStateDeleteComplete   SecondaryNetworkAclState = "delete-complete"
+	SecondaryNetworkAclStateDeleteFailed     SecondaryNetworkAclState = "delete-failed"
+)
+
+// Values returns all known values for SecondaryNetworkAclState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkAclState) Values() []SecondaryNetworkAclState {
+	return []SecondaryNetworkAclState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type SecondaryNetworkCidrBlockAssociationState string
+
+// Enum values for SecondaryNetworkCidrBlockAssociationState
+const (
+	SecondaryNetworkCidrBlockAssociationStateAssociating          SecondaryNetworkCidrBlockAssociationState = "associating"
+	SecondaryNetworkCidrBlockAssociationStateAssociated           SecondaryNetworkCidrBlockAssociationState = "associated"
+	SecondaryNetworkCidrBlockAssociationStateAssociationFailed    SecondaryNetworkCidrBlockAssociationState = "association-failed"
+	SecondaryNetworkCidrBlockAssociationStateDisassociating       SecondaryNetworkCidrBlockAssociationState = "disassociating"
+	SecondaryNetworkCidrBlockAssociationStateDisassociated        SecondaryNetworkCidrBlockAssociationState = "disassociated"
+	SecondaryNetworkCidrBlockAssociationStateDisassociationFailed SecondaryNetworkCidrBlockAssociationState = "disassociation-failed"
+)
+
+// Values returns all known values for SecondaryNetworkCidrBlockAssociationState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkCidrBlockAssociationState) Values() []SecondaryNetworkCidrBlockAssociationState {
+	return []SecondaryNetworkCidrBlockAssociationState{
+		"associating",
+		"associated",
+		"association-failed",
+		"disassociating",
+		"disassociated",
+		"disassociation-failed",
+	}
+}
+
+type SecondaryNetworkState string
+
+// Enum values for SecondaryNetworkState
+const (
+	SecondaryNetworkStateCreateInProgress SecondaryNetworkState = "create-in-progress"
+	SecondaryNetworkStateCreateComplete   SecondaryNetworkState = "create-complete"
+	SecondaryNetworkStateCreateFailed     SecondaryNetworkState = "create-failed"
+	SecondaryNetworkStateDeleteInProgress SecondaryNetworkState = "delete-in-progress"
+	SecondaryNetworkStateDeleteComplete   SecondaryNetworkState = "delete-complete"
+	SecondaryNetworkStateDeleteFailed     SecondaryNetworkState = "delete-failed"
+)
+
+// Values returns all known values for SecondaryNetworkState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkState) Values() []SecondaryNetworkState {
+	return []SecondaryNetworkState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type SecondaryNetworkType string
+
+// Enum values for SecondaryNetworkType
+const (
+	SecondaryNetworkTypeRdma        SecondaryNetworkType = "rdma"
+	SecondaryNetworkTypeVirtualEdge SecondaryNetworkType = "virtual-edge"
+)
+
+// Values returns all known values for SecondaryNetworkType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkType) Values() []SecondaryNetworkType {
+	return []SecondaryNetworkType{
+		"rdma",
+		"virtual-edge",
+	}
+}
+
+type SecondaryNetworkVlanMode string
+
+// Enum values for SecondaryNetworkVlanMode
+const (
+	SecondaryNetworkVlanModeAccess SecondaryNetworkVlanMode = "access"
+)
+
+// Values returns all known values for SecondaryNetworkVlanMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondaryNetworkVlanMode) Values() []SecondaryNetworkVlanMode {
+	return []SecondaryNetworkVlanMode{
+		"access",
+	}
+}
+
+type SecondarySubnetCidrBlockAssociationState string
+
+// Enum values for SecondarySubnetCidrBlockAssociationState
+const (
+	SecondarySubnetCidrBlockAssociationStateAssociating          SecondarySubnetCidrBlockAssociationState = "associating"
+	SecondarySubnetCidrBlockAssociationStateAssociated           SecondarySubnetCidrBlockAssociationState = "associated"
+	SecondarySubnetCidrBlockAssociationStateAssociationFailed    SecondarySubnetCidrBlockAssociationState = "association-failed"
+	SecondarySubnetCidrBlockAssociationStateDisassociating       SecondarySubnetCidrBlockAssociationState = "disassociating"
+	SecondarySubnetCidrBlockAssociationStateDisassociated        SecondarySubnetCidrBlockAssociationState = "disassociated"
+	SecondarySubnetCidrBlockAssociationStateDisassociationFailed SecondarySubnetCidrBlockAssociationState = "disassociation-failed"
+)
+
+// Values returns all known values for SecondarySubnetCidrBlockAssociationState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondarySubnetCidrBlockAssociationState) Values() []SecondarySubnetCidrBlockAssociationState {
+	return []SecondarySubnetCidrBlockAssociationState{
+		"associating",
+		"associated",
+		"association-failed",
+		"disassociating",
+		"disassociated",
+		"disassociation-failed",
+	}
+}
+
+type SecondarySubnetState string
+
+// Enum values for SecondarySubnetState
+const (
+	SecondarySubnetStateCreateInProgress SecondarySubnetState = "create-in-progress"
+	SecondarySubnetStateCreateComplete   SecondarySubnetState = "create-complete"
+	SecondarySubnetStateCreateFailed     SecondarySubnetState = "create-failed"
+	SecondarySubnetStateDeleteInProgress SecondarySubnetState = "delete-in-progress"
+	SecondarySubnetStateDeleteComplete   SecondarySubnetState = "delete-complete"
+	SecondarySubnetStateDeleteFailed     SecondarySubnetState = "delete-failed"
+)
+
+// Values returns all known values for SecondarySubnetState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecondarySubnetState) Values() []SecondarySubnetState {
+	return []SecondarySubnetState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type SecurityGroupAttributeName string
+
+// Enum values for SecurityGroupAttributeName
+const (
+	SecurityGroupAttributeNameMaxRules SecurityGroupAttributeName = "maxRules"
+)
+
+// Values returns all known values for SecurityGroupAttributeName. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecurityGroupAttributeName) Values() []SecurityGroupAttributeName {
+	return []SecurityGroupAttributeName{
+		"maxRules",
+	}
+}
+
 type SecurityGroupReferencingSupportValue string
 
 // Enum values for SecurityGroupReferencingSupportValue
@@ -9919,10 +12413,12 @@ type ServiceManaged string
 
 // Enum values for ServiceManaged
 const (
-	ServiceManagedAlb  ServiceManaged = "alb"
-	ServiceManagedNlb  ServiceManaged = "nlb"
-	ServiceManagedRnat ServiceManaged = "rnat"
-	ServiceManagedRds  ServiceManaged = "rds"
+	ServiceManagedAlb                    ServiceManaged = "alb"
+	ServiceManagedNlb                    ServiceManaged = "nlb"
+	ServiceManagedRnat                   ServiceManaged = "rnat"
+	ServiceManagedRds                    ServiceManaged = "rds"
+	ServiceManagedLambdaNetworkConnector ServiceManaged = "lambda-network-connector"
+	ServiceManagedIgwFirewall            ServiceManaged = "igw-firewall"
 )
 
 // Values returns all known values for ServiceManaged. Note that this can be
@@ -9935,6 +12431,8 @@ func (ServiceManaged) Values() []ServiceManaged {
 		"nlb",
 		"rnat",
 		"rds",
+		"lambda-network-connector",
+		"igw-firewall",
 	}
 }
 
@@ -9981,6 +12479,31 @@ func (ServiceType) Values() []ServiceType {
 		"Interface",
 		"Gateway",
 		"GatewayLoadBalancer",
+	}
+}
+
+type SeverityLabel string
+
+// Enum values for SeverityLabel
+const (
+	SeverityLabelInformational SeverityLabel = "informational"
+	SeverityLabelLow           SeverityLabel = "low"
+	SeverityLabelMedium        SeverityLabel = "medium"
+	SeverityLabelHigh          SeverityLabel = "high"
+	SeverityLabelCritical      SeverityLabel = "critical"
+)
+
+// Values returns all known values for SeverityLabel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SeverityLabel) Values() []SeverityLabel {
+	return []SeverityLabel{
+		"informational",
+		"low",
+		"medium",
+		"high",
+		"critical",
 	}
 }
 
@@ -10510,11 +13033,54 @@ func (SummaryStatus) Values() []SummaryStatus {
 	}
 }
 
+type SupportabilityMarketType string
+
+// Enum values for SupportabilityMarketType
+const (
+	SupportabilityMarketTypeOnDemand SupportabilityMarketType = "on-demand"
+	SupportabilityMarketTypeSpot     SupportabilityMarketType = "spot"
+)
+
+// Values returns all known values for SupportabilityMarketType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SupportabilityMarketType) Values() []SupportabilityMarketType {
+	return []SupportabilityMarketType{
+		"on-demand",
+		"spot",
+	}
+}
+
+type SupportabilityScore string
+
+// Enum values for SupportabilityScore
+const (
+	SupportabilityScoreHigh        SupportabilityScore = "high"
+	SupportabilityScoreMedium      SupportabilityScore = "medium"
+	SupportabilityScoreLow         SupportabilityScore = "low"
+	SupportabilityScoreUnsupported SupportabilityScore = "unsupported"
+)
+
+// Values returns all known values for SupportabilityScore. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SupportabilityScore) Values() []SupportabilityScore {
+	return []SupportabilityScore{
+		"high",
+		"medium",
+		"low",
+		"unsupported",
+	}
+}
+
 type SupportedAdditionalProcessorFeature string
 
 // Enum values for SupportedAdditionalProcessorFeature
 const (
-	SupportedAdditionalProcessorFeatureAmdSevSnp SupportedAdditionalProcessorFeature = "amd-sev-snp"
+	SupportedAdditionalProcessorFeatureAmdSevSnp            SupportedAdditionalProcessorFeature = "amd-sev-snp"
+	SupportedAdditionalProcessorFeatureNestedVirtualization SupportedAdditionalProcessorFeature = "nested-virtualization"
 )
 
 // Values returns all known values for SupportedAdditionalProcessorFeature. Note
@@ -10525,6 +13091,28 @@ const (
 func (SupportedAdditionalProcessorFeature) Values() []SupportedAdditionalProcessorFeature {
 	return []SupportedAdditionalProcessorFeature{
 		"amd-sev-snp",
+		"nested-virtualization",
+	}
+}
+
+type TaggableResourceType string
+
+// Enum values for TaggableResourceType
+const (
+	TaggableResourceTypeNetworkInterface TaggableResourceType = "network-interface"
+	TaggableResourceTypeInstance         TaggableResourceType = "instance"
+	TaggableResourceTypeAutoScalingGroup TaggableResourceType = "auto-scaling-group"
+)
+
+// Values returns all known values for TaggableResourceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TaggableResourceType) Values() []TaggableResourceType {
+	return []TaggableResourceType{
+		"network-interface",
+		"instance",
+		"auto-scaling-group",
 	}
 }
 
@@ -10881,6 +13469,70 @@ func (TransitGatewayAssociationState) Values() []TransitGatewayAssociationState 
 	}
 }
 
+type TransitGatewayAttachmentNatGatewaySupportState string
+
+// Enum values for TransitGatewayAttachmentNatGatewaySupportState
+const (
+	TransitGatewayAttachmentNatGatewaySupportStateEnabled   TransitGatewayAttachmentNatGatewaySupportState = "enabled"
+	TransitGatewayAttachmentNatGatewaySupportStateDisabled  TransitGatewayAttachmentNatGatewaySupportState = "disabled"
+	TransitGatewayAttachmentNatGatewaySupportStateEnabling  TransitGatewayAttachmentNatGatewaySupportState = "enabling"
+	TransitGatewayAttachmentNatGatewaySupportStateDisabling TransitGatewayAttachmentNatGatewaySupportState = "disabling"
+)
+
+// Values returns all known values for
+// TransitGatewayAttachmentNatGatewaySupportState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentNatGatewaySupportState) Values() []TransitGatewayAttachmentNatGatewaySupportState {
+	return []TransitGatewayAttachmentNatGatewaySupportState{
+		"enabled",
+		"disabled",
+		"enabling",
+		"disabling",
+	}
+}
+
+type TransitGatewayAttachmentNatGatewaySupportValue string
+
+// Enum values for TransitGatewayAttachmentNatGatewaySupportValue
+const (
+	TransitGatewayAttachmentNatGatewaySupportValueEnable  TransitGatewayAttachmentNatGatewaySupportValue = "enable"
+	TransitGatewayAttachmentNatGatewaySupportValueDisable TransitGatewayAttachmentNatGatewaySupportValue = "disable"
+)
+
+// Values returns all known values for
+// TransitGatewayAttachmentNatGatewaySupportValue. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentNatGatewaySupportValue) Values() []TransitGatewayAttachmentNatGatewaySupportValue {
+	return []TransitGatewayAttachmentNatGatewaySupportValue{
+		"enable",
+		"disable",
+	}
+}
+
+type TransitGatewayAttachmentNatSystemRouteSupportValue string
+
+// Enum values for TransitGatewayAttachmentNatSystemRouteSupportValue
+const (
+	TransitGatewayAttachmentNatSystemRouteSupportValueEnable  TransitGatewayAttachmentNatSystemRouteSupportValue = "enable"
+	TransitGatewayAttachmentNatSystemRouteSupportValueDisable TransitGatewayAttachmentNatSystemRouteSupportValue = "disable"
+)
+
+// Values returns all known values for
+// TransitGatewayAttachmentNatSystemRouteSupportValue. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentNatSystemRouteSupportValue) Values() []TransitGatewayAttachmentNatSystemRouteSupportValue {
+	return []TransitGatewayAttachmentNatSystemRouteSupportValue{
+		"enable",
+		"disable",
+	}
+}
+
 type TransitGatewayAttachmentResourceType string
 
 // Enum values for TransitGatewayAttachmentResourceType
@@ -10893,6 +13545,8 @@ const (
 	TransitGatewayAttachmentResourceTypePeering              TransitGatewayAttachmentResourceType = "peering"
 	TransitGatewayAttachmentResourceTypeTgwPeering           TransitGatewayAttachmentResourceType = "tgw-peering"
 	TransitGatewayAttachmentResourceTypeNetworkFunction      TransitGatewayAttachmentResourceType = "network-function"
+	TransitGatewayAttachmentResourceTypeClientVpn            TransitGatewayAttachmentResourceType = "client-vpn"
+	TransitGatewayAttachmentResourceTypeSseConnect           TransitGatewayAttachmentResourceType = "sse-connect"
 )
 
 // Values returns all known values for TransitGatewayAttachmentResourceType. Note
@@ -10910,6 +13564,8 @@ func (TransitGatewayAttachmentResourceType) Values() []TransitGatewayAttachmentR
 		"peering",
 		"tgw-peering",
 		"network-function",
+		"client-vpn",
+		"sse-connect",
 	}
 }
 
@@ -10952,6 +13608,34 @@ func (TransitGatewayAttachmentState) Values() []TransitGatewayAttachmentState {
 		"rejected",
 		"rejecting",
 		"failing",
+	}
+}
+
+type TransitGatewayAttachmentStatusType string
+
+// Enum values for TransitGatewayAttachmentStatusType
+const (
+	TransitGatewayAttachmentStatusTypePendingAcceptance TransitGatewayAttachmentStatusType = "pending-acceptance"
+	TransitGatewayAttachmentStatusTypePending           TransitGatewayAttachmentStatusType = "pending"
+	TransitGatewayAttachmentStatusTypeRejected          TransitGatewayAttachmentStatusType = "rejected"
+	TransitGatewayAttachmentStatusTypeAvailable         TransitGatewayAttachmentStatusType = "available"
+	TransitGatewayAttachmentStatusTypeDeleting          TransitGatewayAttachmentStatusType = "deleting"
+	TransitGatewayAttachmentStatusTypeDeleted           TransitGatewayAttachmentStatusType = "deleted"
+)
+
+// Values returns all known values for TransitGatewayAttachmentStatusType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayAttachmentStatusType) Values() []TransitGatewayAttachmentStatusType {
+	return []TransitGatewayAttachmentStatusType{
+		"pending-acceptance",
+		"pending",
+		"rejected",
+		"available",
+		"deleting",
+		"deleted",
 	}
 }
 
@@ -11097,6 +13781,89 @@ func (TransitGatewayMulticastDomainState) Values() []TransitGatewayMulticastDoma
 		"pending",
 		"available",
 		"deleting",
+		"deleted",
+	}
+}
+
+type TransitGatewayNatRuleState string
+
+// Enum values for TransitGatewayNatRuleState
+const (
+	TransitGatewayNatRuleStatePending     TransitGatewayNatRuleState = "pending"
+	TransitGatewayNatRuleStateActivated   TransitGatewayNatRuleState = "activated"
+	TransitGatewayNatRuleStateDeactivated TransitGatewayNatRuleState = "deactivated"
+	TransitGatewayNatRuleStateDeleting    TransitGatewayNatRuleState = "deleting"
+)
+
+// Values returns all known values for TransitGatewayNatRuleState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayNatRuleState) Values() []TransitGatewayNatRuleState {
+	return []TransitGatewayNatRuleState{
+		"pending",
+		"activated",
+		"deactivated",
+		"deleting",
+	}
+}
+
+type TransitGatewayPeeringAttachmentMultipathResilienceMode string
+
+// Enum values for TransitGatewayPeeringAttachmentMultipathResilienceMode
+const (
+	TransitGatewayPeeringAttachmentMultipathResilienceModeAlwaysOn TransitGatewayPeeringAttachmentMultipathResilienceMode = "always-on"
+)
+
+// Values returns all known values for
+// TransitGatewayPeeringAttachmentMultipathResilienceMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayPeeringAttachmentMultipathResilienceMode) Values() []TransitGatewayPeeringAttachmentMultipathResilienceMode {
+	return []TransitGatewayPeeringAttachmentMultipathResilienceMode{
+		"always-on",
+	}
+}
+
+type TransitGatewayPeeringAttachmentMultipathResilienceStatus string
+
+// Enum values for TransitGatewayPeeringAttachmentMultipathResilienceStatus
+const (
+	TransitGatewayPeeringAttachmentMultipathResilienceStatusPending  TransitGatewayPeeringAttachmentMultipathResilienceStatus = "pending"
+	TransitGatewayPeeringAttachmentMultipathResilienceStatusEnabled  TransitGatewayPeeringAttachmentMultipathResilienceStatus = "enabled"
+	TransitGatewayPeeringAttachmentMultipathResilienceStatusDisabled TransitGatewayPeeringAttachmentMultipathResilienceStatus = "disabled"
+)
+
+// Values returns all known values for
+// TransitGatewayPeeringAttachmentMultipathResilienceStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayPeeringAttachmentMultipathResilienceStatus) Values() []TransitGatewayPeeringAttachmentMultipathResilienceStatus {
+	return []TransitGatewayPeeringAttachmentMultipathResilienceStatus{
+		"pending",
+		"enabled",
+		"disabled",
+	}
+}
+
+type TransitGatewayPolicyTableEntryState string
+
+// Enum values for TransitGatewayPolicyTableEntryState
+const (
+	TransitGatewayPolicyTableEntryStateActive  TransitGatewayPolicyTableEntryState = "active"
+	TransitGatewayPolicyTableEntryStateDeleted TransitGatewayPolicyTableEntryState = "deleted"
+)
+
+// Values returns all known values for TransitGatewayPolicyTableEntryState. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TransitGatewayPolicyTableEntryState) Values() []TransitGatewayPolicyTableEntryState {
+	return []TransitGatewayPolicyTableEntryState{
+		"active",
 		"deleted",
 	}
 }
@@ -11276,6 +14043,7 @@ type TransitGatewayRouteType string
 const (
 	TransitGatewayRouteTypeStatic     TransitGatewayRouteType = "static"
 	TransitGatewayRouteTypePropagated TransitGatewayRouteType = "propagated"
+	TransitGatewayRouteTypeSystem     TransitGatewayRouteType = "system"
 )
 
 // Values returns all known values for TransitGatewayRouteType. Note that this can
@@ -11286,6 +14054,7 @@ func (TransitGatewayRouteType) Values() []TransitGatewayRouteType {
 	return []TransitGatewayRouteType{
 		"static",
 		"propagated",
+		"system",
 	}
 }
 
@@ -11330,6 +14099,44 @@ func (TransportProtocol) Values() []TransportProtocol {
 	return []TransportProtocol{
 		"tcp",
 		"udp",
+	}
+}
+
+type TrimOnAttach string
+
+// Enum values for TrimOnAttach
+const (
+	TrimOnAttachEnabled  TrimOnAttach = "enabled"
+	TrimOnAttachDisabled TrimOnAttach = "disabled"
+)
+
+// Values returns all known values for TrimOnAttach. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrimOnAttach) Values() []TrimOnAttach {
+	return []TrimOnAttach{
+		"enabled",
+		"disabled",
+	}
+}
+
+type TrimState string
+
+// Enum values for TrimState
+const (
+	TrimStateEnabled  TrimState = "enabled"
+	TrimStateDisabled TrimState = "disabled"
+)
+
+// Values returns all known values for TrimState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrimState) Values() []TrimState {
+	return []TrimState{
+		"enabled",
+		"disabled",
 	}
 }
 
@@ -11379,6 +14186,8 @@ const (
 	UnlimitedSupportedInstanceFamilyT3  UnlimitedSupportedInstanceFamily = "t3"
 	UnlimitedSupportedInstanceFamilyT3a UnlimitedSupportedInstanceFamily = "t3a"
 	UnlimitedSupportedInstanceFamilyT4g UnlimitedSupportedInstanceFamily = "t4g"
+	UnlimitedSupportedInstanceFamilyT8i UnlimitedSupportedInstanceFamily = "t8i"
+	UnlimitedSupportedInstanceFamilyT9g UnlimitedSupportedInstanceFamily = "t9g"
 )
 
 // Values returns all known values for UnlimitedSupportedInstanceFamily. Note that
@@ -11392,6 +14201,8 @@ func (UnlimitedSupportedInstanceFamily) Values() []UnlimitedSupportedInstanceFam
 		"t3",
 		"t3a",
 		"t4g",
+		"t8i",
+		"t9g",
 	}
 }
 
@@ -11587,6 +14398,430 @@ func (VerifiedAccessLogDeliveryStatusCode) Values() []VerifiedAccessLogDeliveryS
 	}
 }
 
+type VirtualEdgeNetworkGatewayAllowedAdvertisementState string
+
+// Enum values for VirtualEdgeNetworkGatewayAllowedAdvertisementState
+const (
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateCreateInProgress VirtualEdgeNetworkGatewayAllowedAdvertisementState = "create-in-progress"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateCreateComplete   VirtualEdgeNetworkGatewayAllowedAdvertisementState = "create-complete"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateCreateFailed     VirtualEdgeNetworkGatewayAllowedAdvertisementState = "create-failed"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateDeleteInProgress VirtualEdgeNetworkGatewayAllowedAdvertisementState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateDeleteComplete   VirtualEdgeNetworkGatewayAllowedAdvertisementState = "delete-complete"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementStateDeleteFailed     VirtualEdgeNetworkGatewayAllowedAdvertisementState = "delete-failed"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayAllowedAdvertisementState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayAllowedAdvertisementState) Values() []VirtualEdgeNetworkGatewayAllowedAdvertisementState {
+	return []VirtualEdgeNetworkGatewayAllowedAdvertisementState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkGatewayAllowedAdvertisementType string
+
+// Enum values for VirtualEdgeNetworkGatewayAllowedAdvertisementType
+const (
+	VirtualEdgeNetworkGatewayAllowedAdvertisementTypeInternet         VirtualEdgeNetworkGatewayAllowedAdvertisementType = "internet"
+	VirtualEdgeNetworkGatewayAllowedAdvertisementTypeAwsGlobalNetwork VirtualEdgeNetworkGatewayAllowedAdvertisementType = "aws-global-network"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayAllowedAdvertisementType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayAllowedAdvertisementType) Values() []VirtualEdgeNetworkGatewayAllowedAdvertisementType {
+	return []VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+		"internet",
+		"aws-global-network",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteAnnouncementTarget string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteAnnouncementTarget
+const (
+	VirtualEdgeNetworkGatewayRouteAnnouncementTargetLocal            VirtualEdgeNetworkGatewayRouteAnnouncementTarget = "local"
+	VirtualEdgeNetworkGatewayRouteAnnouncementTargetAwsGlobalNetwork VirtualEdgeNetworkGatewayRouteAnnouncementTarget = "aws-global-network"
+	VirtualEdgeNetworkGatewayRouteAnnouncementTargetInternet         VirtualEdgeNetworkGatewayRouteAnnouncementTarget = "internet"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteAnnouncementTarget. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteAnnouncementTarget) Values() []VirtualEdgeNetworkGatewayRouteAnnouncementTarget {
+	return []VirtualEdgeNetworkGatewayRouteAnnouncementTarget{
+		"local",
+		"aws-global-network",
+		"internet",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteBorderScope string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteBorderScope
+const (
+	VirtualEdgeNetworkGatewayRouteBorderScopeRegion      VirtualEdgeNetworkGatewayRouteBorderScope = "region"
+	VirtualEdgeNetworkGatewayRouteBorderScopeContinental VirtualEdgeNetworkGatewayRouteBorderScope = "continental"
+	VirtualEdgeNetworkGatewayRouteBorderScopeGlobal      VirtualEdgeNetworkGatewayRouteBorderScope = "global"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteBorderScope.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteBorderScope) Values() []VirtualEdgeNetworkGatewayRouteBorderScope {
+	return []VirtualEdgeNetworkGatewayRouteBorderScope{
+		"region",
+		"continental",
+		"global",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteFilteredReason string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteFilteredReason
+const (
+	VirtualEdgeNetworkGatewayRouteFilteredReasonRoutePropagationDisabled       VirtualEdgeNetworkGatewayRouteFilteredReason = "route-propagation-disabled"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrefixNotAllowed               VirtualEdgeNetworkGatewayRouteFilteredReason = "prefix-not-allowed"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonBogonOrMartian                 VirtualEdgeNetworkGatewayRouteFilteredReason = "bogon-or-martian"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrefixLengthExceeded           VirtualEdgeNetworkGatewayRouteFilteredReason = "prefix-length-exceeded"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrefixLimitExceeded            VirtualEdgeNetworkGatewayRouteFilteredReason = "prefix-limit-exceeded"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonTransitViolation               VirtualEdgeNetworkGatewayRouteFilteredReason = "transit-violation"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonDampened                       VirtualEdgeNetworkGatewayRouteFilteredReason = "dampened"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonAnotherRoutePreferred          VirtualEdgeNetworkGatewayRouteFilteredReason = "another-route-preferred"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonPrivatePrefixRequiresCommunity VirtualEdgeNetworkGatewayRouteFilteredReason = "private-prefix-requires-community"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonInvalidPrependValue            VirtualEdgeNetworkGatewayRouteFilteredReason = "invalid-prepend-value"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonInvalidScopeCommunityValue     VirtualEdgeNetworkGatewayRouteFilteredReason = "invalid-scope-community-value"
+	VirtualEdgeNetworkGatewayRouteFilteredReasonInternalError                  VirtualEdgeNetworkGatewayRouteFilteredReason = "internal-error"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteFilteredReason. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteFilteredReason) Values() []VirtualEdgeNetworkGatewayRouteFilteredReason {
+	return []VirtualEdgeNetworkGatewayRouteFilteredReason{
+		"route-propagation-disabled",
+		"prefix-not-allowed",
+		"bogon-or-martian",
+		"prefix-length-exceeded",
+		"prefix-limit-exceeded",
+		"transit-violation",
+		"dampened",
+		"another-route-preferred",
+		"private-prefix-requires-community",
+		"invalid-prepend-value",
+		"invalid-scope-community-value",
+		"internal-error",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteInternetScope string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteInternetScope
+const (
+	VirtualEdgeNetworkGatewayRouteInternetScopeCity VirtualEdgeNetworkGatewayRouteInternetScope = "city"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteInternetScope. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteInternetScope) Values() []VirtualEdgeNetworkGatewayRouteInternetScope {
+	return []VirtualEdgeNetworkGatewayRouteInternetScope{
+		"city",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteOrigin string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteOrigin
+const (
+	VirtualEdgeNetworkGatewayRouteOriginCreateVirtualEdgeNetworkGatewayRoute VirtualEdgeNetworkGatewayRouteOrigin = "create-virtual-edge-network-gateway-route"
+	VirtualEdgeNetworkGatewayRouteOriginRouteServerPeerEndpoint1             VirtualEdgeNetworkGatewayRouteOrigin = "route-server-peer-endpoint-1"
+	VirtualEdgeNetworkGatewayRouteOriginRouteServerPeerEndpoint2             VirtualEdgeNetworkGatewayRouteOrigin = "route-server-peer-endpoint-2"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteOrigin. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteOrigin) Values() []VirtualEdgeNetworkGatewayRouteOrigin {
+	return []VirtualEdgeNetworkGatewayRouteOrigin{
+		"create-virtual-edge-network-gateway-route",
+		"route-server-peer-endpoint-1",
+		"route-server-peer-endpoint-2",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteReachabilityScope string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteReachabilityScope
+const (
+	VirtualEdgeNetworkGatewayRouteReachabilityScopeInternet         VirtualEdgeNetworkGatewayRouteReachabilityScope = "internet"
+	VirtualEdgeNetworkGatewayRouteReachabilityScopeAwsGlobalNetwork VirtualEdgeNetworkGatewayRouteReachabilityScope = "aws-global-network"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteReachabilityScope. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteReachabilityScope) Values() []VirtualEdgeNetworkGatewayRouteReachabilityScope {
+	return []VirtualEdgeNetworkGatewayRouteReachabilityScope{
+		"internet",
+		"aws-global-network",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteStatus string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteStatus
+const (
+	VirtualEdgeNetworkGatewayRouteStatusActive   VirtualEdgeNetworkGatewayRouteStatus = "active"
+	VirtualEdgeNetworkGatewayRouteStatusMismatch VirtualEdgeNetworkGatewayRouteStatus = "mismatch"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteStatus) Values() []VirtualEdgeNetworkGatewayRouteStatus {
+	return []VirtualEdgeNetworkGatewayRouteStatus{
+		"active",
+		"mismatch",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTableAddressType string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTableAddressType
+const (
+	VirtualEdgeNetworkGatewayRouteTableAddressTypeIpv4 VirtualEdgeNetworkGatewayRouteTableAddressType = "ipv4"
+	VirtualEdgeNetworkGatewayRouteTableAddressTypeIpv6 VirtualEdgeNetworkGatewayRouteTableAddressType = "ipv6"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteTableAddressType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTableAddressType) Values() []VirtualEdgeNetworkGatewayRouteTableAddressType {
+	return []VirtualEdgeNetworkGatewayRouteTableAddressType{
+		"ipv4",
+		"ipv6",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTableAssociationState string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTableAssociationState
+const (
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateCreateInProgress VirtualEdgeNetworkGatewayRouteTableAssociationState = "create-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateCreateComplete   VirtualEdgeNetworkGatewayRouteTableAssociationState = "create-complete"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateCreateFailed     VirtualEdgeNetworkGatewayRouteTableAssociationState = "create-failed"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateUpdateInProgress VirtualEdgeNetworkGatewayRouteTableAssociationState = "update-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateUpdateComplete   VirtualEdgeNetworkGatewayRouteTableAssociationState = "update-complete"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateUpdateFailed     VirtualEdgeNetworkGatewayRouteTableAssociationState = "update-failed"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateDeleteInProgress VirtualEdgeNetworkGatewayRouteTableAssociationState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateDeleteComplete   VirtualEdgeNetworkGatewayRouteTableAssociationState = "delete-complete"
+	VirtualEdgeNetworkGatewayRouteTableAssociationStateDeleteFailed     VirtualEdgeNetworkGatewayRouteTableAssociationState = "delete-failed"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkGatewayRouteTableAssociationState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTableAssociationState) Values() []VirtualEdgeNetworkGatewayRouteTableAssociationState {
+	return []VirtualEdgeNetworkGatewayRouteTableAssociationState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTableState string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTableState
+const (
+	VirtualEdgeNetworkGatewayRouteTableStateCreateInProgress VirtualEdgeNetworkGatewayRouteTableState = "create-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableStateCreateComplete   VirtualEdgeNetworkGatewayRouteTableState = "create-complete"
+	VirtualEdgeNetworkGatewayRouteTableStateCreateFailed     VirtualEdgeNetworkGatewayRouteTableState = "create-failed"
+	VirtualEdgeNetworkGatewayRouteTableStateUpdateInProgress VirtualEdgeNetworkGatewayRouteTableState = "update-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableStateUpdateComplete   VirtualEdgeNetworkGatewayRouteTableState = "update-complete"
+	VirtualEdgeNetworkGatewayRouteTableStateUpdateFailed     VirtualEdgeNetworkGatewayRouteTableState = "update-failed"
+	VirtualEdgeNetworkGatewayRouteTableStateDeleteInProgress VirtualEdgeNetworkGatewayRouteTableState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayRouteTableStateDeleteComplete   VirtualEdgeNetworkGatewayRouteTableState = "delete-complete"
+	VirtualEdgeNetworkGatewayRouteTableStateDeleteFailed     VirtualEdgeNetworkGatewayRouteTableState = "delete-failed"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteTableState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTableState) Values() []VirtualEdgeNetworkGatewayRouteTableState {
+	return []VirtualEdgeNetworkGatewayRouteTableState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkGatewayRouteTargetType string
+
+// Enum values for VirtualEdgeNetworkGatewayRouteTargetType
+const (
+	VirtualEdgeNetworkGatewayRouteTargetTypeBlackhole VirtualEdgeNetworkGatewayRouteTargetType = "blackhole"
+	VirtualEdgeNetworkGatewayRouteTargetTypeInternet  VirtualEdgeNetworkGatewayRouteTargetType = "internet"
+	VirtualEdgeNetworkGatewayRouteTargetTypeSubnet    VirtualEdgeNetworkGatewayRouteTargetType = "subnet"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayRouteTargetType.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayRouteTargetType) Values() []VirtualEdgeNetworkGatewayRouteTargetType {
+	return []VirtualEdgeNetworkGatewayRouteTargetType{
+		"blackhole",
+		"internet",
+		"subnet",
+	}
+}
+
+type VirtualEdgeNetworkGatewayState string
+
+// Enum values for VirtualEdgeNetworkGatewayState
+const (
+	VirtualEdgeNetworkGatewayStateCreateInProgress VirtualEdgeNetworkGatewayState = "create-in-progress"
+	VirtualEdgeNetworkGatewayStateCreateComplete   VirtualEdgeNetworkGatewayState = "create-complete"
+	VirtualEdgeNetworkGatewayStateCreateFailed     VirtualEdgeNetworkGatewayState = "create-failed"
+	VirtualEdgeNetworkGatewayStateUpdateInProgress VirtualEdgeNetworkGatewayState = "update-in-progress"
+	VirtualEdgeNetworkGatewayStateUpdateComplete   VirtualEdgeNetworkGatewayState = "update-complete"
+	VirtualEdgeNetworkGatewayStateUpdateFailed     VirtualEdgeNetworkGatewayState = "update-failed"
+	VirtualEdgeNetworkGatewayStateDeleteInProgress VirtualEdgeNetworkGatewayState = "delete-in-progress"
+	VirtualEdgeNetworkGatewayStateDeleteComplete   VirtualEdgeNetworkGatewayState = "delete-complete"
+	VirtualEdgeNetworkGatewayStateDeleteFailed     VirtualEdgeNetworkGatewayState = "delete-failed"
+)
+
+// Values returns all known values for VirtualEdgeNetworkGatewayState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkGatewayState) Values() []VirtualEdgeNetworkGatewayState {
+	return []VirtualEdgeNetworkGatewayState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"update-in-progress",
+		"update-complete",
+		"update-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
+type VirtualEdgeNetworkRouteServerPeerEndpoint string
+
+// Enum values for VirtualEdgeNetworkRouteServerPeerEndpoint
+const (
+	VirtualEdgeNetworkRouteServerPeerEndpointEndpoint1 VirtualEdgeNetworkRouteServerPeerEndpoint = "endpoint-1"
+	VirtualEdgeNetworkRouteServerPeerEndpointEndpoint2 VirtualEdgeNetworkRouteServerPeerEndpoint = "endpoint-2"
+)
+
+// Values returns all known values for VirtualEdgeNetworkRouteServerPeerEndpoint.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkRouteServerPeerEndpoint) Values() []VirtualEdgeNetworkRouteServerPeerEndpoint {
+	return []VirtualEdgeNetworkRouteServerPeerEndpoint{
+		"endpoint-1",
+		"endpoint-2",
+	}
+}
+
+type VirtualEdgeNetworkRouteServerPeerLivenessDetection string
+
+// Enum values for VirtualEdgeNetworkRouteServerPeerLivenessDetection
+const (
+	VirtualEdgeNetworkRouteServerPeerLivenessDetectionBgpKeepalive VirtualEdgeNetworkRouteServerPeerLivenessDetection = "bgp-keepalive"
+	VirtualEdgeNetworkRouteServerPeerLivenessDetectionBfd          VirtualEdgeNetworkRouteServerPeerLivenessDetection = "bfd"
+)
+
+// Values returns all known values for
+// VirtualEdgeNetworkRouteServerPeerLivenessDetection. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkRouteServerPeerLivenessDetection) Values() []VirtualEdgeNetworkRouteServerPeerLivenessDetection {
+	return []VirtualEdgeNetworkRouteServerPeerLivenessDetection{
+		"bgp-keepalive",
+		"bfd",
+	}
+}
+
+type VirtualEdgeNetworkRouteServerPeerState string
+
+// Enum values for VirtualEdgeNetworkRouteServerPeerState
+const (
+	VirtualEdgeNetworkRouteServerPeerStateCreateInProgress VirtualEdgeNetworkRouteServerPeerState = "create-in-progress"
+	VirtualEdgeNetworkRouteServerPeerStateCreateComplete   VirtualEdgeNetworkRouteServerPeerState = "create-complete"
+	VirtualEdgeNetworkRouteServerPeerStateCreateFailed     VirtualEdgeNetworkRouteServerPeerState = "create-failed"
+	VirtualEdgeNetworkRouteServerPeerStateDeleteInProgress VirtualEdgeNetworkRouteServerPeerState = "delete-in-progress"
+	VirtualEdgeNetworkRouteServerPeerStateDeleteComplete   VirtualEdgeNetworkRouteServerPeerState = "delete-complete"
+	VirtualEdgeNetworkRouteServerPeerStateDeleteFailed     VirtualEdgeNetworkRouteServerPeerState = "delete-failed"
+)
+
+// Values returns all known values for VirtualEdgeNetworkRouteServerPeerState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VirtualEdgeNetworkRouteServerPeerState) Values() []VirtualEdgeNetworkRouteServerPeerState {
+	return []VirtualEdgeNetworkRouteServerPeerState{
+		"create-in-progress",
+		"create-complete",
+		"create-failed",
+		"delete-in-progress",
+		"delete-complete",
+		"delete-failed",
+	}
+}
+
 type VirtualizationType string
 
 // Enum values for VirtualizationType
@@ -11755,6 +14990,8 @@ const (
 	VolumeTypeSc1      VolumeType = "sc1"
 	VolumeTypeSt1      VolumeType = "st1"
 	VolumeTypeGp3      VolumeType = "gp3"
+	VolumeTypeGp3a     VolumeType = "gp3a"
+	VolumeTypeIo2a     VolumeType = "io2a"
 )
 
 // Values returns all known values for VolumeType. Note that this can be expanded
@@ -11770,6 +15007,8 @@ func (VolumeType) Values() []VolumeType {
 		"sc1",
 		"st1",
 		"gp3",
+		"gp3a",
+		"io2a",
 	}
 }
 
@@ -12003,6 +15242,7 @@ const (
 	VpcEndpointTypeGatewayLoadBalancer VpcEndpointType = "GatewayLoadBalancer"
 	VpcEndpointTypeResource            VpcEndpointType = "Resource"
 	VpcEndpointTypeServiceNetwork      VpcEndpointType = "ServiceNetwork"
+	VpcEndpointTypeTunnel              VpcEndpointType = "Tunnel"
 )
 
 // Values returns all known values for VpcEndpointType. Note that this can be
@@ -12016,6 +15256,7 @@ func (VpcEndpointType) Values() []VpcEndpointType {
 		"GatewayLoadBalancer",
 		"Resource",
 		"ServiceNetwork",
+		"Tunnel",
 	}
 }
 
@@ -12059,6 +15300,7 @@ type VpcState string
 const (
 	VpcStatePending   VpcState = "pending"
 	VpcStateAvailable VpcState = "available"
+	VpcStateDeleting  VpcState = "deleting"
 )
 
 // Values returns all known values for VpcState. Note that this can be expanded in
@@ -12069,6 +15311,7 @@ func (VpcState) Values() []VpcState {
 	return []VpcState{
 		"pending",
 		"available",
+		"deleting",
 	}
 }
 
@@ -12248,5 +15491,24 @@ func (WeekDay) Values() []WeekDay {
 		"thursday",
 		"friday",
 		"saturday",
+	}
+}
+
+type ZeroSizePreference string
+
+// Enum values for ZeroSizePreference
+const (
+	ZeroSizePreferenceRetain  ZeroSizePreference = "retain"
+	ZeroSizePreferenceDefault ZeroSizePreference = "default"
+)
+
+// Values returns all known values for ZeroSizePreference. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ZeroSizePreference) Values() []ZeroSizePreference {
+	return []ZeroSizePreference{
+		"retain",
+		"default",
 	}
 }

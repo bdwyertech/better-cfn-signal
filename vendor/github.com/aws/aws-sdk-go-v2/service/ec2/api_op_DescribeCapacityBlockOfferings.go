@@ -5,10 +5,10 @@ package ec2
 import (
 	"context"
 	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"time"
 )
 
@@ -41,6 +41,12 @@ type DescribeCapacityBlockOfferingsInput struct {
 	// This member is required.
 	CapacityDurationHours *int32
 
+	//  Include all Availability Zones and Local Zones, regardless of your opt-in
+	// status. If you do not use this parameter, the results include available
+	// offerings from all Availability Zones in the Amazon Web Services Region and
+	// Local Zones you are opted into.
+	AllAvailabilityZones *bool
+
 	// Checks whether you have the required permissions for the action, without
 	// actually making the request, and provides an error response. If you have the
 	// required permissions, the error response is DryRunOperation . Otherwise, it is
@@ -57,6 +63,11 @@ type DescribeCapacityBlockOfferingsInput struct {
 
 	// The type of instance for which the Capacity Block offering reserves capacity.
 	InstanceType *string
+
+	// List of instance type preferences for the Capacity Block offering search.
+	// Accepts one or more instance type names. Either this or the legacy InstanceType
+	// parameter is required.
+	InstanceTypePreferences []types.CapacityBlockInstanceTypePreference
 
 	// The maximum number of items to return for this request. To get the next page of
 	// items, make another request with the token returned in the output. For more
@@ -80,6 +91,51 @@ type DescribeCapacityBlockOfferingsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeCapacityBlockOfferingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeCapacityBlockOfferingsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeCapacityBlockOfferingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllAvailabilityZones != nil {
+		s.WriteBool(schemas.DescribeCapacityBlockOfferingsRequest_AllAvailabilityZones, *v.AllAvailabilityZones)
+	}
+	if v.CapacityDurationHours != nil {
+		s.WriteInt32(schemas.DescribeCapacityBlockOfferingsRequest_CapacityDurationHours, *v.CapacityDurationHours)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeCapacityBlockOfferingsRequest_DryRun, *v.DryRun)
+	}
+	if v.EndDateRange != nil {
+		s.WriteTime(schemas.DescribeCapacityBlockOfferingsRequest_EndDateRange, *v.EndDateRange)
+	}
+	if v.InstanceCount != nil {
+		s.WriteInt32(schemas.DescribeCapacityBlockOfferingsRequest_InstanceCount, *v.InstanceCount)
+	}
+	if v.InstanceType != nil {
+		s.WriteString(schemas.DescribeCapacityBlockOfferingsRequest_InstanceType, *v.InstanceType)
+	}
+	if v.InstanceTypePreferences != nil {
+		serializeCapacityBlockInstanceTypePreferenceSet(s, schemas.DescribeCapacityBlockOfferingsRequest_InstanceTypePreferences, v.InstanceTypePreferences)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeCapacityBlockOfferingsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeCapacityBlockOfferingsRequest_NextToken, *v.NextToken)
+	}
+	if v.StartDateRange != nil {
+		s.WriteTime(schemas.DescribeCapacityBlockOfferingsRequest_StartDateRange, *v.StartDateRange)
+	}
+	if v.UltraserverCount != nil {
+		s.WriteInt32(schemas.DescribeCapacityBlockOfferingsRequest_UltraserverCount, *v.UltraserverCount)
+	}
+	if v.UltraserverType != nil {
+		s.WriteString(schemas.DescribeCapacityBlockOfferingsRequest_UltraserverType, *v.UltraserverType)
+	}
+}
+
 type DescribeCapacityBlockOfferingsOutput struct {
 
 	// The recommended Capacity Block offering for the dates specified.
@@ -95,80 +151,53 @@ type DescribeCapacityBlockOfferingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeCapacityBlockOfferingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeCapacityBlockOfferingsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeCapacityBlockOfferingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CapacityBlockOfferings != nil {
+		serializeCapacityBlockOfferingSet(s, schemas.DescribeCapacityBlockOfferingsResult_CapacityBlockOfferings, v.CapacityBlockOfferings)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeCapacityBlockOfferingsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeCapacityBlockOfferingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeCapacityBlockOfferingsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeCapacityBlockOfferingsResult_CapacityBlockOfferings:
+			return deserializeCapacityBlockOfferingSet(d, schemas.DescribeCapacityBlockOfferingsResult_CapacityBlockOfferings, &v.CapacityBlockOfferings)
+		case schemas.DescribeCapacityBlockOfferingsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeCapacityBlockOfferingsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeCapacityBlockOfferingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeCapacityBlockOfferings, schemas.DescribeCapacityBlockOfferingsRequest, schemas.DescribeCapacityBlockOfferingsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeCapacityBlockOfferings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeCapacityBlockOfferings, schemas.DescribeCapacityBlockOfferingsRequest, schemas.DescribeCapacityBlockOfferingsResult), output: &DescribeCapacityBlockOfferingsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeCapacityBlockOfferings{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "DescribeCapacityBlockOfferings"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addTimeOffsetBuild(stack, c); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpDescribeCapacityBlockOfferingsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opDescribeCapacityBlockOfferings(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -181,12 +210,6 @@ func (c *Client) addOperationDescribeCapacityBlockOfferingsMiddlewares(stack *mi
 		return err
 	}
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
 		return err
 	}
 	if err = addInterceptors(stack, options); err != nil {
@@ -294,11 +317,3 @@ type DescribeCapacityBlockOfferingsAPIClient interface {
 }
 
 var _ DescribeCapacityBlockOfferingsAPIClient = (*Client)(nil)
-
-func newServiceMetadataMiddleware_opDescribeCapacityBlockOfferings(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "DescribeCapacityBlockOfferings",
-	}
-}
