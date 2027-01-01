@@ -4,10 +4,10 @@ package ec2
 
 import (
 	"context"
-	"fmt"
-	awsmiddleware "github.com/aws/aws-sdk-go-v2/aws/middleware"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
-	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
 
 // By default, all vCPUs for the instance type are active when you launch an
@@ -40,20 +40,13 @@ func (c *Client) ModifyInstanceCpuOptions(ctx context.Context, params *ModifyIns
 
 type ModifyInstanceCpuOptionsInput struct {
 
-	// The number of CPU cores to activate for the specified instance.
-	//
-	// This member is required.
-	CoreCount *int32
-
 	// The ID of the instance to update.
 	//
 	// This member is required.
 	InstanceId *string
 
-	// The number of threads to run for each CPU core.
-	//
-	// This member is required.
-	ThreadsPerCore *int32
+	// The number of CPU cores to activate for the specified instance.
+	CoreCount *int32
 
 	// Checks whether you have the required permissions for the operation, without
 	// actually making the request, and provides an error response. If you have the
@@ -61,7 +54,39 @@ type ModifyInstanceCpuOptionsInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
+	// Indicates whether to enable or disable nested virtualization for the instance.
+	// When nested virtualization is enabled, Virtual Secure Mode (VSM) is
+	// automatically disabled for the instance.
+	NestedVirtualization types.NestedVirtualizationSpecification
+
+	// The number of threads to run for each CPU core.
+	ThreadsPerCore *int32
+
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyInstanceCpuOptionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyInstanceCpuOptionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyInstanceCpuOptionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreCount != nil {
+		s.WriteInt32(schemas.ModifyInstanceCpuOptionsRequest_CoreCount, *v.CoreCount)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyInstanceCpuOptionsRequest_DryRun, *v.DryRun)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ModifyInstanceCpuOptionsRequest_InstanceId, *v.InstanceId)
+	}
+	if v.NestedVirtualization != "" {
+		s.WriteString(schemas.ModifyInstanceCpuOptionsRequest_NestedVirtualization, string(v.NestedVirtualization))
+	}
+	if v.ThreadsPerCore != nil {
+		s.WriteInt32(schemas.ModifyInstanceCpuOptionsRequest_ThreadsPerCore, *v.ThreadsPerCore)
+	}
 }
 
 type ModifyInstanceCpuOptionsOutput struct {
@@ -73,6 +98,9 @@ type ModifyInstanceCpuOptionsOutput struct {
 	// The ID of the instance that was updated.
 	InstanceId *string
 
+	// Indicates whether nested virtualization has been enabled or disabled.
+	NestedVirtualization types.NestedVirtualizationSpecification
+
 	// The number of threads that are running per CPU core for the specified instance
 	// after the update.
 	ThreadsPerCore *int32
@@ -83,80 +111,70 @@ type ModifyInstanceCpuOptionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyInstanceCpuOptionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyInstanceCpuOptionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyInstanceCpuOptionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreCount != nil {
+		s.WriteInt32(schemas.ModifyInstanceCpuOptionsResult_CoreCount, *v.CoreCount)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.ModifyInstanceCpuOptionsResult_InstanceId, *v.InstanceId)
+	}
+	if v.NestedVirtualization != "" {
+		s.WriteString(schemas.ModifyInstanceCpuOptionsResult_NestedVirtualization, string(v.NestedVirtualization))
+	}
+	if v.ThreadsPerCore != nil {
+		s.WriteInt32(schemas.ModifyInstanceCpuOptionsResult_ThreadsPerCore, *v.ThreadsPerCore)
+	}
+}
+func (v *ModifyInstanceCpuOptionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyInstanceCpuOptionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyInstanceCpuOptionsResult_CoreCount:
+			v.CoreCount = new(int32)
+			return d.ReadInt32(schemas.ModifyInstanceCpuOptionsResult_CoreCount, v.CoreCount)
+		case schemas.ModifyInstanceCpuOptionsResult_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.ModifyInstanceCpuOptionsResult_InstanceId, v.InstanceId)
+		case schemas.ModifyInstanceCpuOptionsResult_NestedVirtualization:
+			var ev string
+			if err := d.ReadString(schemas.ModifyInstanceCpuOptionsResult_NestedVirtualization, &ev); err != nil {
+				return err
+			}
+			v.NestedVirtualization = types.NestedVirtualizationSpecification(ev)
+			return nil
+		case schemas.ModifyInstanceCpuOptionsResult_ThreadsPerCore:
+			v.ThreadsPerCore = new(int32)
+			return d.ReadInt32(schemas.ModifyInstanceCpuOptionsResult_ThreadsPerCore, v.ThreadsPerCore)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyInstanceCpuOptionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	if err := stack.Serialize.Add(&setOperationInputMiddleware{}, middleware.After); err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyInstanceCpuOptions, schemas.ModifyInstanceCpuOptionsRequest, schemas.ModifyInstanceCpuOptionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyInstanceCpuOptions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyInstanceCpuOptions, schemas.ModifyInstanceCpuOptionsRequest, schemas.ModifyInstanceCpuOptionsResult), output: &ModifyInstanceCpuOptionsOutput{}}, middleware.After); err != nil {
 		return err
-	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyInstanceCpuOptions{}, middleware.After)
-	if err != nil {
-		return err
-	}
-	if err := addProtocolFinalizerMiddlewares(stack, options, "ModifyInstanceCpuOptions"); err != nil {
-		return fmt.Errorf("add protocol finalizers: %v", err)
 	}
 
-	if err = addlegacyEndpointContextSetter(stack, options); err != nil {
-		return err
-	}
-	if err = addSetLoggerMiddleware(stack, options); err != nil {
-		return err
-	}
-	if err = addClientRequestID(stack); err != nil {
-		return err
-	}
-	if err = addComputeContentLength(stack); err != nil {
-		return err
-	}
 	if err = addResolveEndpointMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addComputePayloadSHA256(stack); err != nil {
 		return err
 	}
-	if err = addRetry(stack, options); err != nil {
-		return err
-	}
-	if err = addRawResponseToMetadata(stack); err != nil {
-		return err
-	}
-	if err = addRecordResponseTiming(stack); err != nil {
-		return err
-	}
-	if err = addSpanRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addClientUserAgent(stack, options); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddErrorCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = smithyhttp.AddCloseResponseBodyMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addSetLegacyContextSigningOptionsMiddleware(stack); err != nil {
-		return err
-	}
-	if err = addTimeOffsetBuild(stack, c); err != nil {
-		return err
-	}
-	if err = addUserAgentRetryMode(stack, options); err != nil {
+	if err = addRecordResponseTiming(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
 	if err = addOpModifyInstanceCpuOptionsValidationMiddleware(stack); err != nil {
-		return err
-	}
-	if err = stack.Initialize.Add(newServiceMetadataMiddleware_opModifyInstanceCpuOptions(options.Region), middleware.Before); err != nil {
-		return err
-	}
-	if err = addRecursionDetection(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {
@@ -171,22 +189,8 @@ func (c *Client) addOperationModifyInstanceCpuOptionsMiddlewares(stack *middlewa
 	if err = addDisableHTTPSMiddleware(stack, options); err != nil {
 		return err
 	}
-	if err = addInterceptBeforeRetryLoop(stack, options); err != nil {
-		return err
-	}
-	if err = addInterceptAttempt(stack, options); err != nil {
-		return err
-	}
 	if err = addInterceptors(stack, options); err != nil {
 		return err
 	}
 	return nil
-}
-
-func newServiceMetadataMiddleware_opModifyInstanceCpuOptions(region string) *awsmiddleware.RegisterServiceMetadata {
-	return &awsmiddleware.RegisterServiceMetadata{
-		Region:        region,
-		ServiceID:     ServiceID,
-		OperationName: "ModifyInstanceCpuOptions",
-	}
 }
